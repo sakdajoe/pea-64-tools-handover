@@ -544,6 +544,7 @@
 
             <!-- Section 3: Live Signature Pad -->
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-3.5">
+                <!-- ปรับให้หัวข้อ 3 และปุ่ม Undo, Redo, ล้างทั้งหมด แสดงในบรรทัดเดียวกัน -->
                 <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar border-b border-gray-100 pb-2">
                     <h2 class="text-xs sm:text-sm font-bold text-pea-purple flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <i data-lucide="pen-tool" class="w-4 h-4 text-pea-gold shrink-0"></i>
@@ -894,8 +895,6 @@
         })();
         let currentCategory = 'all';
         let currentToolsState = {};
-        let currentDateRemoteShifts = { '1': null, '2': null, '3': null };
-        let loadedRemoteDateKey = '';
 
         // Undo / Redo History Stack
         let historyStack = [];
@@ -1086,17 +1085,14 @@
             applyMaxDateConstraint();
             const dateInp = document.getElementById('input-date');
             const todayStr = getTodayISO();
-            currentDateRemoteShifts = { '1': null, '2': null, '3': null };
-            loadedRemoteDateKey = '';
-
-            resetSection1DropdownFieldsToBlank();
-
+            // รีเซ็ตช่อง สาขา, ประจำรถ, หมายเลขทะเบียน, ผู้ส่งมอบ, ผู้รับมอบ, ผจก.ลงนาม ให้กลับไปเป็น Dropdown ว่างเมื่อเปลี่ยนวันที่
+            resetHeaderSelectionsToBlank(true);
             if (dateInp.value && dateInp.value > todayStr) {
                 dateInp.value = '';
                 document.getElementById('thai-date-preview').textContent = 'วันที่: -';
                 showToast('ไม่สามารถเลือกวันที่ล่วงหน้า (อนาคต) ที่ยังไม่ถึงวันปัจจุบันได้');
                 updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-                syncSection1WithSelectedDateAndShift(false);
+                onShiftChange(false, false);
                 recordHistory();
                 return;
             }
@@ -1107,9 +1103,8 @@
             if (!dateStr) return "-";
             const months = [
                 "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
-                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันยายน"
+                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
             ];
-            months[11] = "ธันวาคม";
             const parts = dateStr.split('-');
             if (parts.length !== 3) return dateStr;
             const year = parseInt(parts[0], 10) + 543;
@@ -1283,7 +1278,10 @@
                 : '........................................';
         }
 
-        function resetSection1DropdownFieldsToBlank() {
+        function resetHeaderSelectionsToBlank(keepDate = true) {
+            if (!keepDate) {
+                document.getElementById('input-date').value = '';
+            }
             ['input-branch', 'input-vehicle-type', 'input-license', 'input-sender', 'input-receiver', 'input-manager'].forEach(selId => {
                 const sel = document.getElementById(selId);
                 if (sel) sel.value = '';
@@ -1295,9 +1293,6 @@
                     inp.classList.add('hidden');
                 }
             });
-            setSignatureData('sender', null);
-            setSignatureData('receiver', null);
-            setSignatureData('manager', null);
         }
 
         function attachInputHistoryListeners() {
@@ -1327,13 +1322,14 @@
                 });
             });
 
+            // ประจำวันที่: กำหนดขอบเขตสูงสุดไม่เกินวันปัจจุบัน และปล่อยว่างเพื่อให้ผู้บันทึกเลือกเอง
             applyMaxDateConstraint();
             document.getElementById('input-date').value = '';
             document.getElementById('thai-date-preview').textContent = 'วันที่: -';
 
             initToolsState();
             populateAllDropdowns();
-            resetSection1DropdownFieldsToBlank();
+            resetHeaderSelectionsToBlank(true);
             renderSettingsLists();
             attachInputHistoryListeners();
 
@@ -1343,7 +1339,7 @@
             updateCloudStatusUI(savedCloudUrl ? 'พร้อมซิงค์ข้อมูลอัตโนมัติกับ Google Sheet (แบบเรียลไทม์)' : 'ยังไม่ได้ตั้งค่า Web App URL (ไปที่เมนู ตั้งค่าตัวเลือก)');
 
             updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-            syncSection1WithSelectedDateAndShift(false);
+            onShiftChange(false);
             resetHistoryWithCurrentState();
         });
 
@@ -1436,7 +1432,7 @@
         }
 
         // ==========================================
-        // 5. DAILY RECORD STORAGE & DATE/SHIFT SYNC
+        // 5. DAILY RECORD STORAGE (3 SHIFTS PER DAY)
         // ==========================================
         function getRecordKey(overrideDate = null, overrideLicense = null) {
             const dateVal = overrideDate !== null ? overrideDate : (document.getElementById('input-date').value || 'no-date');
@@ -1448,9 +1444,7 @@
             if (!dateVal) return null;
             if (preferredLicense && preferredLicense !== '-') {
                 const exactRaw = localStorage.getItem(getRecordKey(dateVal, preferredLicense));
-                if (exactRaw) {
-                    try { return JSON.parse(exactRaw); } catch (e) {}
-                }
+                if (exactRaw) return JSON.parse(exactRaw);
             }
             const prefix = `pea_record_${dateVal}_`;
             for (let i = 0; i < localStorage.length; i++) {
@@ -1479,12 +1473,10 @@
             const licenseVal = getFieldValue('input-license', 'custom-license');
             const key = getRecordKey(dateVal, licenseVal);
             const raw = localStorage.getItem(key);
-            if (raw) {
-                try { return JSON.parse(raw); } catch (e) {}
-            }
+            if (raw) return JSON.parse(raw);
 
-            if (dateVal !== 'no-date') {
-                const found = findSavedRecordForDate(dateVal, licenseVal);
+            if (dateVal !== 'no-date' && (!licenseVal || licenseVal === '-')) {
+                const found = findSavedRecordForDate(dateVal, '-');
                 if (found) return found;
             }
 
@@ -1575,9 +1567,9 @@
                 date: dateVal || baseRecord.date,
                 license: licenseVal || baseRecord.license,
                 shifts: {
-                    1: null,
-                    2: null,
-                    3: null
+                    1: baseRecord.shifts && baseRecord.shifts[1] ? baseRecord.shifts[1] : null,
+                    2: baseRecord.shifts && baseRecord.shifts[2] ? baseRecord.shifts[2] : null,
+                    3: baseRecord.shifts && baseRecord.shifts[3] ? baseRecord.shifts[3] : null
                 }
             };
 
@@ -1599,119 +1591,19 @@
                     merged.managerSignature = sRow.managerSignature || sRow.manager_signature;
                 }
 
-                const prevLocalShift = baseRecord && baseRecord.shifts ? baseRecord.shifts[sKey] : null;
+                const prevLocalShift = merged.shifts[sKey];
                 const fallbackTools = prevLocalShift && prevLocalShift.tools ? prevLocalShift.tools : null;
                 merged.shifts[sKey] = {
-                    sender: (sRow.sender !== undefined && sRow.sender !== null && String(sRow.sender).trim() !== '') ? String(sRow.sender) : '-',
-                    receiver: (sRow.receiver !== undefined && sRow.receiver !== null && String(sRow.receiver).trim() !== '') ? String(sRow.receiver) : '-',
-                    senderSignature: sRow.senderSignature || sRow.sender_signature || null,
-                    receiverSignature: sRow.receiverSignature || sRow.receiver_signature || null,
+                    sender: (sRow.sender !== undefined && sRow.sender !== null && String(sRow.sender).trim() !== '') ? String(sRow.sender) : (prevLocalShift ? prevLocalShift.sender : '-'),
+                    receiver: (sRow.receiver !== undefined && sRow.receiver !== null && String(sRow.receiver).trim() !== '') ? String(sRow.receiver) : (prevLocalShift ? prevLocalShift.receiver : '-'),
+                    senderSignature: sRow.senderSignature || sRow.sender_signature || (prevLocalShift ? prevLocalShift.senderSignature : null),
+                    receiverSignature: sRow.receiverSignature || sRow.receiver_signature || (prevLocalShift ? prevLocalShift.receiverSignature : null),
                     tools: parseToolsFromSheetRow_(sRow, fallbackTools),
-                    savedAt: sRow.timestamp_server || sRow.savedAt || new Date().toISOString()
+                    savedAt: sRow.timestamp_server || sRow.savedAt || (prevLocalShift ? prevLocalShift.savedAt : new Date().toISOString())
                 };
             });
 
             return merged;
-        }
-
-        // ฟังก์ชันหลัก: เอา "ประจำวันที่" และ "สถานะการลงข้อมูลประจำวันที่เลือก (ช่วงที่ 1-3)" เป็นตัวกำหนดการแสดงผลหัวข้อ 1
-        function syncSection1WithSelectedDateAndShift(shouldRecord = false) {
-            const shiftNum = document.getElementById('input-shift').value || '1';
-            document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${shiftNum}`;
-
-            const dateVal = document.getElementById('input-date').value;
-            if (!dateVal) {
-                resetSection1DropdownFieldsToBlank();
-                initToolsState();
-                updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-                renderToolsList();
-                if (shouldRecord) recordHistory();
-                return;
-            }
-
-            const record = getDailyRecord();
-            updateShiftPills(record);
-
-            const hasRemoteForDate = (loadedRemoteDateKey === dateVal) && Boolean(currentDateRemoteShifts[shiftNum]);
-            const hasLocalForShift = Boolean(record && record.shifts && record.shifts[shiftNum]);
-            const isShiftRecorded = hasRemoteForDate || hasLocalForShift;
-
-            if (!isShiftRecorded) {
-                // กรณีเปลี่ยนไปช่วงเวลาหรือวันที่ที่ยังไม่เคยบันทึก: คืนค่าช่องในหัวข้อ 1 เป็น Dropdown ว่างเพื่อให้เลือกใหม่ตั้งแต่ต้น
-                resetSection1DropdownFieldsToBlank();
-                initToolsState();
-                renderToolsList();
-                if (shouldRecord) recordHistory();
-                return;
-            }
-
-            // กรณีช่วงเวลาและวันที่ที่เลือก มีข้อมูลในฐานข้อมูล/บันทึกไว้แล้ว: แสดงตามข้อมูลที่บันทึกไว้
-            const remoteShiftRow = currentDateRemoteShifts[shiftNum] || null;
-            const localShiftData = (record.shifts && record.shifts[shiftNum]) ? record.shifts[shiftNum] : null;
-
-            const branchVal = (remoteShiftRow && remoteShiftRow.branch) ? String(remoteShiftRow.branch) : (record.branch || '');
-            const vehicleVal = (remoteShiftRow && (remoteShiftRow.vehicle_type || remoteShiftRow.vehicleType))
-                ? String(remoteShiftRow.vehicle_type || remoteShiftRow.vehicleType)
-                : (record.vehicleType || '');
-            const licenseVal = (remoteShiftRow && remoteShiftRow.license && String(remoteShiftRow.license).trim() !== '-')
-                ? String(remoteShiftRow.license).trim()
-                : (record.license || '');
-            const managerVal = (remoteShiftRow && remoteShiftRow.manager) ? String(remoteShiftRow.manager) : (record.manager || '');
-            const managerSigVal = (remoteShiftRow && (remoteShiftRow.manager_signature || remoteShiftRow.managerSignature))
-                ? (remoteShiftRow.manager_signature || remoteShiftRow.managerSignature)
-                : (record.managerSignature || null);
-
-            const senderVal = (remoteShiftRow && remoteShiftRow.sender !== undefined && String(remoteShiftRow.sender).trim() !== '')
-                ? String(remoteShiftRow.sender)
-                : (localShiftData ? localShiftData.sender : '');
-            const receiverVal = (remoteShiftRow && remoteShiftRow.receiver !== undefined && String(remoteShiftRow.receiver).trim() !== '')
-                ? String(remoteShiftRow.receiver)
-                : (localShiftData ? localShiftData.receiver : '');
-            const senderSigVal = (remoteShiftRow && (remoteShiftRow.sender_signature || remoteShiftRow.senderSignature))
-                ? (remoteShiftRow.sender_signature || remoteShiftRow.senderSignature)
-                : (localShiftData ? (localShiftData.senderSignature || null) : null);
-            const receiverSigVal = (remoteShiftRow && (remoteShiftRow.receiver_signature || remoteShiftRow.receiverSignature))
-                ? (remoteShiftRow.receiver_signature || remoteShiftRow.receiverSignature)
-                : (localShiftData ? (localShiftData.receiverSignature || null) : null);
-
-            setFieldValue('input-branch', 'custom-branch', branchVal);
-            setFieldValue('input-vehicle-type', 'custom-vehicle-type', vehicleVal);
-            setFieldValue('input-license', 'custom-license', licenseVal);
-            setFieldValue('input-sender', 'custom-sender', senderVal);
-            setFieldValue('input-receiver', 'custom-receiver', receiverVal);
-            setFieldValue('input-manager', 'custom-manager', managerVal);
-
-            setSignatureData('sender', senderSigVal);
-            setSignatureData('receiver', receiverSigVal);
-            setSignatureData('manager', managerSigVal);
-
-            initToolsState();
-            if (remoteShiftRow) {
-                const parsedTools = parseToolsFromSheetRow_(remoteShiftRow, localShiftData && localShiftData.tools ? localShiftData.tools : null);
-                MASTER_TOOLS.forEach(t => {
-                    if (parsedTools[t.id]) {
-                        currentToolsState[t.id] = {
-                            receive: parseInt(parsedTools[t.id].receive, 10) || 0,
-                            deliver: parseInt(parsedTools[t.id].deliver, 10) || 0
-                        };
-                    }
-                });
-            } else if (localShiftData && localShiftData.tools && typeof localShiftData.tools === 'object') {
-                MASTER_TOOLS.forEach(t => {
-                    const savedItem = localShiftData.tools[t.id] || localShiftData.tools[String(t.id)];
-                    if (savedItem) {
-                        const rVal = parseInt(savedItem.receive, 10);
-                        const dVal = parseInt(savedItem.deliver, 10);
-                        currentToolsState[t.id] = {
-                            receive: isNaN(rVal) ? t.std : rVal,
-                            deliver: isNaN(dVal) ? t.std : dVal
-                        };
-                    }
-                });
-            }
-
-            renderToolsList();
-            if (shouldRecord) recordHistory();
         }
 
         async function loadDayData(showNotify = false, shouldRecord = false) {
@@ -1721,13 +1613,34 @@
             document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(dateVal)}`;
 
             if (!dateVal) {
-                currentDateRemoteShifts = { '1': null, '2': null, '3': null };
-                loadedRemoteDateKey = '';
-                syncSection1WithSelectedDateAndShift(shouldRecord);
+                updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
+                onShiftChange(false, false);
+                if (shouldRecord) recordHistory();
                 return;
             }
 
-            syncSection1WithSelectedDateAndShift(shouldRecord);
+            let record = getDailyRecord();
+            const hasSavedRecord = Boolean(
+                localStorage.getItem(getRecordKey(dateVal, record.license || licenseVal)) ||
+                (record.shifts && (record.shifts['1'] || record.shifts['2'] || record.shifts['3']))
+            );
+
+            if (hasSavedRecord) {
+                if (record.branch && record.branch !== '-') setFieldValue('input-branch', 'custom-branch', record.branch);
+                if (record.vehicleType && record.vehicleType !== '-') setFieldValue('input-vehicle-type', 'custom-vehicle-type', record.vehicleType);
+                if (record.license && record.license !== '-') {
+                    setFieldValue('input-license', 'custom-license', record.license);
+                    licenseVal = record.license;
+                }
+                if (record.manager && record.manager !== '-') setFieldValue('input-manager', 'custom-manager', record.manager);
+                setSignatureData('manager', record.managerSignature || null);
+            } else {
+                setSignatureData('manager', null);
+            }
+
+            updateShiftPills(record);
+            onShiftChange(false, false);
+            if (shouldRecord) recordHistory();
 
             const cloudUrl = getCloudWebAppUrl();
             if (!cloudUrl) return;
@@ -1744,31 +1657,41 @@
                 if (!res.ok) return;
 
                 const data = await res.json();
-                if (!data || !data.ok) return;
+                if (!data || !data.ok || !data.shifts) return;
 
-                const remoteShifts = data.shifts || { '1': null, '2': null, '3': null };
-                currentDateRemoteShifts = {
-                    '1': remoteShifts['1'] || null,
-                    '2': remoteShifts['2'] || null,
-                    '3': remoteShifts['3'] || null
-                };
-                loadedRemoteDateKey = dateVal;
-
-                const hasAnyRemoteShift = Boolean(currentDateRemoteShifts['1'] || currentDateRemoteShifts['2'] || currentDateRemoteShifts['3']);
+                const hasAnyRemoteShift = Boolean(data.shifts['1'] || data.shifts['2'] || data.shifts['3']);
                 if (!hasAnyRemoteShift) {
                     localStorage.removeItem(getRecordKey(dateVal, licenseVal));
-                    syncSection1WithSelectedDateAndShift(shouldRecord || showNotify);
-                    if (showNotify) showToast('ไม่พบข้อมูลใน Google Sheet สำหรับวันที่เลือก');
+                    setSignatureData('manager', null);
+                    setSignatureData('sender', null);
+                    setSignatureData('receiver', null);
+                    setFieldValue('input-sender', 'custom-sender', '');
+                    setFieldValue('input-receiver', 'custom-receiver', '');
+                    initToolsState();
+                    updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
+                    renderToolsList();
+                    if (shouldRecord || showNotify) recordHistory();
+                    if (showNotify) showToast('ไม่พบข้อมูลใน Google Sheet รีเซ็ตเป็นค่าเริ่มต้นแล้ว');
                     return;
                 }
 
                 const latestLocal = getDailyRecord();
-                const syncedRecord = mergeRemoteShiftsToRecord_(latestLocal, currentDateRemoteShifts, dateVal, licenseVal);
+                const syncedRecord = mergeRemoteShiftsToRecord_(latestLocal, data.shifts, dateVal, licenseVal);
                 const resolvedLicense = (syncedRecord.license && syncedRecord.license !== '-') ? syncedRecord.license : licenseVal;
                 syncedRecord.license = resolvedLicense;
                 localStorage.setItem(getRecordKey(dateVal, resolvedLicense), JSON.stringify(syncedRecord));
 
-                syncSection1WithSelectedDateAndShift(shouldRecord || showNotify);
+                if (syncedRecord.branch && syncedRecord.branch !== '-') setFieldValue('input-branch', 'custom-branch', syncedRecord.branch);
+                if (syncedRecord.vehicleType && syncedRecord.vehicleType !== '-') setFieldValue('input-vehicle-type', 'custom-vehicle-type', syncedRecord.vehicleType);
+                if (syncedRecord.license && syncedRecord.license !== '-') {
+                    setFieldValue('input-license', 'custom-license', syncedRecord.license);
+                }
+                if (syncedRecord.manager && syncedRecord.manager !== '-') setFieldValue('input-manager', 'custom-manager', syncedRecord.manager);
+                setSignatureData('manager', syncedRecord.managerSignature || null);
+
+                updateShiftPills(syncedRecord);
+                onShiftChange(false, false);
+                if (shouldRecord || showNotify) recordHistory();
 
                 const nowStr = new Date().toLocaleTimeString('th-TH');
                 updateCloudStatusUI(`ซิงค์ข้อมูลล่าสุดจาก Google Sheet แล้วเมื่อ ${nowStr}`);
@@ -1789,9 +1712,7 @@
             ['1', '2', '3'].forEach(s => {
                 const pill = document.getElementById(`shift-pill-${s}`);
                 const icon = document.getElementById(`shift-icon-${s}`);
-                const hasRemote = Boolean(currentDateRemoteShifts && currentDateRemoteShifts[s]);
-                const hasLocal = Boolean(record && record.shifts && record.shifts[s] !== null && record.shifts[s] !== undefined);
-                const isSaved = hasRemote || hasLocal;
+                const isSaved = record && record.shifts && record.shifts[s] !== null && record.shifts[s] !== undefined;
                 if (isSaved) count++;
                 if (s === currentShift) {
                     pill.className = "p-2 rounded-xl border-2 border-pea-purple bg-pea-light/50 text-left transition-all shadow-sm";
@@ -1811,11 +1732,54 @@
 
         function quickSelectShift(shiftNum) {
             document.getElementById('input-shift').value = shiftNum;
-            onShiftChange(true);
+            onShiftChange(true, true);
         }
 
-        function onShiftChange(shouldRecord = true) {
-            syncSection1WithSelectedDateAndShift(shouldRecord);
+        function onShiftChange(shouldRecord = true, resetHeaderFields = true) {
+            const shiftNum = document.getElementById('input-shift').value;
+            document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${shiftNum}`;
+            const dateVal = document.getElementById('input-date').value;
+            const record = dateVal ? getDailyRecord() : { shifts: { 1: null, 2: null, 3: null } };
+            updateShiftPills(record);
+
+            if (resetHeaderFields) {
+                resetHeaderSelectionsToBlank(true);
+            }
+
+            if (!resetHeaderFields && record.shifts && record.shifts[shiftNum]) {
+                const sData = record.shifts[shiftNum];
+                setFieldValue('input-sender', 'custom-sender', sData.sender);
+                setFieldValue('input-receiver', 'custom-receiver', sData.receiver);
+                setSignatureData('sender', sData.senderSignature || null);
+                setSignatureData('receiver', sData.receiverSignature || null);
+                initToolsState();
+                if (sData.tools && typeof sData.tools === 'object') {
+                    MASTER_TOOLS.forEach(t => {
+                        const savedItem = sData.tools[t.id] || sData.tools[String(t.id)];
+                        if (savedItem) {
+                            const rVal = parseInt(savedItem.receive, 10);
+                            const dVal = parseInt(savedItem.deliver, 10);
+                            currentToolsState[t.id] = {
+                                receive: isNaN(rVal) ? t.std : rVal,
+                                deliver: isNaN(dVal) ? t.std : dVal
+                            };
+                        }
+                    });
+                }
+            } else {
+                setFieldValue('input-sender', 'custom-sender', '');
+                setFieldValue('input-receiver', 'custom-receiver', '');
+                setSignatureData('sender', null);
+                setSignatureData('receiver', null);
+                if (resetHeaderFields) {
+                    setSignatureData('manager', null);
+                }
+                initToolsState();
+            }
+            renderToolsList();
+            if (shouldRecord) {
+                recordHistory();
+            }
         }
 
         const CLOUD_URL_STORAGE_KEY = 'pea_tool_cloud_webapp_url';
@@ -2019,24 +1983,7 @@
                 })(),
                 savedAt: new Date().toISOString()
             };
-            localStorage.setItem(getRecordKey(dateVal, licenseVal), JSON.stringify(record));
-
-            loadedRemoteDateKey = dateVal;
-            currentDateRemoteShifts[shiftNum] = {
-                branch: branchVal,
-                vehicle_type: vehicleTypeVal,
-                license: licenseVal,
-                form_date: dateVal,
-                shift: String(shiftNum),
-                sender: record.shifts[shiftNum].sender,
-                receiver: record.shifts[shiftNum].receiver,
-                manager: managerVal,
-                sender_signature: record.shifts[shiftNum].senderSignature,
-                receiver_signature: record.shifts[shiftNum].receiverSignature,
-                manager_signature: record.managerSignature,
-                tools_json: JSON.stringify(record.shifts[shiftNum].tools)
-            };
-
+            localStorage.setItem(getRecordKey(), JSON.stringify(record));
             updateShiftPills(record);
             recordHistory();
 
