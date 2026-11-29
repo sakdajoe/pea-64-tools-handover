@@ -137,6 +137,34 @@
             font-weight: bold;
             text-align: center;
         }
+
+        @keyframes toastSlideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -14px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1);
+            }
+        }
+        .toast-enter {
+            animation: toastSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalPopIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .modal-pop-in {
+            animation: modalPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
     </style>
 </head>
 <body class="pb-24 text-gray-800">
@@ -161,11 +189,158 @@
         </div>
     </header>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 hidden transition-all duration-300 no-print">
-        <div class="bg-gray-900 text-white px-4 py-2.5 rounded-full shadow-lg flex items-center space-x-2 text-sm">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-green-400"></i>
-            <span id="toast-message">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+    <!-- Modern Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden no-print w-[92vw] max-w-md pointer-events-none">
+        <div id="toast-card" class="pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-gray-200/80 flex items-center gap-3 text-xs sm:text-sm font-medium">
+            <div id="toast-icon-wrap" class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <span id="toast-message" class="flex-1 leading-snug">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+            <button type="button" onclick="hideToast()" aria-label="ปิดแจ้งเตือน" class="text-gray-400 hover:text-gray-600 p-1 rounded-lg transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modern Validation Summary Modal -->
+    <div id="validation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pea-dark/55 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="validation-modal-title">
+        <div id="validation-modal-card" class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-purple-100 overflow-hidden modal-pop-in">
+            <div class="bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 px-5 py-4 text-white flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0 shadow-inner">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 id="validation-modal-title" class="text-sm sm:text-base font-bold leading-tight">ข้อมูลยังไม่ครบถ้วน</h3>
+                        <p id="validation-modal-subtitle" class="text-[11px] sm:text-xs text-rose-50/90 mt-0.5">กรุณาตรวจสอบรายการที่ต้องกรอกหรือลงนามก่อนบันทึก</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeValidationModal(true)" aria-label="ปิดหน้าต่าง" class="text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-1.5 rounded-xl transition shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="validation-modal-body" class="p-4 sm:p-5 max-h-[60vh] overflow-y-auto space-y-4"></div>
+
+            <div class="px-5 py-3.5 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeValidationModal(true)" class="w-full sm:w-auto bg-gradient-to-r from-pea-purple to-pea-dark hover:opacity-95 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md shadow-purple-900/15 flex items-center justify-center gap-1.5 transition active:scale-98">
+                    <i data-lucide="arrow-up-circle" class="w-4 h-4 text-pea-gold"></i>
+                    <span>ไปที่จุดที่ต้องแก้ไข</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Signature Unlock / Register Modal -->
+    <div id="sig-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pea-dark/60 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="sig-vault-title">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-purple-100 overflow-hidden modal-pop-in">
+            <div class="bg-gradient-to-r from-pea-dark via-pea-purple to-[#742589] px-5 py-4 text-white flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-pea-gold/20 border border-pea-gold/40 flex items-center justify-center shrink-0">
+                        <i data-lucide="fingerprint" class="w-6 h-6 text-pea-gold"></i>
+                    </div>
+                    <div>
+                        <h3 id="sig-vault-title" class="text-sm sm:text-base font-bold leading-tight">ดึงลายเซ็นที่บันทึกไว้</h3>
+                        <p id="sig-vault-subtitle" class="text-[11px] sm:text-xs text-purple-200 mt-0.5">เลือกผู้เซ็นและยืนยันรหัส PIN หรือสแกนตัวตน</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSigVaultModal()" aria-label="ปิดหน้าต่าง" class="text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-1.5 rounded-xl transition shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-3.5 max-h-[68vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">ชื่อผู้ลงนาม (ตามรายชื่อที่บันทึกไว้)</label>
+                    <select id="sig-vault-signer" onchange="onVaultSignerChange()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:border-pea-purple focus:bg-white focus:outline-none">
+                    </select>
+                </div>
+
+                <div id="sig-vault-unlock-section" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">รหัส PIN / รหัสผ่านประจำตัว (4–12 หลัก)</label>
+                        <input type="password" id="sig-vault-pin" inputmode="numeric" autocomplete="off" placeholder="กรอกรหัส PIN เพื่อดึงลายเซ็น" onkeydown="if(event.key==='Enter'){unlockSavedSignatureWithPin();}" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm tracking-widest focus:border-pea-purple focus:bg-white focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="unlockSavedSignatureWithPin()" class="bg-gradient-to-r from-pea-purple to-pea-dark hover:opacity-95 text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition active:scale-98">
+                            <i data-lucide="key-round" class="w-4 h-4 text-pea-gold"></i>
+                            <span>ยืนยันด้วย PIN</span>
+                        </button>
+                        <button type="button" onclick="unlockSavedSignatureWithBiometric()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition active:scale-98">
+                            <i data-lucide="scan-face" class="w-4 h-4"></i>
+                            <span>สแกนนิ้ว / สแกนหน้า</span>
+                        </button>
+                    </div>
+                    <p id="sig-vault-bio-hint" class="text-[11px] text-gray-500 leading-relaxed">
+                        * การสแกนนิ้วมือ / สแกนหน้า ใช้ระบบยืนยันตัวตนของอุปกรณ์ (Passkey / Biometrics) และต้องเปิดผ่าน HTTPS หรือ localhost
+                    </p>
+                </div>
+
+                <div id="sig-vault-empty-hint" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1.5">
+                    <div class="font-bold flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                        <span>ยังไม่มีลายเซ็นที่บันทึกไว้สำหรับชื่อนี้</span>
+                    </div>
+                    <p class="text-[11px] text-amber-800">ให้ผู้เซ็นวาดลายเซ็นบนช่องลายเซ็น แล้วกดปุ่ม <strong>"บันทึกลายเซ็นนี้"</strong> (หรือไปที่เมนูตั้งค่า) เพื่อตั้ง PIN และผูกการสแกนตัวตนไว้ใช้งานครั้งถัดไป</p>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between gap-2">
+                <button type="button" onclick="deleteSelectedVaultSignature()" id="sig-vault-delete-btn" class="text-xs text-rose-600 hover:text-rose-700 font-medium px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition hidden">
+                    ลบลายเซ็นที่บันทึก
+                </button>
+                <button type="button" onclick="closeSigVaultModal()" class="ml-auto text-xs font-medium text-gray-600 hover:text-gray-800 px-3.5 py-2 rounded-xl border border-gray-200 bg-white transition">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Signature Preset Modal -->
+    <div id="sig-save-preset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pea-dark/60 backdrop-blur-xs no-print" role="dialog" aria-modal="true">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-purple-100 overflow-hidden modal-pop-in">
+            <div class="bg-gradient-to-r from-pea-purple to-pea-dark px-5 py-4 text-white flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-pea-gold"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold leading-tight">บันทึกลายเซ็นส่วนตัว</h3>
+                        <p class="text-[11px] text-purple-200 mt-0.5">ตั้งรหัส PIN เพื่อใช้ดึงลายเซ็นในรอบถัดไป</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSavePresetModal()" class="text-white/80 hover:text-white bg-white/10 p-1.5 rounded-xl transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">ชื่อเจ้าของลายเซ็น</label>
+                    <input type="text" id="preset-owner-name" placeholder="ระบุชื่อ-นามสกุล..." class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:border-pea-purple focus:bg-white focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">ตั้งรหัส PIN ส่วนตัว (อย่างน้อย 4 ตัว)</label>
+                    <input type="password" id="preset-pin-input" inputmode="numeric" autocomplete="new-password" placeholder="เช่น 1234 หรือรหัสผ่านที่จำง่าย" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm tracking-widest focus:border-pea-purple focus:bg-white focus:outline-none">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-gray-700 pt-1 cursor-pointer select-none">
+                    <input type="checkbox" id="preset-enroll-bio" checked class="rounded border-gray-300 text-pea-purple focus:ring-pea-purple">
+                    <span>เปิดใช้งานสแกนลายนิ้วมือ / สแกนหน้าของอุปกรณ์คู่กัน (ถ้าอุปกรณ์รองรับ)</span>
+                </label>
+                <div class="border border-dashed border-gray-300 rounded-2xl p-2 bg-gray-50 text-center">
+                    <div class="text-[11px] text-gray-500 mb-1">ตัวอย่างลายเซ็นที่จะบันทึก</div>
+                    <img id="preset-preview-img" src="" alt="ตัวอย่างลายเซ็น" class="max-h-20 mx-auto object-contain">
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeSavePresetModal()" class="text-xs font-medium text-gray-600 px-3.5 py-2 rounded-xl border border-gray-200 bg-white">ยกเลิก</button>
+                <button type="button" onclick="confirmSaveSignaturePreset()" class="bg-pea-purple hover:bg-pea-dark text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="check" class="w-4 h-4 text-pea-gold"></i>
+                    <span>บันทึกลายเซ็น</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -262,7 +437,7 @@
                     <!-- หมายเลขทะเบียน -->
                     <div>
                         <label class="block text-xs font-medium text-gray-700 mb-1">หมายเลขทะเบียน</label>
-                        <select id="input-license" onchange="handleCustomSelect('license'); loadDayData();" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm focus:border-pea-purple focus:bg-white focus:outline-none">
+                        <select id="input-license" onchange="handleCustomSelect('license'); loadDayData(false, true);" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm focus:border-pea-purple focus:bg-white focus:outline-none">
                         </select>
                         <input type="text" id="custom-license" onchange="loadDayData()" placeholder="ระบุหมายเลขทะเบียน..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-purple-50/40 px-3 py-2 text-sm focus:outline-none">
                     </div>
@@ -352,6 +527,7 @@
                         <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                         <input type="text" id="search-tool" oninput="renderToolsList()" placeholder="ค้นหาชื่อเครื่องมือ หรือลำดับที่..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-sm focus:border-pea-purple focus:outline-none">
                     </div>
+                    <!-- แสดงในบรรทัดเดียวและพอดีกรอบ ไม่ตกขอบ -->
                     <div class="flex items-center justify-between gap-1 w-full pb-1" id="category-tabs">
                         <button type="button" onclick="setCategoryFilter('all')" data-cat="all" class="cat-btn active flex-1 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-pea-purple text-white transition">ทั้งหมด (64)</button>
                         <button type="button" onclick="setCategoryFilter('1')" data-cat="1" class="cat-btn flex-1 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 transition">หมวด 1 PPE (6)</button>
@@ -392,36 +568,66 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <span class="text-xs font-bold text-gray-800">ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก)</span>
-                            <button type="button" onclick="clearSignaturePad('sender', true)" class="text-xs bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
-                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
-                                <span>ล้างลายเซ็น</span>
-                            </button>
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="openSigVaultModal('sender')" title="ดึงลายเซ็นที่บันทึกไว้ด้วย PIN หรือสแกนตัวตน" class="text-[11px] bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
+                                    <span>ลายเซ็นที่บันทึก</span>
+                                </button>
+                                <button type="button" onclick="openSavePresetModal('sender')" title="บันทึกลายเซ็นนี้เป็นลายเซ็นส่วนตัว" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                                    <span>บันทึก</span>
+                                </button>
+                                <button type="button" onclick="clearSignaturePad('sender', true)" class="text-[11px] bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                    <span>ล้าง</span>
+                                </button>
+                            </div>
                         </div>
                         <canvas id="sig-canvas-sender" class="sig-canvas"></canvas>
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............ผู้ส่งมอบ" ของช่วงเวลาที่กำลังเลือก</div>
                     </div>
 
                     <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <span class="text-xs font-bold text-gray-800">ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก)</span>
-                            <button type="button" onclick="clearSignaturePad('receiver', true)" class="text-xs bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
-                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
-                                <span>ล้างลายเซ็น</span>
-                            </button>
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="openSigVaultModal('receiver')" title="ดึงลายเซ็นที่บันทึกไว้ด้วย PIN หรือสแกนตัวตน" class="text-[11px] bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
+                                    <span>ลายเซ็นที่บันทึก</span>
+                                </button>
+                                <button type="button" onclick="openSavePresetModal('receiver')" title="บันทึกลายเซ็นนี้เป็นลายเซ็นส่วนตัว" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                                    <span>บันทึก</span>
+                                </button>
+                                <button type="button" onclick="clearSignaturePad('receiver', true)" class="text-[11px] bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                    <span>ล้าง</span>
+                                </button>
+                            </div>
                         </div>
                         <canvas id="sig-canvas-receiver" class="sig-canvas"></canvas>
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............ผู้รับมอบ" ของช่วงเวลาที่กำลังเลือก</div>
                     </div>
 
                     <div class="sm:col-span-2 bg-purple-50/40 p-3 rounded-xl border border-purple-200/80 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <span class="text-xs font-bold text-pea-dark">ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)</span>
-                            <button type="button" onclick="clearSignaturePad('manager', true)" class="text-xs bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
-                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
-                                <span>ล้างลายเซ็น</span>
-                            </button>
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="openSigVaultModal('manager')" title="ดึงลายเซ็นที่บันทึกไว้ด้วย PIN หรือสแกนตัวตน" class="text-[11px] bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
+                                    <span>ลายเซ็นที่บันทึก</span>
+                                </button>
+                                <button type="button" onclick="openSavePresetModal('manager')" title="บันทึกลายเซ็นนี้เป็นลายเซ็นส่วนตัว" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                                    <span>บันทึก</span>
+                                </button>
+                                <button type="button" onclick="clearSignaturePad('manager', true)" class="text-[11px] bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                    <span>ล้าง</span>
+                                </button>
+                            </div>
                         </div>
                         <canvas id="sig-canvas-manager" class="sig-canvas"></canvas>
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............................................................ผจก.ลงนาม" ด้านล่างแบบฟอร์ม</div>
@@ -651,14 +857,7 @@
         // ==========================================
         const DEFAULT_OPTIONS = {
             branches: [
-                "การไฟฟ้าส่วนภูมิภาคสาขาท้ายเหมือง",
-                "การไฟฟ้าส่วนภูมิภาคสาขาพังงา",
-                "การไฟฟ้าส่วนภูมิภาคสาขาตะกั่วทุ่ง",
-                "การไฟฟ้าส่วนภูมิภาคสาขาคุระบุรี",
-                "การไฟฟ้าส่วนภูมิภาคสาขาตะกั่วป่า",
-                "การไฟฟ้าส่วนภูมิภาคสาขากะปง",
-                "การไฟฟ้าส่วนภูมิภาคสาขาทับปุด",
-                "การไฟฟ้าส่วนภูมิภาคสาขาเกาะยาว"
+                "การไฟฟ้าส่วนภูมิภาคสาขาท้ายเหมือง"
             ],
             vehicleTypes: [
                 "รถยนต์กระเช้าแก้ไฟ 4 ตัน",
@@ -677,20 +876,26 @@
             ],
             managers: [
                 "นายศักดิ์ดา ชาติวังศากุล (ผจก.กฟส.ท้ายเหมือง)",
-                "นายธีรภัทร์ เพชรสีช่วง (ผจก.กฟส.พังงา)",
-                "นายสมพักร์ บุญศรี (ผจก.กฟส.ตะกั่วป่า)",
-                "นายมุนินทร์ บรรเทือง (ผจก.กฟส.ตะกั่วทุ่ง)"
+                "นายนันทวุฒิ จันทร์ฉ่ำ (หผ.ปร. ปฏิบัติงานแทน ผจก.กฟส.ท้ายเหมือง)",
+                "นางสาวอุมาริน โฉมทอง (หผ.บง. ปฏิบัติงานแทน ผจก.กฟส.ท้ายเหมือง)"
             ]
         };
-
-        const LAST_SAVED_HEADER_KEY = 'pea_last_saved_header';
 
         // ==========================================
         // 3. STATE & DATE HELPERS
         // ==========================================
-        let appOptions = JSON.parse(localStorage.getItem('pea_tool_options')) || JSON.parse(JSON.stringify(DEFAULT_OPTIONS));
+        let appOptions = (() => {
+            const saved = JSON.parse(localStorage.getItem('pea_tool_options'));
+            if (!saved) return JSON.parse(JSON.stringify(DEFAULT_OPTIONS));
+            saved.branches = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.branches));
+            saved.managers = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.managers));
+            localStorage.setItem('pea_tool_options', JSON.stringify(saved));
+            return saved;
+        })();
         let currentCategory = 'all';
         let currentToolsState = {};
+        let currentDateRemoteShifts = { '1': null, '2': null, '3': null };
+        let loadedRemoteDateKey = '';
 
         // Undo / Redo History Stack
         let historyStack = [];
@@ -881,12 +1086,17 @@
             applyMaxDateConstraint();
             const dateInp = document.getElementById('input-date');
             const todayStr = getTodayISO();
+            currentDateRemoteShifts = { '1': null, '2': null, '3': null };
+            loadedRemoteDateKey = '';
+
+            resetSection1DropdownFieldsToBlank();
+
             if (dateInp.value && dateInp.value > todayStr) {
                 dateInp.value = '';
                 document.getElementById('thai-date-preview').textContent = 'วันที่: -';
                 showToast('ไม่สามารถเลือกวันที่ล่วงหน้า (อนาคต) ที่ยังไม่ถึงวันปัจจุบันได้');
                 updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-                onShiftChange(false);
+                syncSection1WithSelectedDateAndShift(false);
                 recordHistory();
                 return;
             }
@@ -897,8 +1107,9 @@
             if (!dateStr) return "-";
             const months = [
                 "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
-                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันยายน"
             ];
+            months[11] = "ธันวาคม";
             const parts = dateStr.split('-');
             if (parts.length !== 3) return dateStr;
             const year = parseInt(parts[0], 10) + 543;
@@ -1072,64 +1283,7 @@
                 : '........................................';
         }
 
-        function getLastSavedHeader_() {
-            try {
-                return JSON.parse(localStorage.getItem(LAST_SAVED_HEADER_KEY) || 'null');
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function saveLastSavedHeader_(record, shiftNum) {
-            const sData = record.shifts && record.shifts[shiftNum] ? record.shifts[shiftNum] : null;
-            const prev = getLastSavedHeader_() || {};
-            const payload = {
-                branch: (record.branch && record.branch !== '-') ? record.branch : (prev.branch || ''),
-                vehicleType: (record.vehicleType && record.vehicleType !== '-') ? record.vehicleType : (prev.vehicleType || ''),
-                license: (record.license && record.license !== '-') ? record.license : (prev.license || ''),
-                manager: (record.manager && record.manager !== '-') ? record.manager : (prev.manager || ''),
-                managerSignature: record.managerSignature || prev.managerSignature || null,
-                date: record.date || prev.date || '',
-                shift: String(shiftNum || prev.shift || '1'),
-                sender: (sData && sData.sender && sData.sender !== '-') ? sData.sender : (prev.sender || ''),
-                receiver: (sData && sData.receiver && sData.receiver !== '-') ? sData.receiver : (prev.receiver || ''),
-                senderSignature: (sData && sData.senderSignature) ? sData.senderSignature : (prev.senderSignature || null),
-                receiverSignature: (sData && sData.receiverSignature) ? sData.receiverSignature : (prev.receiverSignature || null)
-            };
-            localStorage.setItem(LAST_SAVED_HEADER_KEY, JSON.stringify(payload));
-        }
-
-        // ล้างค่าส่วนหัวเฉพาะช่องที่ไม่ใช่ "สาขา" (ใช้เมื่อเปลี่ยนไปเลือกวันที่อื่นที่ยังไม่มีข้อมูลบันทึก)
-        function resetUnsavedDateFieldsKeepBranch_() {
-            const fieldPairs = [
-                ['input-vehicle-type', 'custom-vehicle-type'],
-                ['input-license', 'custom-license'],
-                ['input-sender', 'custom-sender'],
-                ['input-receiver', 'custom-receiver'],
-                ['input-manager', 'custom-manager']
-            ];
-
-            fieldPairs.forEach(([selId, inpId]) => {
-                const sel = document.getElementById(selId);
-                const inp = document.getElementById(inpId);
-                if (sel) sel.value = '';
-                if (inp) {
-                    inp.value = '';
-                    inp.classList.add('hidden');
-                }
-            });
-
-            setSignatureData('sender', null);
-            setSignatureData('receiver', null);
-            setSignatureData('manager', null);
-            initToolsState();
-            renderToolsList();
-        }
-
-        function resetHeaderSelectionsToBlank(keepDate = true) {
-            if (!keepDate) {
-                document.getElementById('input-date').value = '';
-            }
+        function resetSection1DropdownFieldsToBlank() {
             ['input-branch', 'input-vehicle-type', 'input-license', 'input-sender', 'input-receiver', 'input-manager'].forEach(selId => {
                 const sel = document.getElementById(selId);
                 if (sel) sel.value = '';
@@ -1141,6 +1295,9 @@
                     inp.classList.add('hidden');
                 }
             });
+            setSignatureData('sender', null);
+            setSignatureData('receiver', null);
+            setSignatureData('manager', null);
         }
 
         function attachInputHistoryListeners() {
@@ -1176,7 +1333,7 @@
 
             initToolsState();
             populateAllDropdowns();
-            resetHeaderSelectionsToBlank(true);
+            resetSection1DropdownFieldsToBlank();
             renderSettingsLists();
             attachInputHistoryListeners();
 
@@ -1186,7 +1343,7 @@
             updateCloudStatusUI(savedCloudUrl ? 'พร้อมซิงค์ข้อมูลอัตโนมัติกับ Google Sheet (แบบเรียลไทม์)' : 'ยังไม่ได้ตั้งค่า Web App URL (ไปที่เมนู ตั้งค่าตัวเลือก)');
 
             updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-            onShiftChange(false);
+            syncSection1WithSelectedDateAndShift(false);
             resetHistoryWithCurrentState();
         });
 
@@ -1279,48 +1436,40 @@
         }
 
         // ==========================================
-        // 5. DAILY RECORD STORAGE (3 SHIFTS PER DAY)
+        // 5. DAILY RECORD STORAGE & DATE/SHIFT SYNC
         // ==========================================
-        function getRecordKey(dateOverride = null, licenseOverride = null) {
-            const dateVal = dateOverride || document.getElementById('input-date').value || 'no-date';
-            const licenseVal = licenseOverride || getFieldValue('input-license', 'custom-license');
+        function getRecordKey(overrideDate = null, overrideLicense = null) {
+            const dateVal = overrideDate !== null ? overrideDate : (document.getElementById('input-date').value || 'no-date');
+            const licenseVal = overrideLicense !== null ? overrideLicense : getFieldValue('input-license', 'custom-license');
             return `pea_record_${dateVal}_${licenseVal}`;
         }
 
-        // ค้นหา record ของวันที่ระบุ (กรณีที่ยังไม่ได้เลือกทะเบียน หรือเปลี่ยนวันที่)
-        function findLocalRecordForDate_(dateVal, preferredLicense = '') {
+        function findSavedRecordForDate(dateVal, preferredLicense = '-') {
             if (!dateVal) return null;
-
             if (preferredLicense && preferredLicense !== '-') {
                 const exactRaw = localStorage.getItem(getRecordKey(dateVal, preferredLicense));
                 if (exactRaw) {
-                    try {
-                        return JSON.parse(exactRaw);
-                    } catch (e) {}
+                    try { return JSON.parse(exactRaw); } catch (e) {}
                 }
             }
-
-            const currentLic = getFieldValue('input-license', 'custom-license');
-            if (currentLic && currentLic !== '-') {
-                const curRaw = localStorage.getItem(getRecordKey(dateVal, currentLic));
-                if (curRaw) {
-                    try {
-                        return JSON.parse(curRaw);
-                    } catch (e) {}
-                }
-            }
-
             const prefix = `pea_record_${dateVal}_`;
             for (let i = 0; i < localStorage.length; i++) {
                 const k = localStorage.key(i);
                 if (k && k.startsWith(prefix)) {
-                    try {
-                        const parsed = JSON.parse(localStorage.getItem(k));
-                        if (parsed && parsed.shifts && (parsed.shifts['1'] || parsed.shifts['2'] || parsed.shifts['3'])) {
-                            return parsed;
-                        }
-                    } catch (e) {}
+                    const suffix = k.slice(prefix.length);
+                    if (suffix && suffix !== '-') {
+                        try {
+                            const parsed = JSON.parse(localStorage.getItem(k));
+                            if (parsed) return parsed;
+                        } catch (e) {}
+                    }
                 }
+            }
+            const fallbackRaw = localStorage.getItem(getRecordKey(dateVal, '-'));
+            if (fallbackRaw) {
+                try {
+                    return JSON.parse(fallbackRaw);
+                } catch (e) {}
             }
             return null;
         }
@@ -1330,10 +1479,14 @@
             const licenseVal = getFieldValue('input-license', 'custom-license');
             const key = getRecordKey(dateVal, licenseVal);
             const raw = localStorage.getItem(key);
-            if (raw) return JSON.parse(raw);
+            if (raw) {
+                try { return JSON.parse(raw); } catch (e) {}
+            }
 
-            const matched = findLocalRecordForDate_(dateVal, licenseVal);
-            if (matched) return matched;
+            if (dateVal !== 'no-date') {
+                const found = findSavedRecordForDate(dateVal, licenseVal);
+                if (found) return found;
+            }
 
             return {
                 branch: getFieldValue('input-branch', 'custom-branch'),
@@ -1422,9 +1575,9 @@
                 date: dateVal || baseRecord.date,
                 license: licenseVal || baseRecord.license,
                 shifts: {
-                    1: baseRecord.shifts && baseRecord.shifts[1] ? baseRecord.shifts[1] : null,
-                    2: baseRecord.shifts && baseRecord.shifts[2] ? baseRecord.shifts[2] : null,
-                    3: baseRecord.shifts && baseRecord.shifts[3] ? baseRecord.shifts[3] : null
+                    1: null,
+                    2: null,
+                    3: null
                 }
             };
 
@@ -1438,105 +1591,143 @@
                 if (sRow.vehicle_type || sRow.vehicleType) {
                     merged.vehicleType = String(sRow.vehicle_type || sRow.vehicleType);
                 }
-                if (sRow.license) {
-                    merged.license = String(sRow.license);
+                if (sRow.license && String(sRow.license).trim() !== '' && String(sRow.license).trim() !== '-') {
+                    merged.license = String(sRow.license).trim();
                 }
                 if (sRow.manager) merged.manager = String(sRow.manager);
                 if (sRow.managerSignature || sRow.manager_signature) {
                     merged.managerSignature = sRow.managerSignature || sRow.manager_signature;
                 }
 
-                const prevLocalShift = merged.shifts[sKey];
+                const prevLocalShift = baseRecord && baseRecord.shifts ? baseRecord.shifts[sKey] : null;
                 const fallbackTools = prevLocalShift && prevLocalShift.tools ? prevLocalShift.tools : null;
                 merged.shifts[sKey] = {
-                    sender: (sRow.sender !== undefined && sRow.sender !== null && String(sRow.sender).trim() !== '') ? String(sRow.sender) : (prevLocalShift ? prevLocalShift.sender : '-'),
-                    receiver: (sRow.receiver !== undefined && sRow.receiver !== null && String(sRow.receiver).trim() !== '') ? String(sRow.receiver) : (prevLocalShift ? prevLocalShift.receiver : '-'),
-                    senderSignature: sRow.senderSignature || sRow.sender_signature || (prevLocalShift ? prevLocalShift.senderSignature : null),
-                    receiverSignature: sRow.receiverSignature || sRow.receiver_signature || (prevLocalShift ? prevLocalShift.receiverSignature : null),
+                    sender: (sRow.sender !== undefined && sRow.sender !== null && String(sRow.sender).trim() !== '') ? String(sRow.sender) : '-',
+                    receiver: (sRow.receiver !== undefined && sRow.receiver !== null && String(sRow.receiver).trim() !== '') ? String(sRow.receiver) : '-',
+                    senderSignature: sRow.senderSignature || sRow.sender_signature || null,
+                    receiverSignature: sRow.receiverSignature || sRow.receiver_signature || null,
                     tools: parseToolsFromSheetRow_(sRow, fallbackTools),
-                    savedAt: sRow.timestamp_server || sRow.savedAt || (prevLocalShift ? prevLocalShift.savedAt : new Date().toISOString())
+                    savedAt: sRow.timestamp_server || sRow.savedAt || new Date().toISOString()
                 };
             });
 
             return merged;
         }
 
-        function applyRecordToHeaderUI_(record, fallbackLastHeader = null) {
-            if (record && record.branch && record.branch !== '-') {
-                setFieldValue('input-branch', 'custom-branch', record.branch);
-            } else if (fallbackLastHeader && fallbackLastHeader.branch) {
-                setFieldValue('input-branch', 'custom-branch', fallbackLastHeader.branch);
+        // ฟังก์ชันหลัก: เอา "ประจำวันที่" และ "สถานะการลงข้อมูลประจำวันที่เลือก (ช่วงที่ 1-3)" เป็นตัวกำหนดการแสดงผลหัวข้อ 1
+        function syncSection1WithSelectedDateAndShift(shouldRecord = false) {
+            const shiftNum = document.getElementById('input-shift').value || '1';
+            document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${shiftNum}`;
+
+            const dateVal = document.getElementById('input-date').value;
+            if (!dateVal) {
+                resetSection1DropdownFieldsToBlank();
+                initToolsState();
+                updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
+                renderToolsList();
+                if (shouldRecord) recordHistory();
+                return;
             }
 
-            if (record && record.vehicleType && record.vehicleType !== '-') {
-                setFieldValue('input-vehicle-type', 'custom-vehicle-type', record.vehicleType);
-            } else if (fallbackLastHeader && fallbackLastHeader.vehicleType) {
-                setFieldValue('input-vehicle-type', 'custom-vehicle-type', fallbackLastHeader.vehicleType);
+            const record = getDailyRecord();
+            updateShiftPills(record);
+
+            const hasRemoteForDate = (loadedRemoteDateKey === dateVal) && Boolean(currentDateRemoteShifts[shiftNum]);
+            const hasLocalForShift = Boolean(record && record.shifts && record.shifts[shiftNum]);
+            const isShiftRecorded = hasRemoteForDate || hasLocalForShift;
+
+            if (!isShiftRecorded) {
+                // กรณีเปลี่ยนไปช่วงเวลาหรือวันที่ที่ยังไม่เคยบันทึก: คืนค่าช่องในหัวข้อ 1 เป็น Dropdown ว่างเพื่อให้เลือกใหม่ตั้งแต่ต้น
+                resetSection1DropdownFieldsToBlank();
+                initToolsState();
+                renderToolsList();
+                if (shouldRecord) recordHistory();
+                return;
             }
 
-            if (record && record.license && record.license !== '-') {
-                setFieldValue('input-license', 'custom-license', record.license);
-            } else if (fallbackLastHeader && fallbackLastHeader.license) {
-                setFieldValue('input-license', 'custom-license', fallbackLastHeader.license);
+            // กรณีช่วงเวลาและวันที่ที่เลือก มีข้อมูลในฐานข้อมูล/บันทึกไว้แล้ว: แสดงตามข้อมูลที่บันทึกไว้
+            const remoteShiftRow = currentDateRemoteShifts[shiftNum] || null;
+            const localShiftData = (record.shifts && record.shifts[shiftNum]) ? record.shifts[shiftNum] : null;
+
+            const branchVal = (remoteShiftRow && remoteShiftRow.branch) ? String(remoteShiftRow.branch) : (record.branch || '');
+            const vehicleVal = (remoteShiftRow && (remoteShiftRow.vehicle_type || remoteShiftRow.vehicleType))
+                ? String(remoteShiftRow.vehicle_type || remoteShiftRow.vehicleType)
+                : (record.vehicleType || '');
+            const licenseVal = (remoteShiftRow && remoteShiftRow.license && String(remoteShiftRow.license).trim() !== '-')
+                ? String(remoteShiftRow.license).trim()
+                : (record.license || '');
+            const managerVal = (remoteShiftRow && remoteShiftRow.manager) ? String(remoteShiftRow.manager) : (record.manager || '');
+            const managerSigVal = (remoteShiftRow && (remoteShiftRow.manager_signature || remoteShiftRow.managerSignature))
+                ? (remoteShiftRow.manager_signature || remoteShiftRow.managerSignature)
+                : (record.managerSignature || null);
+
+            const senderVal = (remoteShiftRow && remoteShiftRow.sender !== undefined && String(remoteShiftRow.sender).trim() !== '')
+                ? String(remoteShiftRow.sender)
+                : (localShiftData ? localShiftData.sender : '');
+            const receiverVal = (remoteShiftRow && remoteShiftRow.receiver !== undefined && String(remoteShiftRow.receiver).trim() !== '')
+                ? String(remoteShiftRow.receiver)
+                : (localShiftData ? localShiftData.receiver : '');
+            const senderSigVal = (remoteShiftRow && (remoteShiftRow.sender_signature || remoteShiftRow.senderSignature))
+                ? (remoteShiftRow.sender_signature || remoteShiftRow.senderSignature)
+                : (localShiftData ? (localShiftData.senderSignature || null) : null);
+            const receiverSigVal = (remoteShiftRow && (remoteShiftRow.receiver_signature || remoteShiftRow.receiverSignature))
+                ? (remoteShiftRow.receiver_signature || remoteShiftRow.receiverSignature)
+                : (localShiftData ? (localShiftData.receiverSignature || null) : null);
+
+            setFieldValue('input-branch', 'custom-branch', branchVal);
+            setFieldValue('input-vehicle-type', 'custom-vehicle-type', vehicleVal);
+            setFieldValue('input-license', 'custom-license', licenseVal);
+            setFieldValue('input-sender', 'custom-sender', senderVal);
+            setFieldValue('input-receiver', 'custom-receiver', receiverVal);
+            setFieldValue('input-manager', 'custom-manager', managerVal);
+
+            setSignatureData('sender', senderSigVal);
+            setSignatureData('receiver', receiverSigVal);
+            setSignatureData('manager', managerSigVal);
+
+            initToolsState();
+            if (remoteShiftRow) {
+                const parsedTools = parseToolsFromSheetRow_(remoteShiftRow, localShiftData && localShiftData.tools ? localShiftData.tools : null);
+                MASTER_TOOLS.forEach(t => {
+                    if (parsedTools[t.id]) {
+                        currentToolsState[t.id] = {
+                            receive: parseInt(parsedTools[t.id].receive, 10) || 0,
+                            deliver: parseInt(parsedTools[t.id].deliver, 10) || 0
+                        };
+                    }
+                });
+            } else if (localShiftData && localShiftData.tools && typeof localShiftData.tools === 'object') {
+                MASTER_TOOLS.forEach(t => {
+                    const savedItem = localShiftData.tools[t.id] || localShiftData.tools[String(t.id)];
+                    if (savedItem) {
+                        const rVal = parseInt(savedItem.receive, 10);
+                        const dVal = parseInt(savedItem.deliver, 10);
+                        currentToolsState[t.id] = {
+                            receive: isNaN(rVal) ? t.std : rVal,
+                            deliver: isNaN(dVal) ? t.std : dVal
+                        };
+                    }
+                });
             }
 
-            if (record && record.manager && record.manager !== '-') {
-                setFieldValue('input-manager', 'custom-manager', record.manager);
-            } else if (fallbackLastHeader && fallbackLastHeader.manager) {
-                setFieldValue('input-manager', 'custom-manager', fallbackLastHeader.manager);
-            }
-
-            if (record && record.managerSignature) {
-                setSignatureData('manager', record.managerSignature);
-            } else if (fallbackLastHeader && fallbackLastHeader.managerSignature) {
-                setSignatureData('manager', fallbackLastHeader.managerSignature);
-            } else {
-                setSignatureData('manager', null);
-            }
+            renderToolsList();
+            if (shouldRecord) recordHistory();
         }
 
         async function loadDayData(showNotify = false, shouldRecord = false) {
             applyMaxDateConstraint();
             const dateVal = document.getElementById('input-date').value;
+            let licenseVal = getFieldValue('input-license', 'custom-license');
             document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(dateVal)}`;
 
             if (!dateVal) {
-                resetUnsavedDateFieldsKeepBranch_();
-                updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-                onShiftChange(false);
-                if (shouldRecord) recordHistory();
+                currentDateRemoteShifts = { '1': null, '2': null, '3': null };
+                loadedRemoteDateKey = '';
+                syncSection1WithSelectedDateAndShift(shouldRecord);
                 return;
             }
 
-            // ค้นหา record ของวันที่เลือกก่อนโดยไม่ให้ทะเบียนเก่าค้างมาปะปน
-            let record = findLocalRecordForDate_(dateVal, '');
-            if (!record) {
-                const currentLic = getFieldValue('input-license', 'custom-license');
-                if (currentLic && currentLic !== '-') {
-                    const rawExact = localStorage.getItem(getRecordKey(dateVal, currentLic));
-                    if (rawExact) {
-                        try { record = JSON.parse(rawExact); } catch (e) {}
-                    }
-                }
-            }
-
-            const hasSavedRecord = Boolean(
-                record && record.shifts && (record.shifts['1'] || record.shifts['2'] || record.shifts['3'])
-            );
-            const lastHeader = getLastSavedHeader_();
-
-            if (hasSavedRecord) {
-                applyRecordToHeaderUI_(record, lastHeader);
-                updateShiftPills(record);
-                onShiftChange(false);
-            } else {
-                // วันที่ยังไม่เคยบันทึก: รีเซ็ต ประจำรถ, หมายเลขทะเบียน, ผจก.ลงนาม, ผู้ส่งมอบ, ผู้รับมอบ และลายเซ็น (คงสาขาเดิมไว้)
-                resetUnsavedDateFieldsKeepBranch_();
-                updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-                onShiftChange(false);
-            }
-
-            if (shouldRecord) recordHistory();
+            syncSection1WithSelectedDateAndShift(shouldRecord);
 
             const cloudUrl = getCloudWebAppUrl();
             if (!cloudUrl) return;
@@ -1545,50 +1736,39 @@
                 const url = new URL(cloudUrl);
                 url.searchParams.set('action', 'get_day');
                 url.searchParams.set('date', dateVal);
-                const activeLic = getFieldValue('input-license', 'custom-license');
-                if (activeLic && activeLic !== '-') {
-                    url.searchParams.set('license', activeLic);
+                if (licenseVal && licenseVal !== '-') {
+                    url.searchParams.set('license', licenseVal);
                 }
 
                 const res = await fetch(url.toString(), { method: 'GET' });
                 if (!res.ok) return;
 
                 const data = await res.json();
-                if (!data || !data.ok || !data.shifts) return;
+                if (!data || !data.ok) return;
 
-                const hasAnyRemoteShift = Boolean(data.shifts['1'] || data.shifts['2'] || data.shifts['3']);
+                const remoteShifts = data.shifts || { '1': null, '2': null, '3': null };
+                currentDateRemoteShifts = {
+                    '1': remoteShifts['1'] || null,
+                    '2': remoteShifts['2'] || null,
+                    '3': remoteShifts['3'] || null
+                };
+                loadedRemoteDateKey = dateVal;
+
+                const hasAnyRemoteShift = Boolean(currentDateRemoteShifts['1'] || currentDateRemoteShifts['2'] || currentDateRemoteShifts['3']);
                 if (!hasAnyRemoteShift) {
-                    if (!hasSavedRecord) {
-                        resetUnsavedDateFieldsKeepBranch_();
-                        updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-                        if (shouldRecord || showNotify) recordHistory();
-                    }
-                    if (showNotify) showToast('ไม่พบข้อมูลใน Google Sheet รีเซ็ตเป็นค่าเริ่มต้นแล้ว');
+                    localStorage.removeItem(getRecordKey(dateVal, licenseVal));
+                    syncSection1WithSelectedDateAndShift(shouldRecord || showNotify);
+                    if (showNotify) showToast('ไม่พบข้อมูลใน Google Sheet สำหรับวันที่เลือก');
                     return;
                 }
 
-                const latestLocal = record || {
-                    branch: getFieldValue('input-branch', 'custom-branch'),
-                    vehicleType: '',
-                    license: '',
-                    date: dateVal,
-                    manager: '',
-                    managerSignature: null,
-                    shifts: { 1: null, 2: null, 3: null }
-                };
-                const syncedRecord = mergeRemoteShiftsToRecord_(
-                    latestLocal,
-                    data.shifts,
-                    dateVal,
-                    activeLic && activeLic !== '-' ? activeLic : (data.license || '')
-                );
-                const targetKey = getRecordKey(dateVal, syncedRecord.license || '-');
-                localStorage.setItem(targetKey, JSON.stringify(syncedRecord));
+                const latestLocal = getDailyRecord();
+                const syncedRecord = mergeRemoteShiftsToRecord_(latestLocal, currentDateRemoteShifts, dateVal, licenseVal);
+                const resolvedLicense = (syncedRecord.license && syncedRecord.license !== '-') ? syncedRecord.license : licenseVal;
+                syncedRecord.license = resolvedLicense;
+                localStorage.setItem(getRecordKey(dateVal, resolvedLicense), JSON.stringify(syncedRecord));
 
-                applyRecordToHeaderUI_(syncedRecord, null);
-                updateShiftPills(syncedRecord);
-                onShiftChange(false);
-                if (shouldRecord || showNotify) recordHistory();
+                syncSection1WithSelectedDateAndShift(shouldRecord || showNotify);
 
                 const nowStr = new Date().toLocaleTimeString('th-TH');
                 updateCloudStatusUI(`ซิงค์ข้อมูลล่าสุดจาก Google Sheet แล้วเมื่อ ${nowStr}`);
@@ -1609,7 +1789,9 @@
             ['1', '2', '3'].forEach(s => {
                 const pill = document.getElementById(`shift-pill-${s}`);
                 const icon = document.getElementById(`shift-icon-${s}`);
-                const isSaved = record && record.shifts && record.shifts[s] !== null && record.shifts[s] !== undefined;
+                const hasRemote = Boolean(currentDateRemoteShifts && currentDateRemoteShifts[s]);
+                const hasLocal = Boolean(record && record.shifts && record.shifts[s] !== null && record.shifts[s] !== undefined);
+                const isSaved = hasRemote || hasLocal;
                 if (isSaved) count++;
                 if (s === currentShift) {
                     pill.className = "p-2 rounded-xl border-2 border-pea-purple bg-pea-light/50 text-left transition-all shadow-sm";
@@ -1633,43 +1815,7 @@
         }
 
         function onShiftChange(shouldRecord = true) {
-            const shiftNum = document.getElementById('input-shift').value;
-            document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${shiftNum}`;
-            const dateVal = document.getElementById('input-date').value;
-            const record = dateVal ? getDailyRecord() : { shifts: { 1: null, 2: null, 3: null } };
-            updateShiftPills(record);
-
-            if (record.shifts && record.shifts[shiftNum]) {
-                const sData = record.shifts[shiftNum];
-                setFieldValue('input-sender', 'custom-sender', sData.sender);
-                setFieldValue('input-receiver', 'custom-receiver', sData.receiver);
-                setSignatureData('sender', sData.senderSignature || null);
-                setSignatureData('receiver', sData.receiverSignature || null);
-                initToolsState();
-                if (sData.tools && typeof sData.tools === 'object') {
-                    MASTER_TOOLS.forEach(t => {
-                        const savedItem = sData.tools[t.id] || sData.tools[String(t.id)];
-                        if (savedItem) {
-                            const rVal = parseInt(savedItem.receive, 10);
-                            const dVal = parseInt(savedItem.deliver, 10);
-                            currentToolsState[t.id] = {
-                                receive: isNaN(rVal) ? t.std : rVal,
-                                deliver: isNaN(dVal) ? t.std : dVal
-                            };
-                        }
-                    });
-                }
-            } else {
-                setFieldValue('input-sender', 'custom-sender', '');
-                setFieldValue('input-receiver', 'custom-receiver', '');
-                setSignatureData('sender', null);
-                setSignatureData('receiver', null);
-                initToolsState();
-            }
-            renderToolsList();
-            if (shouldRecord) {
-                recordHistory();
-            }
+            syncSection1WithSelectedDateAndShift(shouldRecord);
         }
 
         const CLOUD_URL_STORAGE_KEY = 'pea_tool_cloud_webapp_url';
@@ -1782,28 +1928,76 @@
             }
         }
 
+        function validateRequiredSection1Fields() {
+            const dateVal = document.getElementById('input-date').value.trim();
+            const branchVal = getFieldValue('input-branch', 'custom-branch');
+            const vehicleTypeVal = getFieldValue('input-vehicle-type', 'custom-vehicle-type');
+            const licenseVal = getFieldValue('input-license', 'custom-license');
+            const senderVal = getFieldValue('input-sender', 'custom-sender');
+            const receiverVal = getFieldValue('input-receiver', 'custom-receiver');
+            const managerVal = getFieldValue('input-manager', 'custom-manager');
+
+            const checks = [
+                { label: 'การไฟฟ้าส่วนภูมิภาค (สาขา)', valid: branchVal && branchVal !== '-', focusId: document.getElementById('input-branch').value === '__CUSTOM__' ? 'custom-branch' : 'input-branch' },
+                { label: 'ประจำวันที่', valid: Boolean(dateVal), focusId: 'input-date' },
+                { label: 'ประจำรถ', valid: vehicleTypeVal && vehicleTypeVal !== '-', focusId: document.getElementById('input-vehicle-type').value === '__CUSTOM__' ? 'custom-vehicle-type' : 'input-vehicle-type' },
+                { label: 'หมายเลขทะเบียน', valid: licenseVal && licenseVal !== '-', focusId: document.getElementById('input-license').value === '__CUSTOM__' ? 'custom-license' : 'input-license' },
+                { label: 'ชื่อผู้ส่งมอบ', valid: senderVal && senderVal !== '-', focusId: document.getElementById('input-sender').value === '__CUSTOM__' ? 'custom-sender' : 'input-sender' },
+                { label: 'ชื่อผู้รับมอบ', valid: receiverVal && receiverVal !== '-', focusId: document.getElementById('input-receiver').value === '__CUSTOM__' ? 'custom-receiver' : 'input-receiver' },
+                { label: 'ผจก.ลงนาม (ผู้จัดการการไฟฟ้าสาขา)', valid: managerVal && managerVal !== '-', focusId: document.getElementById('input-manager').value === '__CUSTOM__' ? 'custom-manager' : 'input-manager' }
+            ];
+
+            const missing = checks.filter(c => !c.valid);
+            const missingSigs = [];
+            if (!currentSignatures.sender) {
+                missingSigs.push({
+                    label: 'ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก)',
+                    focusId: 'sig-canvas-sender'
+                });
+            }
+            if (!currentSignatures.receiver) {
+                missingSigs.push({
+                    label: 'ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก)',
+                    focusId: 'sig-canvas-receiver'
+                });
+            }
+
+            if (missing.length > 0 || missingSigs.length > 0) {
+                const firstFocusId = missing.length > 0 ? missing[0].focusId : missingSigs[0].focusId;
+                const totalMissing = missing.length + missingSigs.length;
+                showToast(`กรุณากรอกข้อมูลและลายเซ็นให้ครบถ้วน (ขาด ${totalMissing} รายการ)`, 'warning');
+                openValidationModal(missing, missingSigs, firstFocusId);
+                return false;
+            }
+            return true;
+        }
+
         function saveCurrentShift() {
             applyMaxDateConstraint();
             const dateVal = document.getElementById('input-date').value;
             const todayStr = getTodayISO();
-            if (!dateVal) {
-                showToast('กรุณาเลือกประจำวันที่ก่อนบันทึกข้อมูล');
-                return;
-            }
-            if (dateVal > todayStr) {
+            if (dateVal && dateVal > todayStr) {
                 document.getElementById('input-date').value = '';
                 document.getElementById('thai-date-preview').textContent = 'วันที่: -';
                 showToast('ไม่สามารถบันทึกวันที่ในอนาคตที่ยังไม่ถึงวันปัจจุบันได้');
                 return;
             }
+            if (!validateRequiredSection1Fields()) {
+                return;
+            }
 
             const shiftNum = document.getElementById('input-shift').value;
+            const branchVal = getFieldValue('input-branch', 'custom-branch');
+            const vehicleTypeVal = getFieldValue('input-vehicle-type', 'custom-vehicle-type');
+            const licenseVal = getFieldValue('input-license', 'custom-license');
+            const managerVal = getFieldValue('input-manager', 'custom-manager');
+
             const record = getDailyRecord();
-            record.branch = getFieldValue('input-branch', 'custom-branch');
-            record.vehicleType = getFieldValue('input-vehicle-type', 'custom-vehicle-type');
-            record.license = getFieldValue('input-license', 'custom-license');
+            record.branch = branchVal;
+            record.vehicleType = vehicleTypeVal;
+            record.license = licenseVal;
             record.date = dateVal;
-            record.manager = getFieldValue('input-manager', 'custom-manager');
+            record.manager = managerVal;
             record.managerSignature = currentSignatures.manager || null;
             record.shifts[shiftNum] = {
                 sender: getFieldValue('input-sender', 'custom-sender'),
@@ -1825,8 +2019,24 @@
                 })(),
                 savedAt: new Date().toISOString()
             };
-            localStorage.setItem(getRecordKey(dateVal, record.license), JSON.stringify(record));
-            saveLastSavedHeader_(record, shiftNum);
+            localStorage.setItem(getRecordKey(dateVal, licenseVal), JSON.stringify(record));
+
+            loadedRemoteDateKey = dateVal;
+            currentDateRemoteShifts[shiftNum] = {
+                branch: branchVal,
+                vehicle_type: vehicleTypeVal,
+                license: licenseVal,
+                form_date: dateVal,
+                shift: String(shiftNum),
+                sender: record.shifts[shiftNum].sender,
+                receiver: record.shifts[shiftNum].receiver,
+                manager: managerVal,
+                sender_signature: record.shifts[shiftNum].senderSignature,
+                receiver_signature: record.shifts[shiftNum].receiverSignature,
+                manager_signature: record.managerSignature,
+                tools_json: JSON.stringify(record.shifts[shiftNum].tools)
+            };
+
             updateShiftPills(record);
             recordHistory();
 
@@ -2280,7 +2490,7 @@
  </Worksheet>
 </Workbook>`;
 
-            const blob = new Blob(['\ufeff', workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const blob = new Blob(['﻿', workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -2435,7 +2645,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
 </body>
 </html>`;
 
-            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+            const blob = new Blob(['﻿', wordHtml], { type: 'application/msword;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -2518,13 +2728,543 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             showToast("คืนค่าตัวเลือกเริ่มต้นทั้งหมดแล้ว");
         }
 
-        function showToast(msg) {
+        let toastTimer = null;
+        let pendingFocusId = null;
+
+        function hideToast() {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
+            if (toast) toast.classList.add('hidden');
+            if (toastTimer) {
+                clearTimeout(toastTimer);
+                toastTimer = null;
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const card = document.getElementById('toast-card');
+            const iconWrap = document.getElementById('toast-icon-wrap');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = msg;
+
+            if (type === 'warning' || type === 'error') {
+                if (card) card.className = "pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-rose-200 flex items-center gap-3 text-xs sm:text-sm font-medium";
+                if (iconWrap) iconWrap.className = "w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0";
+                if (iconWrap) iconWrap.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i>';
+            } else {
+                if (card) card.className = "pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-emerald-200/80 flex items-center gap-3 text-xs sm:text-sm font-medium";
+                if (iconWrap) iconWrap.className = "w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0";
+                if (iconWrap) iconWrap.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i>';
+            }
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
             toast.classList.remove('hidden');
-            setTimeout(() => {
+            if (card) {
+                card.classList.remove('toast-enter');
+                void card.offsetWidth;
+                card.classList.add('toast-enter');
+            }
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.add('hidden');
-            }, 2500);
+            }, 3000);
+        }
+
+        function focusTargetElement(focusId) {
+            if (!focusId) return;
+            const el = document.getElementById(focusId);
+            if (!el) return;
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-2', 'ring-rose-500', 'ring-offset-2');
+            setTimeout(() => {
+                el.classList.remove('ring-2', 'ring-rose-500', 'ring-offset-2');
+            }, 2200);
+            if (typeof el.focus === 'function') {
+                try {
+                    el.focus({ preventScroll: true });
+                } catch (e) {
+                    el.focus();
+                }
+            }
+        }
+
+        function openValidationModal(missingFields, missingSigs, firstFocusId) {
+            const modal = document.getElementById('validation-modal');
+            const body = document.getElementById('validation-modal-body');
+            const subtitle = document.getElementById('validation-modal-subtitle');
+            if (!modal || !body) return;
+
+            pendingFocusId = firstFocusId || null;
+            const total = missingFields.length + missingSigs.length;
+            if (subtitle) {
+                subtitle.textContent = `พบรายการที่ยังไม่ได้ดำเนินการ ${total} รายการ`;
+            }
+
+            let htmlParts = [];
+
+            if (missingFields.length > 0) {
+                htmlParts.push(`
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-pea-purple flex items-center gap-1.5">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-pea-gold"></i>
+                                ส่วนที่ 1: ข้อมูลทั่วไปและช่วงเวลาเข้าเวร
+                            </span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${missingFields.length} รายการ</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            ${missingFields.map(item => `
+                                <button type="button" onclick="jumpToValidationField('${item.focusId}')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 border border-rose-200/80 text-xs sm:text-sm text-gray-800 transition group">
+                                    <span class="flex items-center gap-2 font-medium">
+                                        <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                                        <span>${xmlEscape(item.label)}</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-rose-600 group-hover:translate-x-0.5 transition shrink-0 flex items-center gap-0.5">
+                                        <span>แก้ไข</span>
+                                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (missingSigs.length > 0) {
+                htmlParts.push(`
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-pea-purple flex items-center gap-1.5">
+                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-pea-gold"></i>
+                                ส่วนที่ 3: ลายเซ็นประจำช่วงที่เลือก
+                            </span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${missingSigs.length} รายการ</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            ${missingSigs.map(sig => `
+                                <button type="button" onclick="jumpToValidationField('${sig.focusId}')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/90 text-xs sm:text-sm text-gray-800 transition group">
+                                    <span class="flex items-center gap-2 font-medium">
+                                        <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                                        <span>${xmlEscape(sig.label)}</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-amber-800 group-hover:translate-x-0.5 transition shrink-0 flex items-center gap-0.5">
+                                        <span>ไปเซ็น</span>
+                                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `);
+            }
+
+            body.innerHTML = htmlParts.join('');
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeValidationModal(shouldFocusPending = false) {
+            const modal = document.getElementById('validation-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            const targetId = shouldFocusPending ? pendingFocusId : null;
+            pendingFocusId = null;
+            if (targetId) {
+                setTimeout(() => focusTargetElement(targetId), 120);
+            }
+        }
+
+        function jumpToValidationField(focusId) {
+            pendingFocusId = focusId;
+            closeValidationModal(true);
+        }
+
+        // ==========================================
+        // 9. SAVED SIGNATURE VAULT (PIN + WEBAUTHN)
+        // ==========================================
+        const SIG_VAULT_STORAGE_KEY = 'pea_saved_signatures_vault_v1';
+        let activeVaultTargetRole = 'sender';
+        let activeSavePresetRole = 'sender';
+
+        function getSignatureVault() {
+            try {
+                return JSON.parse(localStorage.getItem(SIG_VAULT_STORAGE_KEY) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function setSignatureVault(vaultObj) {
+            localStorage.setItem(SIG_VAULT_STORAGE_KEY, JSON.stringify(vaultObj));
+        }
+
+        async function hashPinValue(pinStr) {
+            const cleanPin = String(pinStr || '').trim();
+            if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+                const buf = new TextEncoder().encode('PEA_SIG_SALT_2026:' + cleanPin);
+                const digest = await window.crypto.subtle.digest('SHA-256', buf);
+                return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let h = 2166136261;
+            for (let i = 0; i < cleanPin.length; i++) {
+                h ^= cleanPin.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return 'fnv_' + (h >>> 0).toString(16);
+        }
+
+        function getSuggestedSignerName(role) {
+            if (role === 'sender') {
+                const v = getFieldValue('input-sender', 'custom-sender');
+                return v && v !== '-' ? v : '';
+            }
+            if (role === 'receiver') {
+                const v = getFieldValue('input-receiver', 'custom-receiver');
+                return v && v !== '-' ? v : '';
+            }
+            const v = getFieldValue('input-manager', 'custom-manager');
+            return v && v !== '-' ? v : '';
+        }
+
+        function openSavePresetModal(role) {
+            activeSavePresetRole = role;
+            const sigData = currentSignatures[role];
+            if (!sigData) {
+                showToast('กรุณาวาดลายเซ็นลงในช่องก่อน แล้วจึงกดบันทึก', 'warning');
+                return;
+            }
+            const nameInp = document.getElementById('preset-owner-name');
+            const pinInp = document.getElementById('preset-pin-input');
+            const prevImg = document.getElementById('preset-preview-img');
+            if (nameInp) nameInp.value = getSuggestedSignerName(role);
+            if (pinInp) pinInp.value = '';
+            if (prevImg) prevImg.src = sigData;
+
+            const modal = document.getElementById('sig-save-preset-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+            setTimeout(() => { if (nameInp && !nameInp.value) nameInp.focus(); else if (pinInp) pinInp.focus(); }, 100);
+        }
+
+        function closeSavePresetModal() {
+            const modal = document.getElementById('sig-save-preset-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function randomChallengeBytes(len = 32) {
+            const arr = new Uint8Array(len);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(arr);
+            } else {
+                for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
+            }
+            return arr;
+        }
+
+        function bytesToBase64(bytes) {
+            let bin = '';
+            const u8 = new Uint8Array(bytes);
+            for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+            return btoa(bin);
+        }
+
+        function base64ToBytes(b64) {
+            const bin = atob(b64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr;
+        }
+
+        async function enrollWebAuthnPasskey(signerName) {
+            if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create) {
+                return null;
+            }
+            try {
+                const publicKey = {
+                    challenge: randomChallengeBytes(32),
+                    rp: {
+                        name: 'PEA Tool Handover'
+                    },
+                    user: {
+                        id: randomChallengeBytes(16),
+                        name: signerName,
+                        displayName: signerName
+                    },
+                    pubKeyCredParams: [
+                        { type: 'public-key', alg: -7 },
+                        { type: 'public-key', alg: -257 }
+                    ],
+                    authenticatorSelection: {
+                        authenticatorAttachment: 'platform',
+                        userVerification: 'required'
+                    },
+                    timeout: 45000
+                };
+                const cred = await navigator.credentials.create({ publicKey });
+                if (!cred || !cred.rawId) return null;
+                return {
+                    credentialIdB64: bytesToBase64(cred.rawId),
+                    enrolledAt: new Date().toISOString()
+                };
+            } catch (err) {
+                console.warn('WebAuthn enroll skipped/cancelled:', err);
+                return null;
+            }
+        }
+
+        async function verifyWebAuthnPasskey(credentialIdB64) {
+            if (!credentialIdB64 || !window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.get) {
+                throw new Error('อุปกรณ์หรือเบราว์เซอร์ไม่รองรับการสแกนตัวตนผ่าน WebAuthn');
+            }
+            const publicKey = {
+                challenge: randomChallengeBytes(32),
+                allowCredentials: [
+                    {
+                        type: 'public-key',
+                        id: base64ToBytes(credentialIdB64),
+                        transports: ['internal']
+                    }
+                ],
+                userVerification: 'required',
+                timeout: 45000
+            };
+            const assertion = await navigator.credentials.get({ publicKey });
+            return Boolean(assertion);
+        }
+
+        async function confirmSaveSignaturePreset() {
+            const nameInp = document.getElementById('preset-owner-name');
+            const pinInp = document.getElementById('preset-pin-input');
+            const bioChk = document.getElementById('preset-enroll-bio');
+            const signerName = (nameInp ? nameInp.value : '').trim();
+            const pinVal = (pinInp ? pinInp.value : '').trim();
+            const sigData = currentSignatures[activeSavePresetRole];
+
+            if (!signerName) {
+                showToast('กรุณาระบุชื่อเจ้าของลายเซ็น', 'warning');
+                if (nameInp) nameInp.focus();
+                return;
+            }
+            if (!pinVal || pinVal.length < 4) {
+                showToast('กรุณาตั้งรหัส PIN อย่างน้อย 4 ตัวอักษร/ตัวเลข', 'warning');
+                if (pinInp) pinInp.focus();
+                return;
+            }
+            if (!sigData) {
+                showToast('ไม่พบข้อมูลลายเซ็นที่จะบันทึก', 'warning');
+                return;
+            }
+
+            let bioRecord = null;
+            if (bioChk && bioChk.checked) {
+                bioRecord = await enrollWebAuthnPasskey(signerName);
+            }
+
+            const pinHash = await hashPinValue(pinVal);
+            const vault = getSignatureVault();
+            vault[signerName] = {
+                name: signerName,
+                pinHash,
+                signatureData: sigData,
+                biometric: bioRecord,
+                updatedAt: new Date().toISOString()
+            };
+            setSignatureVault(vault);
+            closeSavePresetModal();
+
+            if (bioChk && bioChk.checked && !bioRecord) {
+                showToast(`บันทึกลายเซ็นของ "${signerName}" พร้อมรหัส PIN แล้ว (อุปกรณ์นี้ไม่ได้ผูกสแกนตัวตน)`);
+            } else {
+                showToast(`บันทึกลายเซ็นของ "${signerName}" เรียบร้อยแล้ว`);
+            }
+        }
+
+        function openSigVaultModal(role) {
+            activeVaultTargetRole = role;
+            const vault = getSignatureVault();
+            const names = Object.keys(vault);
+            const sel = document.getElementById('sig-vault-signer');
+            const pinInp = document.getElementById('sig-vault-pin');
+            const subtitle = document.getElementById('sig-vault-subtitle');
+
+            const roleLabelMap = {
+                sender: 'ลายเซ็นผู้ส่งมอบ',
+                receiver: 'ลายเซ็นผู้รับมอบ',
+                manager: 'ลายเซ็น ผจก.ลงนาม'
+            };
+            if (subtitle) {
+                subtitle.textContent = `สำหรับ${roleLabelMap[role] || 'ช่องลายเซ็น'} — ยืนยัน PIN หรือสแกนตัวตน`;
+            }
+
+            if (sel) {
+                sel.innerHTML = '';
+                const suggested = getSuggestedSignerName(role);
+                const candidateNames = Array.from(new Set([...names, ...(suggested ? [suggested] : [])]));
+
+                if (candidateNames.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = '-- ยังไม่มีลายเซ็นที่บันทึกไว้ --';
+                    sel.appendChild(opt);
+                } else {
+                    candidateNames.forEach(n => {
+                        const opt = document.createElement('option');
+                        opt.value = n;
+                        opt.textContent = vault[n] ? `${n} (บันทึกแล้ว)` : `${n} (ยังไม่เคยบันทึก)`;
+                        sel.appendChild(opt);
+                    });
+                    if (suggested && candidateNames.includes(suggested)) {
+                        sel.value = suggested;
+                    }
+                }
+            }
+
+            if (pinInp) pinInp.value = '';
+            onVaultSignerChange();
+
+            const modal = document.getElementById('sig-vault-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+            setTimeout(() => { if (pinInp) pinInp.focus(); }, 100);
+        }
+
+        function closeSigVaultModal() {
+            const modal = document.getElementById('sig-vault-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function onVaultSignerChange() {
+            const sel = document.getElementById('sig-vault-signer');
+            const vault = getSignatureVault();
+            const signerName = sel ? sel.value : '';
+            const entry = signerName ? vault[signerName] : null;
+
+            const unlockSec = document.getElementById('sig-vault-unlock-section');
+            const emptyHint = document.getElementById('sig-vault-empty-hint');
+            const delBtn = document.getElementById('sig-vault-delete-btn');
+            const bioHint = document.getElementById('sig-vault-bio-hint');
+
+            if (entry && entry.signatureData) {
+                if (unlockSec) unlockSec.classList.remove('hidden');
+                if (emptyHint) emptyHint.classList.add('hidden');
+                if (delBtn) delBtn.classList.remove('hidden');
+                if (bioHint) {
+                    bioHint.textContent = entry.biometric && entry.biometric.credentialIdB64
+                        ? 'รายการนี้ผูกกับการสแกนนิ้วมือ / สแกนหน้าของอุปกรณ์ไว้แล้ว สามารถกดสแกนตัวตนได้ทันที'
+                        : 'รายการนี้ยังไม่ได้ผูกสแกนนิ้ว/หน้า สามารถปลดล็อกด้วย PIN หรือบันทึกลายเซ็นใหม่พร้อมเลือกสแกนตัวตนได้';
+                }
+            } else {
+                if (unlockSec) unlockSec.classList.add('hidden');
+                if (emptyHint) emptyHint.classList.remove('hidden');
+                if (delBtn) delBtn.classList.add('hidden');
+            }
+        }
+
+        function applyUnlockedSignatureToRole(role, entry) {
+            setSignatureData(role, entry.signatureData);
+            recordHistory();
+            closeSigVaultModal();
+            showToast(`แสดงลายเซ็นของ "${entry.name}" เรียบร้อยแล้ว`);
+        }
+
+        async function unlockSavedSignatureWithPin() {
+            const sel = document.getElementById('sig-vault-signer');
+            const pinInp = document.getElementById('sig-vault-pin');
+            const signerName = sel ? sel.value : '';
+            const pinVal = (pinInp ? pinInp.value : '').trim();
+            const vault = getSignatureVault();
+            const entry = signerName ? vault[signerName] : null;
+
+            if (!entry || !entry.signatureData) {
+                showToast('ไม่พบลายเซ็นที่บันทึกไว้สำหรับชื่อนี้', 'warning');
+                return;
+            }
+            if (!pinVal) {
+                showToast('กรุณากรอกรหัส PIN ก่อนยืนยัน', 'warning');
+                if (pinInp) pinInp.focus();
+                return;
+            }
+
+            const enteredHash = await hashPinValue(pinVal);
+            if (enteredHash !== entry.pinHash) {
+                showToast('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง', 'error');
+                if (pinInp) {
+                    pinInp.select();
+                    pinInp.focus();
+                }
+                return;
+            }
+
+            applyUnlockedSignatureToRole(activeVaultTargetRole, entry);
+        }
+
+        async function unlockSavedSignatureWithBiometric() {
+            const sel = document.getElementById('sig-vault-signer');
+            const signerName = sel ? sel.value : '';
+            const vault = getSignatureVault();
+            const entry = signerName ? vault[signerName] : null;
+
+            if (!entry || !entry.signatureData) {
+                showToast('ไม่พบลายเซ็นที่บันทึกไว้สำหรับชื่อนี้', 'warning');
+                return;
+            }
+            if (!entry.biometric || !entry.biometric.credentialIdB64) {
+                showToast('ชื่อนี้ยังไม่ได้ผูกการสแกนนิ้ว/สแกนหน้า กรุณาใช้รหัส PIN แทน', 'warning');
+                return;
+            }
+
+            try {
+                const ok = await verifyWebAuthnPasskey(entry.biometric.credentialIdB64);
+                if (ok) {
+                    applyUnlockedSignatureToRole(activeVaultTargetRole, entry);
+                } else {
+                    showToast('การยืนยันตัวตนด้วยลายนิ้วมือ/ใบหน้าไม่สำเร็จ', 'error');
+                }
+            } catch (err) {
+                console.warn('Biometric verification failed:', err);
+                showToast(err && err.message ? err.message : 'ไม่สามารถสแกนตัวตนได้ กรุณาใช้รหัส PIN', 'warning');
+            }
+        }
+
+        function deleteSelectedVaultSignature() {
+            const sel = document.getElementById('sig-vault-signer');
+            const signerName = sel ? sel.value : '';
+            if (!signerName) return;
+            const vault = getSignatureVault();
+            if (vault[signerName]) {
+                delete vault[signerName];
+                setSignatureVault(vault);
+                showToast(`ลบลายเซ็นที่บันทึกไว้ของ "${signerName}" แล้ว`);
+                onVaultSignerChange();
+            }
         }
     </script>
 </body>
