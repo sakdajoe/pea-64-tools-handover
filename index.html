@@ -83,15 +83,17 @@
             }
         }
 
-        .sig-canvas {
-            touch-action: none;
+        .sig-vault-box {
             width: 100%;
-            height: 110px;
+            min-height: 110px;
             background-color: #ffffff;
-            border: 1.5px dashed #9ca3af;
+            border: 1.5px solid #e5e7eb;
             border-radius: 0.75rem;
-            cursor: crosshair;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            user-select: none;
         }
         .sig-inline-img {
             max-height: 30px;
@@ -231,7 +233,7 @@
         </div>
     </div>
 
-    <!-- Saved Signature Unlock / Register Modal -->
+    <!-- Saved Signature Unlock Modal -->
     <div id="sig-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pea-dark/60 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="sig-vault-title">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-purple-100 overflow-hidden modal-pop-in">
             <div class="bg-gradient-to-r from-pea-dark via-pea-purple to-[#742589] px-5 py-4 text-white flex items-start justify-between gap-3">
@@ -277,12 +279,15 @@
                     </p>
                 </div>
 
-                <div id="sig-vault-empty-hint" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1.5">
+                <div id="sig-vault-empty-hint" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-2">
                     <div class="font-bold flex items-center gap-1.5">
                         <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
                         <span>ยังไม่มีลายเซ็นที่บันทึกไว้สำหรับชื่อนี้</span>
                     </div>
-                    <p class="text-[11px] text-amber-800">ให้ผู้เซ็นวาดลายเซ็นบนช่องลายเซ็น แล้วกดปุ่ม <strong>"บันทึกลายเซ็นนี้"</strong> (หรือไปที่เมนูตั้งค่า) เพื่อตั้ง PIN และผูกการสแกนตัวตนไว้ใช้งานครั้งถัดไป</p>
+                    <p class="text-[11px] text-amber-800">สามารถอัปโหลดรูปภาพลายเซ็น ตั้งรหัส PIN และผูกสแกนนิ้ว/หน้า ได้ที่เมนู "ตั้งค่าตัวเลือก" ข้อ 6</p>
+                    <button type="button" onclick="goToSettingsSignatureSection()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs py-2 px-3 rounded-xl transition">
+                        ไปที่หน้าบันทึกลายเซ็นครั้งแรก
+                    </button>
                 </div>
             </div>
 
@@ -292,53 +297,6 @@
                 </button>
                 <button type="button" onclick="closeSigVaultModal()" class="ml-auto text-xs font-medium text-gray-600 hover:text-gray-800 px-3.5 py-2 rounded-xl border border-gray-200 bg-white transition">
                     ปิดหน้าต่าง
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Save Signature Preset Modal -->
-    <div id="sig-save-preset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pea-dark/60 backdrop-blur-xs no-print" role="dialog" aria-modal="true">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-purple-100 overflow-hidden modal-pop-in">
-            <div class="bg-gradient-to-r from-pea-purple to-pea-dark px-5 py-4 text-white flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
-                        <i data-lucide="shield-check" class="w-5 h-5 text-pea-gold"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold leading-tight">บันทึกลายเซ็นส่วนตัว</h3>
-                        <p class="text-[11px] text-purple-200 mt-0.5">ตั้งรหัส PIN เพื่อใช้ดึงลายเซ็นในรอบถัดไป</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeSavePresetModal()" class="text-white/80 hover:text-white bg-white/10 p-1.5 rounded-xl transition">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <div class="p-4 sm:p-5 space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">ชื่อเจ้าของลายเซ็น</label>
-                    <input type="text" id="preset-owner-name" placeholder="ระบุชื่อ-นามสกุล..." class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:border-pea-purple focus:bg-white focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">ตั้งรหัส PIN ส่วนตัว (อย่างน้อย 4 ตัว)</label>
-                    <input type="password" id="preset-pin-input" inputmode="numeric" autocomplete="new-password" placeholder="เช่น 1234 หรือรหัสผ่านที่จำง่าย" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm tracking-widest focus:border-pea-purple focus:bg-white focus:outline-none">
-                </div>
-                <label class="flex items-center gap-2 text-xs text-gray-700 pt-1 cursor-pointer select-none">
-                    <input type="checkbox" id="preset-enroll-bio" checked class="rounded border-gray-300 text-pea-purple focus:ring-pea-purple">
-                    <span>เปิดใช้งานสแกนลายนิ้วมือ / สแกนหน้าของอุปกรณ์คู่กัน (ถ้าอุปกรณ์รองรับ)</span>
-                </label>
-                <div class="border border-dashed border-gray-300 rounded-2xl p-2 bg-gray-50 text-center">
-                    <div class="text-[11px] text-gray-500 mb-1">ตัวอย่างลายเซ็นที่จะบันทึก</div>
-                    <img id="preset-preview-img" src="" alt="ตัวอย่างลายเซ็น" class="max-h-20 mx-auto object-contain">
-                </div>
-            </div>
-
-            <div class="px-5 py-3.5 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-2">
-                <button type="button" onclick="closeSavePresetModal()" class="text-xs font-medium text-gray-600 px-3.5 py-2 rounded-xl border border-gray-200 bg-white">ยกเลิก</button>
-                <button type="button" onclick="confirmSaveSignaturePreset()" class="bg-pea-purple hover:bg-pea-dark text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition">
-                    <i data-lucide="check" class="w-4 h-4 text-pea-gold"></i>
-                    <span>บันทึกลายเซ็น</span>
                 </button>
             </div>
         </div>
@@ -442,7 +400,7 @@
                         <input type="text" id="custom-license" onchange="loadDayData()" placeholder="ระบุหมายเลขทะเบียน..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-purple-50/40 px-3 py-2 text-sm focus:outline-none">
                     </div>
 
-                    <!-- ช่วงเวลาเข้าเวร (คงค่าเริ่มต้นตามสถานะด้านบน) -->
+                    <!-- ช่วงเวลาเข้าเวร -->
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-medium text-gray-700 mb-1">ช่วงเวลาเข้าเวร (Shift)</label>
                         <select id="input-shift" onchange="onShiftChange()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2.5 text-sm focus:border-pea-purple focus:bg-white focus:outline-none">
@@ -527,7 +485,6 @@
                         <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                         <input type="text" id="search-tool" oninput="renderToolsList()" placeholder="ค้นหาชื่อเครื่องมือ หรือลำดับที่..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-sm focus:border-pea-purple focus:outline-none">
                     </div>
-                    <!-- แสดงในบรรทัดเดียวและพอดีกรอบ ไม่ตกขอบ -->
                     <div class="flex items-center justify-between gap-1 w-full pb-1" id="category-tabs">
                         <button type="button" onclick="setCategoryFilter('all')" data-cat="all" class="cat-btn active flex-1 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-pea-purple text-white transition">ทั้งหมด (64)</button>
                         <button type="button" onclick="setCategoryFilter('1')" data-cat="1" class="cat-btn flex-1 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 transition">หมวด 1 PPE (6)</button>
@@ -542,13 +499,12 @@
                 <div id="tools-container" class="space-y-2.5 pt-1"></div>
             </div>
 
-            <!-- Section 3: Live Signature Pad -->
+            <!-- Section 3: Saved Signature Only (PIN + Biometrics) -->
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-3.5">
-                <!-- ปรับให้หัวข้อ 3 และปุ่ม Undo, Redo, ล้างทั้งหมด แสดงในบรรทัดเดียวกัน -->
                 <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar border-b border-gray-100 pb-2">
                     <h2 class="text-xs sm:text-sm font-bold text-pea-purple flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                        <i data-lucide="pen-tool" class="w-4 h-4 text-pea-gold shrink-0"></i>
-                        <span>3. วาดลายเซ็นสดบนหน้าจอ (ผู้ส่งมอบ / ผู้รับมอบ / ผจก.)</span>
+                        <i data-lucide="shield-check" class="w-4 h-4 text-pea-gold shrink-0"></i>
+                        <span>3. ลงนามจากลายเซ็นที่บันทึกไว้ (PIN / สแกนนิ้ว / สแกนหน้า)</span>
                     </h2>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" onclick="undoHistory()" disabled title="ย้อนกลับข้อมูลที่กรอกหรือแก้ไขล่าสุด" class="btn-undo text-xs bg-purple-50 text-pea-purple border border-purple-200 hover:bg-purple-100 font-medium px-2.5 py-1.5 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
@@ -565,10 +521,11 @@
                         </button>
                     </div>
                 </div>
-                <p class="text-[11px] text-gray-500">เซ็นด้วยนิ้วบนมือถือ/แท็บเล็ต หรือเมาส์ ลายเซ็นจะแสดงในรายงาน PDF, Excel และ Word อัตโนมัติ</p>
+                <p class="text-[11px] text-gray-500">ปิดการวาดลายเซ็นสดบนหน้าจอ — กรุณากด "ลายเซ็นที่บันทึก" เพื่อยืนยันด้วยรหัส PIN สแกนนิ้ว หรือสแกนหน้า ลายเซ็นจะแสดงในรายงาน PDF, Excel และ Word อัตโนมัติ</p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2">
+                    <!-- ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก) -->
+                    <div id="sig-slot-sender" class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <span class="text-xs font-bold text-gray-800">ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก)</span>
                             <div class="flex items-center gap-1">
@@ -576,21 +533,20 @@
                                     <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
                                     <span>ลายเซ็นที่บันทึก</span>
                                 </button>
-                                <button type="button" onclick="openSavePresetModal('sender')" title="บันทึกลายเซ็นนี้เป็นลายเซ็นส่วนตัว" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
-                                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
-                                    <span>บันทึก</span>
-                                </button>
                                 <button type="button" onclick="clearSignaturePad('sender', true)" class="text-[11px] bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
                                     <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
                                     <span>ล้าง</span>
                                 </button>
                             </div>
                         </div>
-                        <canvas id="sig-canvas-sender" class="sig-canvas"></canvas>
+                        <div id="sig-display-sender" class="sig-vault-box">
+                            <span class="text-xs text-gray-400">ยังไม่ได้ดึงลายเซ็นที่บันทึกไว้</span>
+                        </div>
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............ผู้ส่งมอบ" ของช่วงเวลาที่กำลังเลือก</div>
                     </div>
 
-                    <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2">
+                    <!-- ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก) -->
+                    <div id="sig-slot-receiver" class="bg-gray-50 p-3 rounded-xl border border-gray-200 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <span class="text-xs font-bold text-gray-800">ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก)</span>
                             <div class="flex items-center gap-1">
@@ -598,21 +554,20 @@
                                     <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
                                     <span>ลายเซ็นที่บันทึก</span>
                                 </button>
-                                <button type="button" onclick="openSavePresetModal('receiver')" title="บันทึกลายเซ็นนี้เป็นลายเซ็นส่วนตัว" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
-                                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
-                                    <span>บันทึก</span>
-                                </button>
                                 <button type="button" onclick="clearSignaturePad('receiver', true)" class="text-[11px] bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
                                     <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
                                     <span>ล้าง</span>
                                 </button>
                             </div>
                         </div>
-                        <canvas id="sig-canvas-receiver" class="sig-canvas"></canvas>
+                        <div id="sig-display-receiver" class="sig-vault-box">
+                            <span class="text-xs text-gray-400">ยังไม่ได้ดึงลายเซ็นที่บันทึกไว้</span>
+                        </div>
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............ผู้รับมอบ" ของช่วงเวลาที่กำลังเลือก</div>
                     </div>
 
-                    <div class="sm:col-span-2 bg-purple-50/40 p-3 rounded-xl border border-purple-200/80 space-y-2">
+                    <!-- ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก) -->
+                    <div id="sig-slot-manager" class="sm:col-span-2 bg-purple-50/40 p-3 rounded-xl border border-purple-200/80 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <span class="text-xs font-bold text-pea-dark">ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)</span>
                             <div class="flex items-center gap-1">
@@ -620,17 +575,15 @@
                                     <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
                                     <span>ลายเซ็นที่บันทึก</span>
                                 </button>
-                                <button type="button" onclick="openSavePresetModal('manager')" title="บันทึกลายเซ็นนี้เป็นลายเซ็นส่วนตัว" class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
-                                    <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
-                                    <span>บันทึก</span>
-                                </button>
                                 <button type="button" onclick="clearSignaturePad('manager', true)" class="text-[11px] bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
                                     <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
                                     <span>ล้าง</span>
                                 </button>
                             </div>
                         </div>
-                        <canvas id="sig-canvas-manager" class="sig-canvas"></canvas>
+                        <div id="sig-display-manager" class="sig-vault-box">
+                            <span class="text-xs text-gray-400">ยังไม่ได้ดึงลายเซ็นที่บันทึกไว้</span>
+                        </div>
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............................................................ผจก.ลงนาม" ด้านล่างแบบฟอร์ม</div>
                     </div>
                 </div>
@@ -679,9 +632,9 @@
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
                 <h2 class="text-base font-bold text-pea-purple flex items-center gap-2">
                     <i data-lucide="settings" class="w-5 h-5 text-pea-gold"></i>
-                    จัดการตัวเลือกในระบบ (Dropdown)
+                    จัดการตัวเลือกในระบบ (Dropdown) และลายเซ็น
                 </h2>
-                <p class="text-xs text-gray-500 mt-1">เพิ่มหรือลบรายชื่อสาขา รถ ทะเบียน และรายชื่อพนักงาน เพื่อให้เลือกใช้งานได้สะดวก</p>
+                <p class="text-xs text-gray-500 mt-1">เพิ่มหรือลบรายชื่อสาขา รถ ทะเบียน รายชื่อพนักงาน รวมถึงบันทึกลายเซ็นครั้งแรกเพื่อใช้กดดึงลายเซ็น</p>
             </div>
 
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-200 space-y-3">
@@ -748,6 +701,61 @@
                     <button type="button" onclick="addOption('managers', 'new-manager')" class="bg-pea-purple text-white px-4 py-2 rounded-xl text-sm font-medium">เพิ่ม</button>
                 </div>
                 <div id="list-managers" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Section 6: First-Time Signature Registration & Management -->
+            <div id="settings-signature-section" class="bg-white rounded-2xl p-4 shadow-sm border border-purple-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-pea-dark flex items-center gap-1.5">
+                            <i data-lucide="fingerprint" class="w-4 h-4 text-pea-purple"></i>
+                            6. บันทึกและจัดการลายเซ็นครั้งแรก (PIN / สแกนนิ้ว / สแกนหน้า)
+                        </h3>
+                        <p class="text-[11px] text-gray-500 mt-0.5">อัปโหลดรูปภาพลายเซ็น (.PNG / .JPG) ตั้งรหัส PIN และผูกสแกนนิ้วมือ/สแกนหน้า เพื่อใช้กดดึงลายเซ็นในหน้าฟอร์ม</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">ชื่อเจ้าของลายเซ็น</label>
+                        <input type="text" id="mgr-vault-name" list="mgr-vault-name-datalist" placeholder="ระบุชื่อ-นามสกุล หรือเลือกจากรายชื่อ..." class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm focus:border-pea-purple focus:bg-white focus:outline-none">
+                        <datalist id="mgr-vault-name-datalist"></datalist>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">ตั้งรหัส PIN ส่วนตัว (อย่างน้อย 4 ตัว)</label>
+                        <input type="password" id="mgr-vault-pin" inputmode="numeric" autocomplete="new-password" placeholder="เช่น 1234 หรือรหัสผ่านที่จำง่าย" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-sm tracking-widest focus:border-pea-purple focus:bg-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">เลือกรูปภาพลายเซ็น (แนะนำไฟล์ PNG พื้นหลังใส)</label>
+                    <input type="file" id="mgr-vault-file" accept="image/png,image/jpeg,image/webp" onchange="handleVaultSignatureFileChange(event)" class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-pea-light file:text-pea-purple hover:file:bg-purple-100 cursor-pointer">
+                </div>
+
+                <div class="border border-dashed border-gray-300 rounded-2xl p-3 bg-gray-50 flex items-center justify-center min-h-[88px]">
+                    <img id="mgr-vault-preview" src="" alt="ตัวอย่างลายเซ็น" class="hidden max-h-20 max-w-full object-contain">
+                    <span id="mgr-vault-preview-placeholder" class="text-xs text-gray-400">ยังไม่ได้เลือกรูปภาพลายเซ็น</span>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer select-none">
+                    <input type="checkbox" id="mgr-vault-enroll-bio" checked class="rounded border-gray-300 text-pea-purple focus:ring-pea-purple">
+                    <span>ผูกสแกนลายนิ้วมือ / สแกนหน้าของอุปกรณ์นี้ทันที (ถ้าอุปกรณ์และ HTTPS รองรับ)</span>
+                </label>
+
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="saveNewSignatureFromSettings()" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-pea-gold"></i>
+                        <span>บันทึกลายเซ็นเข้าระบบ</span>
+                    </button>
+                    <button type="button" onclick="clearNewSignatureForm()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
+                        ล้างช่อง
+                    </button>
+                </div>
+
+                <div class="pt-2 border-t border-gray-100 space-y-2">
+                    <div class="text-xs font-bold text-gray-700">รายชื่อลายเซ็นที่บันทึกไว้ในเครื่องนี้</div>
+                    <div id="list-saved-signatures" class="space-y-2"></div>
+                </div>
             </div>
 
             <div class="pt-2 pb-6 text-center">
@@ -1085,7 +1093,6 @@
             applyMaxDateConstraint();
             const dateInp = document.getElementById('input-date');
             const todayStr = getTodayISO();
-            // รีเซ็ตช่อง สาขา, ประจำรถ, หมายเลขทะเบียน, ผู้ส่งมอบ, ผู้รับมอบ, ผจก.ลงนาม ให้กลับไปเป็น Dropdown ว่างเมื่อเปลี่ยนวันที่
             resetHeaderSelectionsToBlank(true);
             if (dateInp.value && dateInp.value > todayStr) {
                 dateInp.value = '';
@@ -1115,140 +1122,32 @@
         }
 
         // ==========================================
-        // 4. INITIALIZATION & DROPDOWN RENDERING
+        // 4. SAVED SIGNATURE SLOTS (NO LIVE DRAWING)
         // ==========================================
         let currentSignatures = {
             sender: null,
             receiver: null,
             manager: null
         };
-        const sigPadInstances = {};
 
-        function initSignaturePad(role) {
-            const canvas = document.getElementById(`sig-canvas-${role}`);
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let drawing = false;
-            let hasDrawn = false;
-
-            function resizeCanvas(preserveData = true) {
-                const prevData = preserveData ? canvas.toDataURL('image/png') : null;
-                const rect = canvas.getBoundingClientRect();
-                const width = Math.max(200, Math.floor(rect.width || 280));
-                const height = 110;
-                const ratio = window.devicePixelRatio || 1;
-                canvas.width = width * ratio;
-                canvas.height = height * ratio;
-                ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-                ctx.lineWidth = 2.4;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.strokeStyle = '#111827';
-                if (preserveData && currentSignatures[role]) {
-                    drawImageToCanvas(role, currentSignatures[role]);
-                } else if (preserveData && hasDrawn && prevData) {
-                    drawImageToCanvas(role, prevData);
-                }
+        function renderSignatureSlotBox(role, dataUrl) {
+            const box = document.getElementById(`sig-display-${role}`);
+            if (!box) return;
+            if (dataUrl) {
+                box.innerHTML = `<img src="${dataUrl}" alt="ลายเซ็นที่บันทึกไว้" class="max-h-20 max-w-full object-contain mx-auto">`;
+            } else {
+                box.innerHTML = `<span class="text-xs text-gray-400">ยังไม่ได้ดึงลายเซ็นที่บันทึกไว้ (กด "ลายเซ็นที่บันทึก")</span>`;
             }
-
-            function getPos(e) {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
-                return {
-                    x: clientX - rect.left,
-                    y: clientY - rect.top
-                };
-            }
-
-            function startDraw(e) {
-                e.preventDefault();
-                drawing = true;
-                hasDrawn = true;
-                const pos = getPos(e);
-                ctx.beginPath();
-                ctx.moveTo(pos.x, pos.y);
-            }
-
-            function moveDraw(e) {
-                if (!drawing) return;
-                e.preventDefault();
-                const pos = getPos(e);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-            }
-
-            function endDraw(e) {
-                if (!drawing) return;
-                if (e) e.preventDefault();
-                drawing = false;
-                ctx.closePath();
-                currentSignatures[role] = canvas.toDataURL('image/png');
-                recordHistory();
-            }
-
-            canvas.addEventListener('mousedown', startDraw);
-            canvas.addEventListener('mousemove', moveDraw);
-            window.addEventListener('mouseup', endDraw);
-
-            canvas.addEventListener('touchstart', startDraw, { passive: false });
-            canvas.addEventListener('touchmove', moveDraw, { passive: false });
-            canvas.addEventListener('touchend', endDraw, { passive: false });
-
-            sigPadInstances[role] = { resizeCanvas };
-            resizeCanvas(false);
-        }
-
-        function drawImageToCanvas(role, dataUrl) {
-            const canvas = document.getElementById(`sig-canvas-${role}`);
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const rect = canvas.getBoundingClientRect();
-            const width = Math.max(200, Math.floor(rect.width || 280));
-            const height = 110;
-            const ratio = window.devicePixelRatio || 1;
-            const targetW = Math.floor(width * ratio);
-            const targetH = Math.floor(height * ratio);
-            if (canvas.width !== targetW || canvas.height !== targetH) {
-                canvas.width = targetW;
-                canvas.height = targetH;
-            }
-            ctx.save();
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.restore();
-            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-            ctx.lineWidth = 2.4;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.strokeStyle = '#111827';
-
-            if (!dataUrl) return;
-            const img = new Image();
-            img.onload = function () {
-                const c = document.getElementById(`sig-canvas-${role}`);
-                if (!c) return;
-                const cCtx = c.getContext('2d');
-                cCtx.save();
-                cCtx.setTransform(1, 0, 0, 1, 0, 0);
-                cCtx.clearRect(0, 0, c.width, c.height);
-                cCtx.drawImage(img, 0, 0, c.width, c.height);
-                cCtx.restore();
-            };
-            img.src = dataUrl;
         }
 
         function setSignatureData(role, dataUrl) {
             currentSignatures[role] = dataUrl || null;
-            drawImageToCanvas(role, currentSignatures[role]);
-            requestAnimationFrame(() => {
-                drawImageToCanvas(role, currentSignatures[role]);
-            });
+            renderSignatureSlotBox(role, currentSignatures[role]);
         }
 
         function clearSignaturePad(role, shouldRecord = false) {
             currentSignatures[role] = null;
-            drawImageToCanvas(role, null);
+            renderSignatureSlotBox(role, null);
             if (shouldRecord) {
                 recordHistory();
                 showToast("ล้างลายเซ็นเรียบร้อยแล้ว");
@@ -1313,16 +1212,8 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            initSignaturePad('sender');
-            initSignaturePad('receiver');
-            initSignaturePad('manager');
-            window.addEventListener('resize', () => {
-                ['sender', 'receiver', 'manager'].forEach(r => {
-                    if (sigPadInstances[r]) sigPadInstances[r].resizeCanvas(true);
-                });
-            });
+            ['sender', 'receiver', 'manager'].forEach(r => renderSignatureSlotBox(r, null));
 
-            // ประจำวันที่: กำหนดขอบเขตสูงสุดไม่เกินวันปัจจุบัน และปล่อยว่างเพื่อให้ผู้บันทึกเลือกเอง
             applyMaxDateConstraint();
             document.getElementById('input-date').value = '';
             document.getElementById('thai-date-preview').textContent = 'วันที่: -';
@@ -1379,6 +1270,7 @@
             populateSelect('input-sender', appOptions.staff, '-- เลือกชื่อผู้ส่งมอบ --', 'พิมพ์ชื่อผู้ส่งมอบเอง...');
             populateSelect('input-receiver', appOptions.staff, '-- เลือกชื่อผู้รับมอบ --', 'พิมพ์ชื่อผู้รับมอบเอง...');
             populateSelect('input-manager', appOptions.managers, '-- เลือก ผจก.ลงนาม --', 'พิมพ์ชื่อ ผจก. เอง...');
+            syncSignatureNameDatalist();
         }
 
         function handleCustomSelect(type) {
@@ -1916,13 +1808,13 @@
             if (!currentSignatures.sender) {
                 missingSigs.push({
                     label: 'ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก)',
-                    focusId: 'sig-canvas-sender'
+                    focusId: 'sig-slot-sender'
                 });
             }
             if (!currentSignatures.receiver) {
                 missingSigs.push({
                     label: 'ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก)',
-                    focusId: 'sig-canvas-receiver'
+                    focusId: 'sig-slot-receiver'
                 });
             }
 
@@ -2620,8 +2512,19 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 renderReportPreview();
             } else if (tabName === 'form') {
                 loadDayData(false, false);
+            } else if (tabName === 'settings') {
+                renderSettingsLists();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToSettingsSignatureSection() {
+            closeSigVaultModal();
+            switchTab('settings');
+            setTimeout(() => {
+                const sec = document.getElementById('settings-signature-section');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 150);
         }
 
         function renderSettingsLists() {
@@ -2639,6 +2542,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                     container.appendChild(chip);
                 });
             });
+            renderSavedSignaturesList();
         }
 
         function addOption(key, inputId) {
@@ -2788,8 +2692,8 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-pea-purple flex items-center gap-1.5">
-                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-pea-gold"></i>
-                                ส่วนที่ 3: ลายเซ็นประจำช่วงที่เลือก
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-pea-gold"></i>
+                                ส่วนที่ 3: ลายเซ็นที่บันทึกไว้ประจำช่วงที่เลือก
                             </span>
                             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${missingSigs.length} รายการ</span>
                         </div>
@@ -2801,7 +2705,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                                         <span>${xmlEscape(sig.label)}</span>
                                     </span>
                                     <span class="text-[11px] font-semibold text-amber-800 group-hover:translate-x-0.5 transition shrink-0 flex items-center gap-0.5">
-                                        <span>ไปเซ็น</span>
+                                        <span>ไปดึงลายเซ็น</span>
                                         <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                                     </span>
                                 </button>
@@ -2843,7 +2747,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
         // ==========================================
         const SIG_VAULT_STORAGE_KEY = 'pea_saved_signatures_vault_v1';
         let activeVaultTargetRole = 'sender';
-        let activeSavePresetRole = 'sender';
+        let pendingUploadedSignatureDataUrl = null;
 
         function getSignatureVault() {
             try {
@@ -2885,36 +2789,174 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             return v && v !== '-' ? v : '';
         }
 
-        function openSavePresetModal(role) {
-            activeSavePresetRole = role;
-            const sigData = currentSignatures[role];
-            if (!sigData) {
-                showToast('กรุณาวาดลายเซ็นลงในช่องก่อน แล้วจึงกดบันทึก', 'warning');
-                return;
-            }
-            const nameInp = document.getElementById('preset-owner-name');
-            const pinInp = document.getElementById('preset-pin-input');
-            const prevImg = document.getElementById('preset-preview-img');
-            if (nameInp) nameInp.value = getSuggestedSignerName(role);
-            if (pinInp) pinInp.value = '';
-            if (prevImg) prevImg.src = sigData;
-
-            const modal = document.getElementById('sig-save-preset-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
-            }
-            setTimeout(() => { if (nameInp && !nameInp.value) nameInp.focus(); else if (pinInp) pinInp.focus(); }, 100);
+        function syncSignatureNameDatalist() {
+            const dl = document.getElementById('mgr-vault-name-datalist');
+            if (!dl) return;
+            const names = Array.from(new Set([
+                ...(appOptions.staff || []),
+                ...(appOptions.managers || [])
+            ]));
+            dl.innerHTML = names.map(n => `<option value="${xmlEscape(n)}"></option>`).join('');
         }
 
-        function closeSavePresetModal() {
-            const modal = document.getElementById('sig-save-preset-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+        function handleVaultSignatureFileChange(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('กรุณาเลือกไฟล์รูปภาพ (.png, .jpg, .webp)', 'warning');
+                return;
+            }
+            if (file.size > 1.5 * 1024 * 1024) {
+                showToast('ขนาดไฟล์รูปภาพใหญ่เกินไป (แนะนำไม่เกิน 1.5 MB)', 'warning');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxW = 600;
+                    const maxH = 240;
+                    let w = img.width;
+                    let h = img.height;
+                    const scale = Math.min(1, maxW / w, maxH / h);
+                    w = Math.max(1, Math.round(w * scale));
+                    h = Math.max(1, Math.round(h * scale));
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    pendingUploadedSignatureDataUrl = canvas.toDataURL('image/png');
+                    const prevImg = document.getElementById('mgr-vault-preview');
+                    const placeholder = document.getElementById('mgr-vault-preview-placeholder');
+                    if (prevImg) {
+                        prevImg.src = pendingUploadedSignatureDataUrl;
+                        prevImg.classList.remove('hidden');
+                    }
+                    if (placeholder) {
+                        placeholder.classList.add('hidden');
+                    }
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearNewSignatureForm() {
+            pendingUploadedSignatureDataUrl = null;
+            const nameInp = document.getElementById('mgr-vault-name');
+            const pinInp = document.getElementById('mgr-vault-pin');
+            const fileInp = document.getElementById('mgr-vault-file');
+            const prevImg = document.getElementById('mgr-vault-preview');
+            const placeholder = document.getElementById('mgr-vault-preview-placeholder');
+            if (nameInp) nameInp.value = '';
+            if (pinInp) pinInp.value = '';
+            if (fileInp) fileInp.value = '';
+            if (prevImg) {
+                prevImg.src = '';
+                prevImg.classList.add('hidden');
+            }
+            if (placeholder) placeholder.classList.remove('hidden');
+        }
+
+        async function saveNewSignatureFromSettings() {
+            const nameInp = document.getElementById('mgr-vault-name');
+            const pinInp = document.getElementById('mgr-vault-pin');
+            const bioChk = document.getElementById('mgr-vault-enroll-bio');
+
+            const signerName = (nameInp ? nameInp.value : '').trim();
+            const pinVal = (pinInp ? pinInp.value : '').trim();
+
+            if (!signerName) {
+                showToast('กรุณาระบุชื่อเจ้าของลายเซ็น', 'warning');
+                if (nameInp) nameInp.focus();
+                return;
+            }
+            if (!pinVal || pinVal.length < 4) {
+                showToast('กรุณาตั้งรหัส PIN อย่างน้อย 4 ตัวอักษร/ตัวเลข', 'warning');
+                if (pinInp) pinInp.focus();
+                return;
+            }
+            if (!pendingUploadedSignatureDataUrl) {
+                showToast('กรุณาเลือกรูปภาพลายเซ็นก่อนบันทึก', 'warning');
+                return;
+            }
+
+            let bioRecord = null;
+            let enrolledBio = false;
+            if (bioChk && bioChk.checked) {
+                const res = await enrollWebAuthnPasskey(signerName);
+                if (res && res.credentialIdB64) {
+                    bioRecord = res;
+                    enrolledBio = true;
+                }
+            }
+
+            const pinHash = await hashPinValue(pinVal);
+            const vault = getSignatureVault();
+            vault[signerName] = {
+                name: signerName,
+                pinHash,
+                signatureData: pendingUploadedSignatureDataUrl,
+                biometric: bioRecord,
+                updatedAt: new Date().toISOString()
+            };
+            setSignatureVault(vault);
+            renderSavedSignaturesList();
+            clearNewSignatureForm();
+
+            showToast(
+                enrolledBio
+                    ? `บันทึกลายเซ็นและผูกสแกนนิ้ว/หน้าของ "${signerName}" เรียบร้อยแล้ว`
+                    : `บันทึกลายเซ็นของ "${signerName}" พร้อมรหัส PIN เรียบร้อยแล้ว`
+            );
+        }
+
+        function renderSavedSignaturesList() {
+            syncSignatureNameDatalist();
+            const container = document.getElementById('list-saved-signatures');
+            if (!container) return;
+
+            const vault = getSignatureVault();
+            const names = Object.keys(vault);
+
+            if (names.length === 0) {
+                container.innerHTML = `<div class="text-xs text-gray-400 py-2">ยังไม่มีลายเซ็นที่บันทึกไว้ในเครื่องนี้</div>`;
+                return;
+            }
+
+            container.innerHTML = names.map(name => {
+                const item = vault[name];
+                const hasBio = Boolean(item.biometric && item.biometric.credentialIdB64);
+                return `
+                    <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-gray-200 bg-gray-50/70">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${item.signatureData}" alt="${xmlEscape(name)}" class="h-10 w-20 object-contain bg-white rounded-lg border border-gray-200 p-1 shrink-0">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-gray-800 truncate">${xmlEscape(name)}</div>
+                                <div class="text-[10px] ${hasBio ? 'text-emerald-700' : 'text-gray-500'}">
+                                    ${hasBio ? 'PIN + ผูกสแกนนิ้ว/สแกนหน้าแล้ว' : 'ยืนยันด้วยรหัส PIN'}
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteVaultSignatureByName('${encodeURIComponent(name)}')" class="text-xs text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg font-medium shrink-0 transition">
+                            ลบ
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteVaultSignatureByName(encodedName) {
+            const name = decodeURIComponent(encodedName);
+            const vault = getSignatureVault();
+            if (vault[name]) {
+                delete vault[name];
+                setSignatureVault(vault);
+                renderSavedSignaturesList();
+                showToast(`ลบลายเซ็นของ "${name}" แล้ว`);
             }
         }
 
@@ -3024,62 +3066,6 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             };
             const assertion = await navigator.credentials.get({ publicKey });
             return Boolean(assertion);
-        }
-
-        async function confirmSaveSignaturePreset() {
-            const nameInp = document.getElementById('preset-owner-name');
-            const pinInp = document.getElementById('preset-pin-input');
-            const bioChk = document.getElementById('preset-enroll-bio');
-            const signerName = (nameInp ? nameInp.value : '').trim();
-            const pinVal = (pinInp ? pinInp.value : '').trim();
-            const sigData = currentSignatures[activeSavePresetRole];
-
-            if (!signerName) {
-                showToast('กรุณาระบุชื่อเจ้าของลายเซ็น', 'warning');
-                if (nameInp) nameInp.focus();
-                return;
-            }
-            if (!pinVal || pinVal.length < 4) {
-                showToast('กรุณาตั้งรหัส PIN อย่างน้อย 4 ตัวอักษร/ตัวเลข', 'warning');
-                if (pinInp) pinInp.focus();
-                return;
-            }
-            if (!sigData) {
-                showToast('ไม่พบข้อมูลลายเซ็นที่จะบันทึก', 'warning');
-                return;
-            }
-
-            let bioRecord = null;
-            let bioStatus = null;
-            if (bioChk && bioChk.checked) {
-                const res = await enrollWebAuthnPasskey(signerName);
-                if (res && res.credentialIdB64) {
-                    bioRecord = res;
-                    bioStatus = 'enrolled';
-                } else {
-                    bioStatus = res ? res.error : 'failed';
-                }
-            }
-
-            const pinHash = await hashPinValue(pinVal);
-            const vault = getSignatureVault();
-            vault[signerName] = {
-                name: signerName,
-                pinHash,
-                signatureData: sigData,
-                biometric: bioRecord,
-                updatedAt: new Date().toISOString()
-            };
-            setSignatureVault(vault);
-            closeSavePresetModal();
-
-            if (bioStatus === 'enrolled') {
-                showToast(`บันทึกลายเซ็นและผูกสแกนนิ้ว/หน้าของ "${signerName}" เรียบร้อยแล้ว`);
-            } else if (bioChk && bioChk.checked) {
-                showToast(`บันทึกลายเซ็นของ "${signerName}" พร้อม PIN แล้ว (ยังไม่ได้ผูกสแกนนิ้ว/หน้า สามารถกดผูกเพิ่มได้ในหน้าดึงลายเซ็น)`, 'warning');
-            } else {
-                showToast(`บันทึกลายเซ็นของ "${signerName}" เรียบร้อยแล้ว`);
-            }
         }
 
         function openSigVaultModal(role) {
@@ -3194,6 +3180,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 vault[signerName] = entry;
                 setSignatureVault(vault);
                 onVaultSignerChange();
+                renderSavedSignaturesList();
                 showToast(`ผูกสแกนนิ้ว/หน้าให้ "${signerName}" สำเร็จแล้ว สามารถกดสแกนได้เลย`);
             } else if (res && res.error === 'unsupported') {
                 showToast('อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการสแกนนิ้ว/หน้า (ต้องใช้ HTTPS และอุปกรณ์ที่รองรับ Biometrics/Passkey)', 'warning');
@@ -3278,6 +3265,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             if (vault[signerName]) {
                 delete vault[signerName];
                 setSignatureVault(vault);
+                renderSavedSignaturesList();
                 showToast(`ลบลายเซ็นที่บันทึกไว้ของ "${signerName}" แล้ว`);
                 onVaultSignerChange();
             }
