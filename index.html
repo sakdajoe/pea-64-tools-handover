@@ -842,7 +842,7 @@
                 </div>
 
                 <div class="pt-2 border-t border-gray-100 space-y-2">
-                    <div class="text-xs font-bold text-gray-700">รายชื่อลายเซ็นที่บันทึกไว้ในเครื่องนี้</div>
+                    <div class="text-xs font-bold text-gray-700">รายชื่อลายเซ็นที่บันทึกไว้ (ซิงค์อัตโนมัติทุกอุปกรณ์ผ่าน Google Sheet)</div>
                     <div id="list-saved-signatures" class="space-y-2"></div>
                 </div>
             </div>
@@ -1311,6 +1311,9 @@
             populateAllDropdowns();
             resetHeaderSelectionsToBlank(true);
             renderSettingsLists();
+            syncSignatureVaultFromCloud(false).then(() => {
+                renderSavedSignaturesList();
+            });
             initVaultCanvasEvents();
             attachInputHistoryListeners();
 
@@ -2635,6 +2638,9 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 });
             });
             renderSavedSignaturesList();
+            syncSignatureVaultFromCloud(false).then(() => {
+                renderSavedSignaturesList();
+            });
         }
 
         function addOption(key, inputId) {
@@ -2860,6 +2866,84 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
 
         function setSignatureVault(vaultObj) {
             localStorage.setItem(SIG_VAULT_STORAGE_KEY, JSON.stringify(vaultObj));
+        }
+
+        async function syncSignatureVaultFromCloud(showErrorToast = false) {
+            const cloudUrl = getCloudWebAppUrl();
+            const localVault = getSignatureVault();
+            if (!cloudUrl) return localVault;
+
+            try {
+                const url = new URL(cloudUrl);
+                url.searchParams.set('action', 'get_signature_vault');
+                url.searchParams.set('_t', String(Date.now()));
+                const res = await fetch(url.toString(), { method: 'GET' });
+                if (!res.ok) return localVault;
+
+                const data = await res.json();
+                if (!data || !data.ok || !data.vault || typeof data.vault !== 'object') {
+                    return localVault;
+                }
+
+                const merged = { ...localVault };
+                Object.keys(data.vault).forEach(name => {
+                    const remoteItem = data.vault[name];
+                    const localItem = merged[name];
+                    if (!remoteItem || !remoteItem.signatureData) return;
+
+                    if (!localItem) {
+                        merged[name] = remoteItem;
+                    } else {
+                        const remoteTime = Date.parse(remoteItem.updatedAt || 0) || 0;
+                        const localTime = Date.parse(localItem.updatedAt || 0) || 0;
+                        merged[name] = {
+                            ...(remoteTime >= localTime ? remoteItem : localItem),
+                            biometric: (localItem.biometric && localItem.biometric.credentialIdB64)
+                                ? localItem.biometric
+                                : (remoteItem.biometric || null)
+                        };
+                    }
+                });
+
+                setSignatureVault(merged);
+                return merged;
+            } catch (err) {
+                console.warn('ดึงคลังลายเซ็นจาก Google Sheet ไม่สำเร็จ:', err);
+                if (showErrorToast) {
+                    showToast('ดึงลายเซ็นจากคลาวด์ไม่สำเร็จ ใช้ข้อมูลในเครื่องแทน', 'warning');
+                }
+                return localVault;
+            }
+        }
+
+        async function pushVaultEntryToCloud(name, entry) {
+            const cloudUrl = getCloudWebAppUrl();
+            if (!cloudUrl || !name || !entry) return;
+            try {
+                await sendPayloadToGoogleSheet({
+                    action: 'save_signature_vault',
+                    name: name,
+                    pinHash: entry.pinHash || '',
+                    signatureData: entry.signatureData || '',
+                    biometric: entry.biometric || null,
+                    updatedAt: entry.updatedAt || new Date().toISOString()
+                });
+            } catch (err) {
+                console.warn('ซิงค์ลายเซ็นขึ้น Google Sheet ไม่สำเร็จ:', err);
+            }
+        }
+
+        async function deleteVaultEntryFromCloud(name) {
+            const cloudUrl = getCloudWebAppUrl();
+            if (!cloudUrl || !name) return;
+            try {
+                await sendPayloadToGoogleSheet({
+                    action: 'delete_signature_vault',
+                    name: name
+                });
+            } catch (err) {
+                console.warn('ลบลายเซ็นบน Google Sheet ไม่สำเร็จ:', err);
+            }
         }
 
         async function hashPinValue(pinStr) {
@@ -3356,8 +3440,11 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 : (isEditingExisting && editingVaultExistingEntry.pinHash ? editingVaultExistingEntry.pinHash : await hashPinValue('0000'));
 
             const vault = getSignatureVault();
-            if (isEditingExisting && editingVaultOriginalName && editingVaultOriginalName !== signerName && vault[editingVaultOriginalName]) {
-                delete vault[editingVaultOriginalName];
+            const renamedFrom = (isEditingExisting && editingVaultOriginalName && editingVaultOriginalName !== signerName)
+                ? editingVaultOriginalName
+                : null;
+            if (renamedFrom && vault[renamedFrom]) {
+                delete vault[renamedFrom];
             }
 
             vault[signerName] = {
@@ -3368,6 +3455,10 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 updatedAt: new Date().toISOString()
             };
             setSignatureVault(vault);
+            if (renamedFrom) {
+                await deleteVaultEntryFromCloud(renamedFrom);
+            }
+            await pushVaultEntryToCloud(signerName, vault[signerName]);
             renderSavedSignaturesList();
             clearNewSignatureForm();
 
@@ -3421,12 +3512,13 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             }).join('');
         }
 
-        function deleteVaultSignatureByName(encodedName) {
+        async function deleteVaultSignatureByName(encodedName) {
             const name = decodeURIComponent(encodedName);
             const vault = getSignatureVault();
             if (vault[name]) {
                 delete vault[name];
                 setSignatureVault(vault);
+                await deleteVaultEntryFromCloud(name);
                 if (editingVaultOriginalName === name) {
                     clearNewSignatureForm();
                 }
@@ -3543,11 +3635,43 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             return Boolean(assertion);
         }
 
-        function openSigVaultModal(role) {
-            activeVaultTargetRole = role;
-            const vault = getSignatureVault();
-            const names = Object.keys(vault);
+        function populateSigVaultSignerSelect(role, vault) {
             const sel = document.getElementById('sig-vault-signer');
+            if (!sel) return;
+            const prevSelected = sel.value;
+            const names = Object.keys(vault);
+            sel.innerHTML = '';
+            const suggested = getSuggestedSignerName(role);
+            const candidateNames = Array.from(new Set([...names, ...(suggested ? [suggested] : [])]));
+
+            if (candidateNames.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = '-- ยังไม่มีลายเซ็นที่บันทึกไว้ --';
+                sel.appendChild(opt);
+            } else {
+                candidateNames.forEach(n => {
+                    const opt = document.createElement('option');
+                    opt.value = n;
+                    if (vault[n]) {
+                        const hasBio = Boolean(vault[n].biometric && vault[n].biometric.credentialIdB64);
+                        opt.textContent = hasBio ? `${n} (บันทึกแล้ว • ผูกสแกนแล้ว)` : `${n} (บันทึกแล้ว)`;
+                    } else {
+                        opt.textContent = `${n} (ยังไม่เคยบันทึก)`;
+                    }
+                    sel.appendChild(opt);
+                });
+                if (prevSelected && candidateNames.includes(prevSelected)) {
+                    sel.value = prevSelected;
+                } else if (suggested && candidateNames.includes(suggested)) {
+                    sel.value = suggested;
+                }
+            }
+        }
+
+        async function openSigVaultModal(role) {
+            activeVaultTargetRole = role;
+            const localVault = getSignatureVault();
             const pinInp = document.getElementById('sig-vault-pin');
             const subtitle = document.getElementById('sig-vault-subtitle');
 
@@ -3560,34 +3684,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 subtitle.textContent = `สำหรับ${roleLabelMap[role] || 'ช่องลายเซ็น'} — ยืนยัน PIN หรือสแกนตัวตน`;
             }
 
-            if (sel) {
-                sel.innerHTML = '';
-                const suggested = getSuggestedSignerName(role);
-                const candidateNames = Array.from(new Set([...names, ...(suggested ? [suggested] : [])]));
-
-                if (candidateNames.length === 0) {
-                    const opt = document.createElement('option');
-                    opt.value = '';
-                    opt.textContent = '-- ยังไม่มีลายเซ็นที่บันทึกไว้ --';
-                    sel.appendChild(opt);
-                } else {
-                    candidateNames.forEach(n => {
-                        const opt = document.createElement('option');
-                        opt.value = n;
-                        if (vault[n]) {
-                            const hasBio = Boolean(vault[n].biometric && vault[n].biometric.credentialIdB64);
-                            opt.textContent = hasBio ? `${n} (บันทึกแล้ว • ผูกสแกนแล้ว)` : `${n} (บันทึกแล้ว)`;
-                        } else {
-                            opt.textContent = `${n} (ยังไม่เคยบันทึก)`;
-                        }
-                        sel.appendChild(opt);
-                    });
-                    if (suggested && candidateNames.includes(suggested)) {
-                        sel.value = suggested;
-                    }
-                }
-            }
-
+            populateSigVaultSignerSelect(role, localVault);
             if (pinInp) pinInp.value = '';
             onVaultSignerChange();
 
@@ -3600,6 +3697,10 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 window.lucide.createIcons();
             }
             setTimeout(() => { if (pinInp) pinInp.focus(); }, 100);
+
+            const syncedVault = await syncSignatureVaultFromCloud(false);
+            populateSigVaultSignerSelect(role, syncedVault);
+            onVaultSignerChange();
         }
 
         function closeSigVaultModal() {
@@ -3654,6 +3755,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 entry.updatedAt = new Date().toISOString();
                 vault[signerName] = entry;
                 setSignatureVault(vault);
+                await pushVaultEntryToCloud(signerName, entry);
                 onVaultSignerChange();
                 renderSavedSignaturesList();
                 showToast(`ผูกสแกนนิ้ว/หน้าให้ "${signerName}" สำเร็จแล้ว สามารถกดสแกนได้เลย`);
@@ -3732,7 +3834,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             }
         }
 
-        function deleteSelectedVaultSignature() {
+        async function deleteSelectedVaultSignature() {
             const sel = document.getElementById('sig-vault-signer');
             const signerName = sel ? sel.value : '';
             if (!signerName) return;
@@ -3740,6 +3842,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             if (vault[signerName]) {
                 delete vault[signerName];
                 setSignatureVault(vault);
+                await deleteVaultEntryFromCloud(signerName);
                 if (editingVaultOriginalName === signerName) {
                     clearNewSignatureForm();
                 }
