@@ -13,6 +13,123 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
+    <!-- PWA Manifest & Icons (Generated SVG Data URLs for zero external asset dependency) -->
+    <meta name="application-name" content="ส่งมอบเครื่องมือ 64 รายการ">
+    <meta name="theme-color" content="#5B1A6C">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ส่งมอบเครื่องมือ">
+    <link id="pwa-apple-touch-icon" rel="apple-touch-icon" href="">
+    <link id="pwa-favicon-icon" rel="icon" type="image/svg+xml" href="">
+    <link id="pwa-manifest-link" rel="manifest" href="">
+    <script>
+        (function initPwaManifestAndIcons() {
+            const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#3D0F49"/>
+                        <stop offset="55%" stop-color="#5B1A6C"/>
+                        <stop offset="100%" stop-color="#742589"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+                <circle cx="256" cy="256" r="168" fill="none" stroke="#D49E2A" stroke-width="10" stroke-opacity="0.35"/>
+                <path d="M286 92 L146 276 H248 L226 420 L366 236 H264 Z" fill="#FACC15" stroke="#FEF08A" stroke-width="8" stroke-linejoin="round"/>
+            </svg>`;
+            const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+
+            function buildPngIconDataUrl(size) {
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = size;
+                    c.height = size;
+                    const ctx = c.getContext('2d');
+                    const grad = ctx.createLinearGradient(0, 0, size, size);
+                    grad.addColorStop(0, '#3D0F49');
+                    grad.addColorStop(0.55, '#5B1A6C');
+                    grad.addColorStop(1, '#742589');
+                    const r = size * 0.22;
+                    ctx.beginPath();
+                    ctx.roundRect(0, 0, size, size, r);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+
+                    ctx.save();
+                    ctx.translate(size * 0.5, size * 0.5);
+                    ctx.scale(size / 512, size / 512);
+                    ctx.translate(-256, -256);
+                    ctx.beginPath();
+                    ctx.moveTo(286, 92);
+                    ctx.lineTo(146, 276);
+                    ctx.lineTo(248, 276);
+                    ctx.lineTo(226, 420);
+                    ctx.lineTo(366, 236);
+                    ctx.lineTo(264, 236);
+                    ctx.closePath();
+                    ctx.fillStyle = '#FACC15';
+                    ctx.fill();
+                    ctx.lineWidth = 8;
+                    ctx.strokeStyle = '#FEF08A';
+                    ctx.stroke();
+                    ctx.restore();
+
+                    return c.toDataURL('image/png');
+                } catch (e) {
+                    return svgDataUrl;
+                }
+            }
+
+            const icon192 = buildPngIconDataUrl(192);
+            const icon512 = buildPngIconDataUrl(512);
+
+            const favEl = document.getElementById('pwa-favicon-icon');
+            if (favEl) favEl.href = svgDataUrl;
+
+            const appleEl = document.getElementById('pwa-apple-touch-icon');
+            if (appleEl) appleEl.href = icon192;
+
+            const manifestObj = {
+                name: 'แบบฟอร์มส่งมอบเครื่องมือ 64 รายการ - กฟภ.',
+                short_name: 'ส่งมอบเครื่องมือ',
+                description: 'ส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟ 4 ตัน จำนวน 64 รายการ',
+                start_url: './',
+                scope: './',
+                display: 'standalone',
+                orientation: 'portrait-primary',
+                background_color: '#5B1A6C',
+                theme_color: '#5B1A6C',
+                icons: [
+                    {
+                        src: icon192,
+                        sizes: '192x192',
+                        type: 'image/png',
+                        purpose: 'any maskable'
+                    },
+                    {
+                        src: icon512,
+                        sizes: '512x512',
+                        type: 'image/png',
+                        purpose: 'any maskable'
+                    }
+                ]
+            };
+
+            try {
+                const manifestStr = JSON.stringify(manifestObj);
+                const blob = new Blob([manifestStr], { type: 'application/manifest+json;charset=utf-8' });
+                const blobUrl = URL.createObjectURL(blob);
+                const linkEl = document.getElementById('pwa-manifest-link');
+                if (linkEl) linkEl.href = blobUrl;
+            } catch (e) {
+                const linkEl = document.getElementById('pwa-manifest-link');
+                if (linkEl) {
+                    linkEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+                }
+            }
+        })();
+    </script>
+
     <script>
         tailwind.config = {
             theme: {
