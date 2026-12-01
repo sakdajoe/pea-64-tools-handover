@@ -292,7 +292,7 @@
                 <div class="flex items-center space-x-2 shrink-0">
                     <button type="button" onclick="loadDayData(true)" title="ดึงข้อมูลล่าสุดจาก Google Sheet" class="text-[11px] font-medium bg-white/12 hover:bg-white/22 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/25 flex items-center gap-1.5 transition active:scale-95 shadow-sm whitespace-nowrap">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#F6C956] shrink-0"></i>
-                        <span id="header-status-badge">ซิงค์ข้อมูล</span>
+                        <span id="header-status-badge">Refresh</span>
                     </button>
                 </div>
             </div>
@@ -587,27 +587,31 @@
             </div>
 
             <!-- Section 1: Header Details -->
-            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-gray-100 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-pea-purple to-pea-dark text-white flex items-center justify-center text-xs font-bold shadow-sm shrink-0">
+            <div class="bg-white rounded-3xl p-3.5 sm:p-5 shadow-card border border-gray-100 space-y-4">
+                <div class="flex items-center justify-between gap-1.5 border-b border-gray-100 pb-3 min-w-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+                        <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-gradient-to-br from-pea-purple to-pea-dark text-white flex items-center justify-center text-[11px] sm:text-xs font-bold shadow-sm shrink-0">
                             1
                         </div>
-                        <div>
-                            <h2 class="text-sm font-bold text-pea-dark flex items-center gap-1.5">
+                        <div class="min-w-0">
+                            <h2 class="text-[11px] sm:text-sm font-bold text-pea-dark flex items-center gap-1 whitespace-nowrap truncate">
                                 ข้อมูลทั่วไปและช่วงเวลาเข้าเวร
                             </h2>
-                            <p class="text-[11px] text-gray-400">ระบุหน่วยงาน รถปฏิบัติงาน และรายชื่อผู้เกี่ยวข้อง</p>
+                            <p class="hidden sm:block text-[11px] text-gray-400 truncate">ระบุหน่วยงาน รถปฏิบัติงาน และรายชื่อผู้เกี่ยวข้อง</p>
                         </div>
                     </div>
-                    <div class="flex items-center flex-nowrap gap-1.5 shrink-0">
-                        <button type="button" onclick="undoHistory()" disabled title="ย้อนกลับข้อมูลที่กรอกหรือแก้ไขล่าสุด" class="btn-undo text-xs bg-pea-light text-pea-purple border border-pea-soft hover:bg-pea-soft/60 font-medium px-2.5 py-1 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
-                            <i data-lucide="undo-2" class="w-3.5 h-3.5 shrink-0"></i>
+                    <div class="flex items-center flex-nowrap gap-1 sm:gap-1.5 shrink-0">
+                        <button type="button" onclick="undoHistory()" disabled title="ย้อนกลับข้อมูลที่กรอกหรือแก้ไขล่าสุด" class="btn-undo text-[10px] sm:text-xs bg-pea-light text-pea-purple border border-pea-soft hover:bg-pea-soft/60 font-medium px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl flex items-center gap-0.5 sm:gap-1 whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
+                            <i data-lucide="undo-2" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
                             <span>Undo</span>
                         </button>
-                        <button type="button" onclick="redoHistory()" disabled title="ทำซ้ำข้อมูลที่ย้อนกลับไป" class="btn-redo text-xs bg-pea-light text-pea-purple border border-pea-soft hover:bg-pea-soft/60 font-medium px-2.5 py-1 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
-                            <i data-lucide="redo-2" class="w-3.5 h-3.5 shrink-0"></i>
+                        <button type="button" onclick="redoHistory()" disabled title="ทำซ้ำข้อมูลที่ย้อนกลับไป" class="btn-redo text-[10px] sm:text-xs bg-pea-light text-pea-purple border border-pea-soft hover:bg-pea-soft/60 font-medium px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl flex items-center gap-0.5 sm:gap-1 whitespace-nowrap shrink-0 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
+                            <i data-lucide="redo-2" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
                             <span>Redo</span>
+                        </button>
+                        <button type="button" onclick="clearSection1Fields()" title="ล้างข้อมูลทั้งหมดในข้อ 1" class="text-[10px] sm:text-xs bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-medium px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl flex items-center gap-0.5 sm:gap-1 whitespace-nowrap shrink-0 transition active:scale-95">
+                            <i data-lucide="trash-2" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
+                            <span>ล้างทั้งหมด</span>
                         </button>
                     </div>
                 </div>
@@ -755,13 +759,13 @@
                         <i data-lucide="search" class="w-4 h-4 text-pea-purple/60 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                         <input type="text" id="search-tool" oninput="renderToolsList()" placeholder="ค้นหาชื่อเครื่องมือ หรือพิมพ์ลำดับที่ (1-64)..." class="modern-input w-full pl-10 pr-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 text-sm focus:outline-none">
                     </div>
-                    <div class="flex items-center justify-between gap-1 w-full flex-nowrap pb-1 min-w-0" id="category-tabs">
-                        <button type="button" onclick="setCategoryFilter('all')" data-cat="all" class="cat-btn active flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-semibold text-center bg-pea-purple text-white shadow-xs transition">ทั้งหมด (64)</button>
-                        <button type="button" onclick="setCategoryFilter('1')" data-cat="1" class="cat-btn flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-medium text-center bg-gray-100 text-gray-700 transition">หมวด 1 PPE (6)</button>
-                        <button type="button" onclick="setCategoryFilter('2')" data-cat="2" class="cat-btn flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-medium text-center bg-gray-100 text-gray-700 transition">หมวด 2 ความปลอดภัย (13)</button>
-                        <button type="button" onclick="setCategoryFilter('3')" data-cat="3" class="cat-btn flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-medium text-center bg-gray-100 text-gray-700 transition">หมวด 3 ปฏิบัติงาน (38)</button>
-                        <button type="button" onclick="setCategoryFilter('4')" data-cat="4" class="cat-btn flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-medium text-center bg-gray-100 text-gray-700 transition">หมวด 4 สนับสนุน (6)</button>
-                        <button type="button" onclick="setCategoryFilter('5')" data-cat="5" class="cat-btn flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-medium text-center bg-gray-100 text-gray-700 transition">หมวด 5 ทดสอบ (1)</button>
+                    <div class="grid grid-cols-6 gap-1 sm:gap-1.5 w-full py-0.5" id="category-tabs">
+                        <button type="button" onclick="setCategoryFilter('all')" data-cat="all" class="cat-btn active w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-semibold text-center bg-pea-purple text-white shadow-xs transition">ทั้งหมด (64)</button>
+                        <button type="button" onclick="setCategoryFilter('1')" data-cat="1" class="cat-btn w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition">หมวด 1 PPE (6)</button>
+                        <button type="button" onclick="setCategoryFilter('2')" data-cat="2" class="cat-btn w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition">หมวด 2 ความปลอดภัย (13)</button>
+                        <button type="button" onclick="setCategoryFilter('3')" data-cat="3" class="cat-btn w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition">หมวด 3 ปฏิบัติงาน (38)</button>
+                        <button type="button" onclick="setCategoryFilter('4')" data-cat="4" class="cat-btn w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition">หมวด 4 สนับสนุน (6)</button>
+                        <button type="button" onclick="setCategoryFilter('5')" data-cat="5" class="cat-btn w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition">หมวด 5 ทดสอบ (1)</button>
                     </div>
                 </div>
 
@@ -1503,6 +1507,17 @@
                 : '........................................';
         }
 
+        function clearSection1Fields() {
+            resetHeaderSelectionsToBlank(false);
+            const dateInp = document.getElementById('input-date');
+            if (dateInp) dateInp.value = '';
+            const previewEl = document.getElementById('thai-date-preview');
+            if (previewEl) previewEl.textContent = 'วันที่: -';
+            updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
+            recordHistory();
+            showToast("ล้างข้อมูลในข้อ 1 ทั้งหมดแล้ว");
+        }
+
         function resetHeaderSelectionsToBlank(keepDate = true) {
             if (!keepDate) {
                 document.getElementById('input-date').value = '';
@@ -1562,6 +1577,7 @@
             updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
             onShiftChange(false);
             resetHistoryWithCurrentState();
+            requestAnimationFrame(() => fitCategoryTabsToSingleLine());
         });
 
         function populateSelect(selectId, items, placeholderText, customLabel) {
@@ -1949,8 +1965,8 @@
             });
             document.getElementById('saved-shifts-count').textContent = `บันทึกแล้ว ${count}/3 ช่วงเวลา`;
             const statusBadge = document.getElementById('header-status-badge');
-            if (statusBadge && statusBadge.textContent !== 'ซิงค์ข้อมูล') {
-                statusBadge.textContent = 'ซิงค์ข้อมูล';
+            if (statusBadge && statusBadge.textContent !== 'Refresh') {
+                statusBadge.textContent = 'Refresh';
             }
             updateManagerSignatureGateUI(record);
         }
@@ -2545,16 +2561,52 @@
             };
         }
 
+        function fitCategoryTabsToSingleLine() {
+            const container = document.getElementById('category-tabs');
+            if (!container) return;
+            const buttons = Array.from(container.querySelectorAll('.cat-btn'));
+            if (!buttons.length) return;
+
+            buttons.forEach(btn => {
+                btn.style.fontSize = '';
+                btn.style.paddingLeft = '';
+                btn.style.paddingRight = '';
+                btn.style.letterSpacing = '';
+            });
+
+            // วัดความกว้างช่องของแต่ละปุ่มภายใต้ CSS Grid และลดขนาดตัวอักษรเฉพาะปุ่มที่ข้อความยาวกว่าช่องตัวเอง
+            buttons.forEach(btn => {
+                const slotW = btn.clientWidth;
+                if (!slotW) return;
+                const cs = window.getComputedStyle(btn);
+                const baseFs = parseFloat(cs.fontSize) || 10;
+                const basePl = parseFloat(cs.paddingLeft) || 4;
+                const basePr = parseFloat(cs.paddingRight) || 4;
+
+                const needW = btn.scrollWidth;
+                if (needW > slotW) {
+                    const innerAvail = Math.max(10, slotW - 4);
+                    const innerNeed = Math.max(10, needW - (basePl + basePr));
+                    const ratio = Math.max(0.52, Math.min(1, innerAvail / innerNeed));
+                    btn.style.fontSize = `${Math.max(6.2, baseFs * ratio).toFixed(2)}px`;
+                    btn.style.paddingLeft = '2px';
+                    btn.style.paddingRight = '2px';
+                    btn.style.letterSpacing = '-0.03em';
+                }
+            });
+        }
+
         function setCategoryFilter(cat) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.dataset.cat === cat) {
-                    btn.className = "cat-btn flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-semibold text-center bg-pea-purple text-white shadow-xs transition";
+                    btn.className = "cat-btn active w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-semibold text-center bg-pea-purple text-white shadow-xs transition";
                 } else {
-                    btn.className = "cat-btn flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[8px] sm:text-[10.5px] font-medium text-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition";
+                    btn.className = "cat-btn w-full min-w-0 overflow-hidden text-ellipsis whitespace-nowrap px-1 sm:px-2 py-1.5 rounded-full text-[9px] sm:text-[11px] font-medium text-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition";
                 }
             });
             renderToolsList();
+            fitCategoryTabsToSingleLine();
         }
 
         function resetToStandard() {
@@ -3629,6 +3681,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             canvas.addEventListener('touchend', endDraw);
 
             window.addEventListener('resize', () => {
+                fitCategoryTabsToSingleLine();
                 const sec = document.getElementById('tab-settings');
                 if (sec && !sec.classList.contains('hidden') && vaultSourceMode === 'draw') {
                     resizeVaultCanvas(true);
