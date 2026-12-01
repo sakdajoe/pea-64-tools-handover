@@ -716,7 +716,7 @@
                         <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-gradient-to-br from-pea-purple to-pea-dark text-white flex items-center justify-center text-[11px] sm:text-xs font-bold shadow-sm shrink-0">
                             2
                         </div>
-                        <h2 class="text-[11px] sm:text-sm font-bold text-pea-dark whitespace-nowrap truncate">
+                        <h2 id="section2-title" class="text-[11px] sm:text-sm font-bold text-pea-dark whitespace-nowrap truncate">
                             รายการเครื่องมือมาตรฐาน (64 รายการ)
                         </h2>
                     </div>
@@ -735,13 +735,13 @@
                         </button>
                     </div>
                 </div>
-                <p class="text-[11px] text-gray-400 -mt-1">ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานแล้ว ปรับเฉพาะรายการที่เปลี่ยนแปลง</p>
+                <p id="section2-desc" class="text-[11px] text-gray-400 -mt-1">ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานแล้ว ปรับเฉพาะรายการที่เปลี่ยนแปลง</p>
 
                 <!-- Summary Counters (Modern KPI Strip) -->
                 <div class="grid grid-cols-3 gap-2.5 bg-gradient-to-r from-pea-light/70 via-white to-pea-goldLight/60 p-3 rounded-2xl border border-pea-soft/80 text-center">
                     <div class="bg-white/80 rounded-xl py-2 px-1 shadow-2xs">
                         <div class="text-[10px] font-medium text-gray-500 whitespace-nowrap">รายการทั้งหมด</div>
-                        <div class="text-base font-bold text-pea-dark mt-0.5 whitespace-nowrap">64 <span class="text-[10px] font-normal text-gray-500">รายการ</span></div>
+                        <div class="text-base font-bold text-pea-dark mt-0.5 whitespace-nowrap"><span id="stat-total-count">64</span> <span class="text-[10px] font-normal text-gray-500">รายการ</span></div>
                     </div>
                     <div class="bg-emerald-50/70 rounded-xl py-2 px-1 border border-emerald-100">
                         <div class="text-[10px] font-medium text-emerald-700 whitespace-nowrap">ครบตามมาตรฐาน</div>
@@ -1119,7 +1119,7 @@
             5: "หมวดที่ 5 เครื่องมือทดสอบและบำรุงรักษา (อ้างอิงหนังสือหลักการการจำแนกประเภทรายจ่ายปี 2560 และอนุมัติ ผวก. ลงวันที่ 8 มิถุนายน 2558 (ฝสส.311/2558))"
         };
 
-        const MASTER_TOOLS = [
+        const TOOLS_4T_64 = [
             { id: 1, cat: 1, catNo: 1, name: "หมวกนิรภัย (Safety Helmet)", unit: "ใบ", std: 2 },
             { id: 2, cat: 1, catNo: 2, name: "ถุงมือยางแรงสูง พร้อมถุงมือหนัง", unit: "คู่", std: 2 },
             { id: 3, cat: 1, catNo: 3, name: "ถุงมือยางแรงต่ำ พร้อมถุงมือหนัง", unit: "คู่", std: 2 },
@@ -1186,6 +1186,505 @@
             { id: 64, cat: 5, catNo: 1, name: "Digital Multimeter แบบ Clip on 1,000A - 600 VAC", unit: "เครื่อง", std: 1 }
         ];
 
+        const TOOLS_2T_65 = [
+            { id: 1, cat: 1, catNo: 1, name: "หน้ากากป้องกันอันตราย", unit: "อัน", std: 2 },
+            { id: 2, cat: 1, catNo: 2, name: "ถุงมือยางแรงสูง พร้อมถุงมือหนัง", unit: "คู่", std: 2 },
+            { id: 3, cat: 1, catNo: 3, name: "ถุงมือยางแรงต่ำ พร้อมถุงมือหนัง", unit: "คู่", std: 2 },
+            { id: 4, cat: 1, catNo: 4, name: "เข็มขัดนิรภัย (Safety Belt)", unit: "เส้น", std: 2 },
+            { id: 5, cat: 1, catNo: 5, name: "สายกันตก (Safety Strap)", unit: "เส้น", std: 2 },
+            { id: 6, cat: 1, catNo: 6, name: "อุปกรณ์เชือกช่วยชีวิต (Lifeline)", unit: "ชุด", std: 1 },
+            { id: 7, cat: 2, catNo: 1, name: "อุปกรณ์ระบบป้ายทะเบียนและระบบล็อก (Log Out Tag Out)", unit: "อัน", std: 3 },
+            { id: 8, cat: 2, catNo: 2, name: "เครื่องมือตรวจจับแรงดันไฟฟ้า ชนิดพกพา (Personal Voltage Detector)", unit: "อัน", std: 2 },
+            { id: 9, cat: 2, catNo: 3, name: "เครื่องวัดแรงดันไฟฟ้าแรงสูง (High Voltage Detector)", unit: "เครื่อง", std: 1 },
+            { id: 10, cat: 2, catNo: 4, name: "เครื่องมือต่อสายลงดิน (Grounding Equipment)", unit: "เครื่อง", std: 2 },
+            { id: 11, cat: 2, catNo: 5, name: "ชุดไม้ชักฟิวส์ (Disconnect Sticks)", unit: "ชุด", std: 1 },
+            { id: 12, cat: 2, catNo: 6, name: "สัญญานไฟวับวาบพร้อมอุปกรณ์ประกอบ", unit: "ชุด", std: 2 },
+            { id: 13, cat: 2, catNo: 7, name: "ป้ายกั้นทาง เตือนอันตราย (แบบพับเก็บได้ พร้อมไฟ LED)", unit: "อัน", std: 2 },
+            { id: 14, cat: 2, catNo: 8, name: "กรวยยางสะท้อนแสง ความสูง 80 ซม.", unit: "อัน", std: 10 },
+            { id: 15, cat: 2, catNo: 9, name: "อุปกรณ์ส่องสว่างในเวลากลางคืน", unit: "อัน", std: 1 },
+            { id: 16, cat: 2, catNo: 10, name: "วิทยุสื่อสาร ประจำรถยนต์", unit: "เครื่อง", std: 1 },
+            { id: 17, cat: 2, catNo: 11, name: "บันไดแบบสไลด์ ชนิดวัสดุไฟเบอร์กลาส (แบบเลื่อน 2 ชั้น)", unit: "ชุด", std: 1 },
+            { id: 18, cat: 2, catNo: 12, name: "เทปกั้นพื้นที่การทำงาน Warning Tape (สี ขาว-แดง หรือ เหลือง-ดำ)", unit: "ม้วน", std: 1 },
+            { id: 19, cat: 2, catNo: 13, name: "ธงสำหรับให้สัญญาณจราจร", unit: "คัน", std: 2 },
+            { id: 20, cat: 2, catNo: 14, name: "กระบองไฟจราจร", unit: "อัน", std: 2 },
+            { id: 21, cat: 3, catNo: 1, name: "Clampstick Grip all type ความยาว 12 ฟุต", unit: "อัน", std: 1 },
+            { id: 22, cat: 3, catNo: 2, name: "Standard Universal Sticks (สามารถใช้ร่วมกับ Load Break Tools)", unit: "ชุด", std: 1 },
+            { id: 23, cat: 3, catNo: 3, name: "เครื่องมือตัดโหลด (Load Break Tool หรือโหลดบัสเตอร์)", unit: "ชุด", std: 1 },
+            { id: 24, cat: 3, catNo: 4, name: "Conductor cutter with Insulate handle", unit: "อัน", std: 1 },
+            { id: 25, cat: 3, catNo: 5, name: "Insulated Hanger", unit: "อัน", std: 2 },
+            { id: 26, cat: 3, catNo: 6, name: "ชุดรอกเดี่ยวเปิดข้าง พร้อมเชือกและฮุค (Snatch Block) รับน้ำหนักได้ 150 กก.", unit: "ชุด", std: 1 },
+            { id: 27, cat: 3, catNo: 7, name: "เชือกอเนกประสงค์ ยาว 30 เมตร 1/2 นิ้ว (Hotline)", unit: "เส้น", std: 1 },
+            { id: 28, cat: 3, catNo: 8, name: "รอก 3 - 2 ชนิดไฟเบอร์กลาส พร้อมเชือก PP", unit: "ชุด", std: 1 },
+            { id: 29, cat: 3, catNo: 9, name: "เครื่องมือบีบ (Compression Tool) หลอดต่อสาย ชนิดไฮโดรลิก", unit: "เครื่อง", std: 1 },
+            { id: 30, cat: 3, catNo: 10, name: "เครื่องมือบีบ (Compression Tool) หลอดต่อสายไฟ ชนิดแบตเตอรี่", unit: "เครื่อง", std: 1 },
+            { id: 31, cat: 3, catNo: 11, name: "เครื่องมือบีบ (Compression Tool) คอนเนคเตอร์ แบบ H", unit: "เครื่อง", std: 1 },
+            { id: 32, cat: 3, catNo: 12, name: "Pulling Grip สายเคเบิล ขนาด 25 - 185 ตร.มม.", unit: "อัน", std: 1 },
+            { id: 33, cat: 3, catNo: 13, name: "เครื่องมือจับและดึงสาย (Wire Grip Come along) สายลวดเหล็ก 25-95 ตร.มม.", unit: "อัน", std: 2 },
+            { id: 34, cat: 3, catNo: 14, name: "เครื่องมือจับและดึงสาย (Wire Grip Come along) AL, ACSR 25-50 ตร.มม.(1 ตัน)", unit: "อัน", std: 2 },
+            { id: 35, cat: 3, catNo: 15, name: "เครื่องมือจับและดึงสาย (Wire Grip Come along) AL, ACSR 70-95 ตร.มม.(2 ตัน)", unit: "อัน", std: 2 },
+            { id: 36, cat: 3, catNo: 16, name: "เครื่องมือจับและดึงสาย (Wire Grip Come along) AL, ACSR 120-185 ตร.มม. (3 ตัน)", unit: "อัน", std: 2 },
+            { id: 37, cat: 3, catNo: 17, name: "Nylon-Strap Ratchet Hoists", unit: "ชุด", std: 1 },
+            { id: 38, cat: 3, catNo: 18, name: "เครื่องดึงสาย (Coffing Hoist) ขนาด 1.5 ตัน", unit: "ชุด", std: 1 },
+            { id: 39, cat: 3, catNo: 19, name: "คีมตัดสายไฟฟ้า สำหรับตัดสายไฟฟ้า AL ACSR", unit: "อัน", std: 1 },
+            { id: 40, cat: 3, catNo: 20, name: "คัตเตอร์โซ่สำหรับสาย ACSR, SAC 50-185 ตร.มม.", unit: "ชุด", std: 1 },
+            { id: 41, cat: 3, catNo: 21, name: "คีมตัดลวดเหล็ก 95 ตร.มม.", unit: "ตัว", std: 1 },
+            { id: 42, cat: 3, catNo: 22, name: "มีดปอกสายเคเบิ้ลอากาศขนาด 50 ตร.มม. (นวัตกรรมขยายผล)", unit: "ด้าม", std: 1 },
+            { id: 43, cat: 3, catNo: 23, name: "มีดปอกสายเคเบิ้ลอากาศขนาด 185 ตร.มม. (นวัตกรรมขยายผล)", unit: "ด้าม", std: 1 },
+            { id: 44, cat: 3, catNo: 24, name: "เครื่องมือปอกสายเคเบิลอากาศ ขนาด 50-185 ตร.มม.", unit: "ตัว", std: 1 },
+            { id: 45, cat: 3, catNo: 25, name: "ประแจบล็อก (Block Wrench) พร้อมด้าม (เบอร์ 10-22)", unit: "ชุด", std: 1 },
+            { id: 46, cat: 3, catNo: 26, name: "ประแจบล็อก (Block Wrench) ชนิดแบตเตอรี่ พร้อมด้าม (เบอร์ 10-22)", unit: "ชุด", std: 1 },
+            { id: 47, cat: 3, catNo: 27, name: "ค้อนปอนด์ 1-2 ปอนด์", unit: "อัน", std: 1 },
+            { id: 48, cat: 3, catNo: 28, name: "ค้อนปอนด์ 6-8 ปอนด์", unit: "อัน", std: 1 },
+            { id: 49, cat: 3, catNo: 29, name: "เลื่อยตัดเหล็ก", unit: "อัน", std: 1 },
+            { id: 50, cat: 3, catNo: 30, name: "ประแจเลื่อนด้ามยาว ขนาด (12-15 นิ้ว)", unit: "อัน", std: 1 },
+            { id: 51, cat: 3, catNo: 31, name: "ประแจวัดแรงบิดของน็อต (Torque Wrench) ขนาด 80 n-m ขึ้นไป", unit: "อัน", std: 1 },
+            { id: 52, cat: 3, catNo: 32, name: "ตะไบแบน + หางหนู + สามเหลี่ยม ขนาดกลาง", unit: "ชุด", std: 1 },
+            { id: 53, cat: 3, catNo: 33, name: "คีมล็อก", unit: "ชุด", std: 1 },
+            { id: 54, cat: 3, catNo: 34, name: "กล่องเก็บเครื่องมือช่างเบื้องต้น ประจำรถ", unit: "กล่อง", std: 1 },
+            { id: 55, cat: 3, catNo: 35, name: "เลื่อยโซ่ ขนาดไม่เกิน 12 นิ้ว (เลื่อยยนต์หรือแบตเตอรี่)", unit: "ชุด", std: 1 },
+            { id: 56, cat: 3, catNo: 36, name: "ชุดมีดตะขอ สำหรับตัดกิ่งไม้", unit: "ชุด", std: 1 },
+            { id: 57, cat: 3, catNo: 37, name: "มีดพร้า สำหรับตัดกิ่งไม้", unit: "เล่ม", std: 1 },
+            { id: 58, cat: 4, catNo: 1, name: "โทรโข่ง ชนิดมือถือ (Hand Held)", unit: "เครื่อง", std: 1 },
+            { id: 59, cat: 4, catNo: 2, name: "สว่านไร้สายชนิดเปลี่ยนหัวสว่านได้", unit: "ชุด", std: 1 },
+            { id: 60, cat: 4, catNo: 3, name: "บันไดไม้ไผ่ ยาว 5 - 7 เมตร", unit: "ชุด", std: 1 },
+            { id: 61, cat: 4, catNo: 4, name: "บันไดแบบสไลด์ - ปรับรูปร่างได้ ความสูงตามความต้องการ", unit: "ชุด", std: 1 },
+            { id: 62, cat: 4, catNo: 5, name: "สปอร์ตไลท์ แบบเสียบรถยนต์", unit: "อัน", std: 1 },
+            { id: 63, cat: 4, catNo: 6, name: "เทปวัดระยะยาว 50 เมตร", unit: "อัน", std: 1 },
+            { id: 64, cat: 4, catNo: 7, name: "ตลับเมตร ยาว 5 เมตร", unit: "อัน", std: 1 },
+            { id: 65, cat: 5, catNo: 1, name: "Digital Multimeter แบบ Clip on 1,000A - 600 VAC", unit: "เครื่อง", std: 1 }
+        ];
+
+        const TOOLS_1T_40 = [
+            {
+                        "id": 1,
+                        "cat": 1,
+                        "catNo": 1,
+                        "name": "หน้ากากป้องกันอันตราย",
+                        "unit": "อัน",
+                        "std": 2
+            },
+            {
+                        "id": 2,
+                        "cat": 1,
+                        "catNo": 2,
+                        "name": "ถุงมือยางแรงสูง พร้อมถุงมือหนัง",
+                        "unit": "คู่",
+                        "std": 2
+            },
+            {
+                        "id": 3,
+                        "cat": 1,
+                        "catNo": 3,
+                        "name": "ถุงมือยางแรงต่ำ พร้อมถุงมือหนัง",
+                        "unit": "คู่",
+                        "std": 2
+            },
+            {
+                        "id": 4,
+                        "cat": 1,
+                        "catNo": 4,
+                        "name": "เข็มขัดนิรภัย (Safety Belt)",
+                        "unit": "เส้น",
+                        "std": 2
+            },
+            {
+                        "id": 5,
+                        "cat": 1,
+                        "catNo": 5,
+                        "name": "สายกันตก (Safety Strap)",
+                        "unit": "เส้น",
+                        "std": 2
+            },
+            {
+                        "id": 6,
+                        "cat": 1,
+                        "catNo": 6,
+                        "name": "อุปกรณ์เชือกช่วยชีวิต (Lifeline)",
+                        "unit": "ชุด",
+                        "std": 1
+            },
+            {
+                        "id": 7,
+                        "cat": 2,
+                        "catNo": 1,
+                        "name": "อุปกรณ์ระบบป้ายทะเบียนและระบบล็อก (Log Out Tag Out)",
+                        "unit": "อัน",
+                        "std": 3
+            },
+            {
+                        "id": 8,
+                        "cat": 2,
+                        "catNo": 2,
+                        "name": "เครื่องมือตรวจจับแรงดันไฟฟ้า ชนิดพกพา (Personal Voltage Detector)",
+                        "unit": "อัน",
+                        "std": 2
+            },
+            {
+                        "id": 9,
+                        "cat": 2,
+                        "catNo": 3,
+                        "name": "เครื่องวัดแรงดันไฟฟ้าแรงสูง (High Voltage Detector)",
+                        "unit": "เครื่อง",
+                        "std": 1
+            },
+            {
+                        "id": 10,
+                        "cat": 2,
+                        "catNo": 4,
+                        "name": "เครื่องมือต่อสายลงดิน (Grounding Equipment)",
+                        "unit": "เครื่อง",
+                        "std": 1
+            },
+            {
+                        "id": 11,
+                        "cat": 2,
+                        "catNo": 5,
+                        "name": "ชุดไม้ชักฟิวส์ (Disconnect Sticks)",
+                        "unit": "ชุด",
+                        "std": 1
+            },
+            {
+                        "id": 12,
+                        "cat": 2,
+                        "catNo": 6,
+                        "name": "สัญญานไฟวับวาบพร้อมอุปกรณ์ประกอบ",
+                        "unit": "ชุด",
+                        "std": 2
+            },
+            {
+                        "id": 13,
+                        "cat": 2,
+                        "catNo": 7,
+                        "name": "ป้ายกั้นทาง เตือนอันตราย (แบบพับเก็บได้ พร้อมไฟ LED)",
+                        "unit": "อัน",
+                        "std": 2
+            },
+            {
+                        "id": 14,
+                        "cat": 2,
+                        "catNo": 8,
+                        "name": "กรวยยางสะท้อนแสง ความสูง 80 ซม.",
+                        "unit": "อัน",
+                        "std": 10
+            },
+            {
+                        "id": 15,
+                        "cat": 2,
+                        "catNo": 9,
+                        "name": "อุปกรณ์ส่องสว่างในเวลากลางคืน",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 16,
+                        "cat": 2,
+                        "catNo": 10,
+                        "name": "วิทยุสื่อสาร ประจำรถยนต์",
+                        "unit": "เครื่อง",
+                        "std": 1
+            },
+            {
+                        "id": 17,
+                        "cat": 2,
+                        "catNo": 11,
+                        "name": "บันไดแบบสไลด์ ชนิดวัสดุไฟเบอร์กลาส (แบบเลื่อน 2 ชั้น)",
+                        "unit": "ชุด",
+                        "std": 1
+            },
+            {
+                        "id": 18,
+                        "cat": 2,
+                        "catNo": 12,
+                        "name": "เทปกั้นพื้นที่การทำงาน Warning Tape (สี ขาว-แดง หรือ เหลือง-ดำ)",
+                        "unit": "ม้วน",
+                        "std": 1
+            },
+            {
+                        "id": 19,
+                        "cat": 2,
+                        "catNo": 13,
+                        "name": "ธงสำหรับให้สัญญาณจราจร",
+                        "unit": "คัน",
+                        "std": 2
+            },
+            {
+                        "id": 20,
+                        "cat": 2,
+                        "catNo": 14,
+                        "name": "กระบองไฟจราจร",
+                        "unit": "อัน",
+                        "std": 2
+            },
+            {
+                        "id": 21,
+                        "cat": 3,
+                        "catNo": 1,
+                        "name": "ชุดรอกเดี่ยวเปิดข้าง พร้อมเชือกและฮุค (Snatch Block) รับน้ำหนักได้ 150 กก.",
+                        "unit": "ชุด",
+                        "std": 1
+            },
+            {
+                        "id": 22,
+                        "cat": 3,
+                        "catNo": 2,
+                        "name": "เชือกอเนกประสงค์ ยาว 30 เมตร 1/2 นิ้ว (Hotline)",
+                        "unit": "เส้น",
+                        "std": 1
+            },
+            {
+                        "id": 23,
+                        "cat": 3,
+                        "catNo": 3,
+                        "name": "เครื่องมือบีบ (Compression Tool) หลอดต่อสาย ชนิดไฮโดรลิก",
+                        "unit": "เครื่อง",
+                        "std": 1
+            },
+            {
+                        "id": 24,
+                        "cat": 3,
+                        "catNo": 4,
+                        "name": "เครื่องมือบีบ (Compression Tool) คอนเนคเตอร์ แบบ H",
+                        "unit": "เครื่อง",
+                        "std": 1
+            },
+            {
+                        "id": 25,
+                        "cat": 3,
+                        "catNo": 5,
+                        "name": "คีมตัดสายไฟฟ้า สำหรับตัดสายไฟฟ้า AL ACSR",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 26,
+                        "cat": 3,
+                        "catNo": 6,
+                        "name": "คีมตัดลวดเหล็ก 95 ตร.มม.",
+                        "unit": "ตัว",
+                        "std": 1
+            },
+            {
+                        "id": 27,
+                        "cat": 3,
+                        "catNo": 7,
+                        "name": "ค้อนปอนด์ 1-2 ปอนด์",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 28,
+                        "cat": 3,
+                        "catNo": 8,
+                        "name": "เลื่อยตัดเหล็ก",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 29,
+                        "cat": 3,
+                        "catNo": 9,
+                        "name": "ประแจเลื่อนด้ามยาว ขนาด 12-15 (นิ้ว)",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 30,
+                        "cat": 3,
+                        "catNo": 10,
+                        "name": "ประแจวัดแรงบิดของน็อต (Torque Wrench) ขนาด 80 n-m ขึ้นไป",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 31,
+                        "cat": 3,
+                        "catNo": 11,
+                        "name": "ตะไบแบน + หางหนู + สามเหลี่ยม ขนาดกลาง",
+                        "unit": "ชุด",
+                        "std": 1
+            },
+            {
+                        "id": 32,
+                        "cat": 3,
+                        "catNo": 12,
+                        "name": "คีมล็อก",
+                        "unit": "ชุด",
+                        "std": 1
+            },
+            {
+                        "id": 33,
+                        "cat": 3,
+                        "catNo": 13,
+                        "name": "กล่องเก็บเครื่องมือช่างเบื้องต้น ประจำรถ",
+                        "unit": "กล่อง",
+                        "std": 1
+            },
+            {
+                        "id": 34,
+                        "cat": 3,
+                        "catNo": 14,
+                        "name": "มีดพร้า สำหรับตัดกิ่งไม้",
+                        "unit": "เล่ม",
+                        "std": 1
+            },
+            {
+                        "id": 35,
+                        "cat": 4,
+                        "catNo": 1,
+                        "name": "โทรโข่ง ชนิดมือถือ (Hand Held)",
+                        "unit": "เครื่อง",
+                        "std": 1
+            },
+            {
+                        "id": 36,
+                        "cat": 4,
+                        "catNo": 2,
+                        "name": "บันไดแบบสไลด์ - ปรับรูปร่างได้ ความสูงตามความต้องการ",
+                        "unit": "ชุด",
+                        "std": 1
+            },
+            {
+                        "id": 37,
+                        "cat": 4,
+                        "catNo": 3,
+                        "name": "สปอร์ตไลท์ แบบเสียบรถยนต์",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 38,
+                        "cat": 4,
+                        "catNo": 4,
+                        "name": "เทปวัดระยะยาว 50 เมตร",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 39,
+                        "cat": 4,
+                        "catNo": 5,
+                        "name": "ตลับเมตร ยาว 5 เมตร",
+                        "unit": "อัน",
+                        "std": 1
+            },
+            {
+                        "id": 40,
+                        "cat": 5,
+                        "catNo": 1,
+                        "name": "Digital Multimeter แบบ Clip on 1,000A - 600 VAC",
+                        "unit": "เครื่อง",
+                        "std": 1
+            }
+];
+
+        let MASTER_TOOLS = TOOLS_4T_64.slice();
+
+        function is1TonVehicleSelected(overrideVehicleVal = null) {
+            const val = overrideVehicleVal !== null
+                ? String(overrideVehicleVal || '')
+                : getFieldValue('input-vehicle-type', 'custom-vehicle-type');
+            return /1\s*ตัน/.test(val) || val.includes('แก้ไฟฟ้าขัดข้อง 1 ตัน') || val.includes('แก้ไฟ 1 ตัน');
+        }
+
+        function is2TonVehicleSelected(overrideVehicleVal = null) {
+            const val = overrideVehicleVal !== null
+                ? String(overrideVehicleVal || '')
+                : getFieldValue('input-vehicle-type', 'custom-vehicle-type');
+            return /2\s*ตัน/.test(val) || val.includes('แก้ไฟฟ้าขัดข้อง 2 ตัน') || val.includes('แก้ไฟ 2 ตัน');
+        }
+
+        function getActiveToolDataset(overrideVehicleVal = null) {
+            if (is1TonVehicleSelected(overrideVehicleVal)) return TOOLS_1T_40;
+            if (is2TonVehicleSelected(overrideVehicleVal)) return TOOLS_2T_65;
+            return TOOLS_4T_64;
+        }
+
+        function getFormTitleText(overrideVehicleVal = null) {
+            if (is1TonVehicleSelected(overrideVehicleVal)) {
+                return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์แก้ไฟ 1 ตัน จำนวน 40 รายการ';
+            }
+            if (is2TonVehicleSelected(overrideVehicleVal)) {
+                return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์แก้ไฟ 2 ตัน จำนวน 65 รายการ';
+            }
+            return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟ 4 ตัน จำนวน 64 รายการ';
+        }
+
+        function updateSection2HeaderAndFilterCounts() {
+            const count = MASTER_TOOLS.length;
+            const is1Ton = is1TonVehicleSelected();
+            const is2Ton = is2TonVehicleSelected();
+            const titleEl = document.getElementById('section2-title');
+            const descEl = document.getElementById('section2-desc');
+            const totalEl = document.getElementById('stat-total-count');
+            const searchEl = document.getElementById('search-tool');
+
+            if (titleEl) {
+                if (is1Ton) {
+                    titleEl.textContent = `รายการเครื่องมือมาตรฐาน (${count} รายการ)`;
+                } else if (is2Ton) {
+                    titleEl.textContent = `รายการเครื่องมือมาตรฐานประจำรถยนต์แก้ไฟ 2 ตัน (${count} รายการ)`;
+                } else {
+                    titleEl.textContent = `รายการเครื่องมือมาตรฐาน (${count} รายการ)`;
+                }
+            }
+            if (descEl) {
+                if (is1Ton) {
+                    descEl.textContent = `ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานประจำรถยนต์แก้ไฟ 1 ตัน (${count} รายการ) ปรับเฉพาะรายการที่เปลี่ยนแปลง`;
+                } else if (is2Ton) {
+                    descEl.textContent = `ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานรถยนต์แก้ไฟ 2 ตัน (${count} รายการ) ปรับเฉพาะรายการที่เปลี่ยนแปลง`;
+                } else {
+                    descEl.textContent = `ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานแล้ว ปรับเฉพาะรายการที่เปลี่ยนแปลง`;
+                }
+            }
+            if (totalEl) {
+                totalEl.textContent = String(count);
+            }
+            if (searchEl) {
+                searchEl.placeholder = `ค้นหาชื่อเครื่องมือ หรือพิมพ์ลำดับที่ (1-${count})...`;
+            }
+
+            const catCounts = { all: count, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            MASTER_TOOLS.forEach(t => {
+                if (catCounts[t.cat] !== undefined) catCounts[t.cat] += 1;
+            });
+
+            const labels = {
+                all: `ทั้งหมด (${catCounts.all})`,
+                1: `หมวด 1 PPE (${catCounts[1]})`,
+                2: `หมวด 2 ความปลอดภัย (${catCounts[2]})`,
+                3: `หมวด 3 ปฏิบัติงาน (${catCounts[3]})`,
+                4: `หมวด 4 สนับสนุน (${catCounts[4]})`,
+                5: `หมวด 5 ทดสอบ (${catCounts[5]})`
+            };
+
+            Object.keys(labels).forEach(k => {
+                const btn = document.querySelector(`.cat-btn[data-cat="${k}"]`);
+                if (btn) btn.textContent = labels[k];
+            });
+
+            if (typeof fitCategoryTabsToSingleLine === 'function') {
+                fitCategoryTabsToSingleLine();
+            }
+        }
+
+        function applyVehicleToolDataset(savedToolsMap = null, notifyChange = false) {
+            const nextDataset = getActiveToolDataset();
+            const datasetChanged = MASTER_TOOLS !== nextDataset;
+            MASTER_TOOLS = nextDataset.slice();
+            initToolsState(savedToolsMap);
+            updateSection2HeaderAndFilterCounts();
+            renderToolsList();
+            if (datasetChanged && notifyChange) {
+                showToast(
+                    is1TonVehicleSelected()
+                        ? 'เปลี่ยนส่วนที่ 2 เป็นรายการเครื่องมือมาตรฐาน (40 รายการ) ประจำรถยนต์แก้ไฟฟ้าขัดข้อง 1 ตัน แล้ว'
+                        : (is2TonVehicleSelected()
+                            ? 'เปลี่ยนส่วนที่ 2 เป็นรายการเครื่องมือมาตรฐานประจำรถยนต์แก้ไฟ 2 ตัน (65 รายการ) แล้ว'
+                            : 'เปลี่ยนส่วนที่ 2 เป็นรายการเครื่องมือมาตรฐาน 64 รายการแล้ว')
+                );
+            }
+        }
+
         // ==========================================
         // 2. DEFAULT DROPDOWN OPTIONS
         // ==========================================
@@ -1195,7 +1694,8 @@
             ],
             vehicleTypes: [
                 "รถยนต์กระเช้าแก้ไฟ 4 ตัน",
-                "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน"
+                "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน",
+                "รถยนต์แก้ไฟฟ้าขัดข้อง 1 ตัน"
             ],
             licenses: [
                 "80-7167 พังงา",
@@ -1223,6 +1723,13 @@
             if (!saved) return JSON.parse(JSON.stringify(DEFAULT_OPTIONS));
             saved.branches = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.branches));
             saved.managers = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.managers));
+            if (!Array.isArray(saved.vehicleTypes)) {
+                saved.vehicleTypes = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.vehicleTypes));
+            } else {
+                DEFAULT_OPTIONS.vehicleTypes.forEach(vt => {
+                    if (!saved.vehicleTypes.includes(vt)) saved.vehicleTypes.push(vt);
+                });
+            }
             localStorage.setItem('pea_tool_options', JSON.stringify(saved));
             return saved;
         })();
@@ -1338,18 +1845,10 @@
                     updateShiftPills(rec);
                 }
 
-                initToolsState();
-                if (snap.tools) {
-                    MASTER_TOOLS.forEach(t => {
-                        const item = snap.tools[t.id] || snap.tools[String(t.id)];
-                        if (item) {
-                            currentToolsState[t.id] = {
-                                receive: parseInt(item.receive, 10) || 0,
-                                deliver: parseInt(item.deliver, 10) || 0
-                            };
-                        }
-                    });
-                }
+                const snapVehicleVal = snap.vehicleSel === '__CUSTOM__' ? snap.vehicleCustom : snap.vehicleSel;
+                MASTER_TOOLS = getActiveToolDataset(snapVehicleVal).slice();
+                initToolsState(snap.tools || null);
+                updateSection2HeaderAndFilterCounts();
                 renderToolsList();
 
                 const sigs = snap.signatures || {};
@@ -1393,9 +1892,20 @@
             });
         }
 
-        function initToolsState() {
+        function initToolsState(savedToolsMap = null) {
+            currentToolsState = {};
             MASTER_TOOLS.forEach(t => {
-                currentToolsState[t.id] = { receive: t.std, deliver: t.std };
+                const savedItem = savedToolsMap ? (savedToolsMap[t.id] || savedToolsMap[String(t.id)]) : null;
+                if (savedItem) {
+                    const rVal = parseInt(savedItem.receive, 10);
+                    const dVal = parseInt(savedItem.deliver, 10);
+                    currentToolsState[t.id] = {
+                        receive: isNaN(rVal) ? t.std : rVal,
+                        deliver: isNaN(dVal) ? t.std : dVal
+                    };
+                } else {
+                    currentToolsState[t.id] = { receive: t.std, deliver: t.std };
+                }
             });
         }
 
@@ -1547,7 +2057,13 @@
             customInputs.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
-                el.addEventListener('change', () => recordHistory());
+                if (id === 'custom-vehicle-type') {
+                    el.addEventListener('input', () => applyVehicleToolDataset(currentToolsState, false));
+                }
+                el.addEventListener('change', () => {
+                    if (id === 'custom-vehicle-type') applyVehicleToolDataset(currentToolsState, true);
+                    recordHistory();
+                });
             });
         }
 
@@ -1559,7 +2075,9 @@
             document.getElementById('input-date').value = '';
             document.getElementById('thai-date-preview').textContent = 'วันที่: -';
 
+            MASTER_TOOLS = getActiveToolDataset().slice();
             initToolsState();
+            updateSection2HeaderAndFilterCounts();
             populateAllDropdowns();
             resetHeaderSelectionsToBlank(true);
             renderSettingsLists();
@@ -1636,6 +2154,9 @@
                 inp.focus();
             } else {
                 inp.classList.add('hidden');
+            }
+            if (type === 'vehicle-type') {
+                applyVehicleToolDataset(null, true);
             }
             recordHistory();
         }
@@ -1993,20 +2514,8 @@
                 setFieldValue('input-receiver', 'custom-receiver', sData.receiver);
                 setSignatureData('sender', sData.senderSignature || null);
                 setSignatureData('receiver', sData.receiverSignature || null);
-                initToolsState();
-                if (sData.tools && typeof sData.tools === 'object') {
-                    MASTER_TOOLS.forEach(t => {
-                        const savedItem = sData.tools[t.id] || sData.tools[String(t.id)];
-                        if (savedItem) {
-                            const rVal = parseInt(savedItem.receive, 10);
-                            const dVal = parseInt(savedItem.deliver, 10);
-                            currentToolsState[t.id] = {
-                                receive: isNaN(rVal) ? t.std : rVal,
-                                deliver: isNaN(dVal) ? t.std : dVal
-                            };
-                        }
-                    });
-                }
+                MASTER_TOOLS = getActiveToolDataset(record.vehicleType).slice();
+                initToolsState(sData.tools || null);
             } else {
                 setFieldValue('input-sender', 'custom-sender', '');
                 setFieldValue('input-receiver', 'custom-receiver', '');
@@ -2015,8 +2524,10 @@
                 if (resetHeaderFields) {
                     setSignatureData('manager', null);
                 }
+                MASTER_TOOLS = getActiveToolDataset().slice();
                 initToolsState();
             }
+            updateSection2HeaderAndFilterCounts();
             renderToolsList();
             if (shouldRecord) {
                 recordHistory();
@@ -2613,7 +3124,7 @@
             initToolsState();
             renderToolsList();
             recordHistory();
-            showToast("คืนค่าจำนวนมาตรฐานครบทั้ง 64 รายการแล้ว");
+            showToast(`คืนค่าจำนวนมาตรฐานครบทั้ง ${MASTER_TOOLS.length} รายการแล้ว`);
         }
 
         function updateToolQty(toolId, field, deltaOrVal, isDirect = false) {
@@ -2642,7 +3153,7 @@
                     diffCount++;
                 }
             });
-            document.getElementById('stat-normal').textContent = 64 - diffCount;
+            document.getElementById('stat-normal').textContent = MASTER_TOOLS.length - diffCount;
             document.getElementById('stat-diff').textContent = diffCount;
         }
 
@@ -2768,7 +3279,7 @@
             return `
                 <div style="font-family: 'Sarabun', sans-serif; color: #000; width: 100%; max-width: 100%;">
                     <div style="text-align: center; font-weight: bold; font-size: 12px; white-space: nowrap; margin-bottom: 4px;">
-                        แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟ 4 ตัน จำนวน 64 รายการ
+                        ${xmlEscape(getFormTitleText(vehicleType))}
                     </div>
                     <div style="text-align: center; font-weight: bold; font-size: 12px; white-space: nowrap; margin-bottom: 8px;">
                         การไฟฟ้าส่วนภูมิภาคเขต 2 ภาคใต้ จังหวัดนครศรีธรรมราช
@@ -2841,7 +3352,8 @@
             renderReportPreview();
             const originalTitle = document.title;
             const dateStr = document.getElementById('input-date').value || getTodayISO();
-            const pdfFileName = `แบบฟอร์มส่งมอบเครื่องมือ_64รายการ_${dateStr}`;
+            const itemCnt = getActiveToolDataset().length;
+            const pdfFileName = `แบบฟอร์มส่งมอบเครื่องมือ_${itemCnt}รายการ_${dateStr}`;
             document.title = pdfFileName;
             const restoreTitle = () => {
                 document.title = originalTitle;
@@ -2878,7 +3390,7 @@
             const s3 = record.shifts[3];
 
             let rowsXml = '';
-            rowsXml += `<Row ss:Height="22"><Cell ss:MergeAcross="10" ss:StyleID="TitleStyle"><Data ss:Type="String">แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟ 4 ตัน จำนวน 64 รายการ</Data></Cell></Row>`;
+            rowsXml += `<Row ss:Height="22"><Cell ss:MergeAcross="10" ss:StyleID="TitleStyle"><Data ss:Type="String">${xmlEscape(getFormTitleText(vehicleType))}</Data></Cell></Row>`;
             rowsXml += `<Row ss:Height="20"><Cell ss:MergeAcross="10" ss:StyleID="SubTitleStyle"><Data ss:Type="String">การไฟฟ้าส่วนภูมิภาคเขต 2 ภาคใต้ จังหวัดนครศรีธรรมราช</Data></Cell></Row>`;
             rowsXml += `<Row ss:Height="19">
                 <Cell ss:MergeAcross="3" ss:StyleID="MetaStyle"><Data ss:Type="String">การไฟฟ้าส่วนภูมิภาค: ${xmlEscape(branch)}</Data></Cell>
@@ -2990,7 +3502,7 @@
   <Style ss:ID="SigCellStyle"><Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/></Borders><Font ss:FontName="TH SarabunPSK" x:CharSet="222" ss:Size="11" ss:Color="#000000"/></Style>
   <Style ss:ID="SigMgrStyle"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/></Borders><Font ss:FontName="TH SarabunPSK" x:CharSet="222" ss:Size="11" ss:Color="#000000"/></Style>
  </Styles>
- <Worksheet ss:Name="แบบฟอร์ม 64 รายการ">
+ <Worksheet ss:Name="แบบฟอร์ม ${getActiveToolDataset(vehicleType).length} รายการ">
   <Table ss:FullColumns="1" ss:FullRows="1">
    <Column ss:Width="38"/><Column ss:Width="28"/><Column ss:Width="255"/><Column ss:Width="44"/><Column ss:Width="52"/><Column ss:Width="38"/><Column ss:Width="38"/><Column ss:Width="38"/><Column ss:Width="38"/><Column ss:Width="38"/><Column ss:Width="38"/>
    ${rowsXml}
@@ -3002,7 +3514,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `แบบฟอร์มส่งมอบเครื่องมือ_64รายการ_${dateStr}.xls`;
+            a.download = `แบบฟอร์มส่งมอบเครื่องมือ_${getActiveToolDataset(vehicleType).length}รายการ_${dateStr}.xls`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -3082,7 +3594,7 @@
             const wordHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>แบบฟอร์มส่งมอบเครื่องมือมาตรฐาน 64 รายการ</title>
+<title>${xmlEscape(getFormTitleText(vehicleType))}</title>
 <style>
 @page Section1 { size: 21cm 29.7cm; margin: 1.0cm 1.0cm 1.0cm 1.0cm; }
 div.Section1 { page: Section1; width: 532pt; }
@@ -3101,7 +3613,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
 </head>
 <body>
 <div class="Section1">
-    <p class="title-main">แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟ 4 ตัน จำนวน 64 รายการ</p>
+    <p class="title-main">${xmlEscape(getFormTitleText(vehicleType))}</p>
     <p class="title-sub">การไฟฟ้าส่วนภูมิภาคเขต 2 ภาคใต้ จังหวัดนครศรีธรรมราช</p>
     <table class="meta-tbl">
         <tr>
@@ -3157,7 +3669,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `แบบฟอร์มส่งมอบเครื่องมือ_64รายการ_${dateStr}.doc`;
+            a.download = `แบบฟอร์มส่งมอบเครื่องมือ_${getActiveToolDataset(vehicleType).length}รายการ_${dateStr}.doc`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
