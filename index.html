@@ -286,6 +286,77 @@
         </div>
     </div>
 
+    <!-- Modern Manager Signature Gate Alert Modal -->
+    <div id="manager-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pea-dark/65 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="manager-gate-title">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-amber-200/80 overflow-hidden modal-pop-in">
+            <!-- Top Gradient Banner -->
+            <div class="relative bg-gradient-to-br from-[#3D0F49] via-[#5B1A6C] to-[#8B2A9B] px-5 py-5 text-white overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-pea-gold/20 blur-xl pointer-events-none"></div>
+                <div class="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-rose-400/20 blur-lg pointer-events-none"></div>
+                <div class="relative flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 p-0.5 shadow-lg shrink-0">
+                            <div class="w-full h-full rounded-[14px] bg-[#3D0F49]/90 flex items-center justify-center">
+                                <i data-lucide="shield-alert" class="w-6 h-6 text-amber-300"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-1">
+                                <i data-lucide="lock" class="w-3 h-3"></i> เงื่อนไขการลงนาม ผจก.
+                            </span>
+                            <h3 id="manager-gate-title" class="text-sm sm:text-base font-bold leading-snug">ยังไม่สามารถลงนามช่อง ผจก. ได้</h3>
+                            <p id="manager-gate-subtitle" class="text-[11px] sm:text-xs text-purple-100/90 mt-0.5">ต้องบันทึกและลงนามผู้ส่งมอบ–ผู้รับมอบให้ครบทั้ง 3 ช่วงเวลาก่อน</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeManagerGateModal()" aria-label="ปิดหน้าต่าง" class="text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-1.5 rounded-xl transition shrink-0">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Body -->
+            <div class="p-4 sm:p-5 space-y-3.5 max-h-[65vh] overflow-y-auto">
+                <!-- Date & Progress Pill -->
+                <div class="flex items-center justify-between gap-2 bg-purple-50/80 border border-purple-100 rounded-2xl px-3.5 py-2.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-xl bg-pea-purple/10 text-pea-purple flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[10px] text-gray-500">ประจำวันที่ตรวจสอบ</div>
+                            <div id="manager-gate-date-label" class="text-xs sm:text-sm font-bold text-pea-dark truncate">-</div>
+                        </div>
+                    </div>
+                    <span id="manager-gate-progress-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200 shrink-0">
+                        ครบ 0/3 ช่วง
+                    </span>
+                </div>
+
+                <!-- 3 Shifts Status Breakdown -->
+                <div id="manager-gate-shifts-list" class="space-y-2"></div>
+
+                <!-- Helper Note -->
+                <div class="rounded-2xl bg-amber-50/90 border border-amber-200/80 p-3 flex items-start gap-2.5 text-[11px] text-amber-900 leading-relaxed">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        ระบบจะปลดล็อกช่อง <strong>ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)</strong> อัตโนมัติ เมื่อช่วงที่ 1, ช่วงที่ 2 และช่วงที่ 3 ของวันที่เดียวกันมีลายเซ็นผู้ส่งมอบ ลายเซ็นผู้รับมอบ และกดบันทึกข้อมูลครบถ้วนแล้ว
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="px-5 py-3.5 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-end gap-2">
+                <button type="button" onclick="closeManagerGateModal()" class="text-xs font-medium text-gray-600 hover:text-gray-800 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white transition">
+                    ปิดหน้าต่าง
+                </button>
+                <button type="button" id="manager-gate-action-btn" onclick="goToIncompleteShiftFromGate()" class="flex-1 sm:flex-initial bg-gradient-to-r from-pea-purple to-pea-dark hover:opacity-95 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md shadow-purple-900/15 flex items-center justify-center gap-1.5 transition active:scale-98">
+                    <i data-lucide="arrow-right-circle" class="w-4 h-4 text-pea-gold"></i>
+                    <span id="manager-gate-action-text">ไปจัดการช่วงเวลาที่ยังไม่ครบ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Saved Signature Unlock Modal (For Form Usage) -->
     <div id="sig-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pea-dark/60 backdrop-blur-xs no-print" role="dialog" aria-modal="true" aria-labelledby="sig-vault-title">
         <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-purple-100 overflow-hidden modal-pop-in">
@@ -677,9 +748,14 @@
                     <!-- ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก) -->
                     <div id="sig-slot-manager" class="sm:col-span-2 bg-purple-50/40 p-3 rounded-xl border border-purple-200/80 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
-                            <span class="text-xs font-bold text-pea-dark">ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs font-bold text-pea-dark">ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)</span>
+                                <span id="manager-sig-gate-badge" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                    <i data-lucide="lock" class="w-3 h-3"></i> รอครบ 3 ช่วงเวลา (0/3)
+                                </span>
+                            </div>
                             <div class="flex items-center gap-1">
-                                <button type="button" onclick="openSigVaultModal('manager')" title="ดึงลายเซ็นที่บันทึกไว้ด้วย PIN หรือสแกนตัวตน" class="text-[11px] bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
+                                <button type="button" id="btn-open-manager-sig" onclick="openSigVaultModal('manager')" title="ดึงลายเซ็นที่บันทึกไว้ด้วย PIN หรือสแกนตัวตน" class="text-[11px] bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 font-medium px-2 py-1 rounded-xl flex items-center gap-1 transition active:scale-95 shrink-0">
                                     <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
                                     <span>ลายเซ็นที่บันทึก</span>
                                 </button>
@@ -692,7 +768,7 @@
                         <div id="sig-display-manager" class="sig-vault-box">
                             <span class="text-xs text-gray-400">ยังไม่ได้ดึงลายเซ็นที่บันทึกไว้</span>
                         </div>
-                        <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............................................................ผจก.ลงนาม" ด้านล่างแบบฟอร์ม</div>
+                        <div class="text-[10px] text-gray-500">ต้องบันทึกและลงนามผู้ส่งมอบ–ผู้รับมอบให้ครบทั้ง 3 ช่วงเวลาของวันที่เดียวกันก่อน จึงจะลงนามและบันทึกช่อง ผจก. ได้</div>
                     </div>
                 </div>
             </div>
@@ -1285,6 +1361,9 @@
         function setSignatureData(role, dataUrl) {
             currentSignatures[role] = dataUrl || null;
             renderSignatureSlotBox(role, currentSignatures[role]);
+            if (typeof updateManagerSignatureGateUI === 'function') {
+                updateManagerSignatureGateUI();
+            }
         }
 
         function clearSignaturePad(role, shouldRecord = false) {
@@ -1766,6 +1845,7 @@
             if (statusBadge && statusBadge.textContent !== 'Refresh') {
                 statusBadge.textContent = 'Refresh';
             }
+            updateManagerSignatureGateUI(record);
         }
 
         function quickSelectShift(shiftNum) {
@@ -1930,6 +2010,278 @@
             }
         }
 
+        const SHIFT_TIME_LABELS = {
+            '1': 'ช่วงที่ 1 (00.30 - 08.30 น.)',
+            '2': 'ช่วงที่ 2 (08.30 - 16.30 น.)',
+            '3': 'ช่วงที่ 3 (16.30 - 00.30 น.)'
+        };
+
+        function getAllSavedRecordsForDate(dateVal) {
+            const matches = [];
+            if (!dateVal) return matches;
+            const prefix = `pea_record_${dateVal}_`;
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith(prefix)) {
+                    try {
+                        const parsed = JSON.parse(localStorage.getItem(k));
+                        if (parsed && parsed.shifts) {
+                            matches.push(parsed);
+                        }
+                    } catch (e) {}
+                }
+            }
+            return matches;
+        }
+
+        function evaluateManagerSignatureEligibility(overrideRecord = null) {
+            const dateVal = (document.getElementById('input-date')?.value || '').trim();
+            const currentShift = String(document.getElementById('input-shift')?.value || '1');
+
+            if (!dateVal) {
+                return {
+                    eligible: false,
+                    missingDate: true,
+                    dateVal: '',
+                    completedCount: 0,
+                    firstIncompleteShift: '1',
+                    shiftsStatus: ['1', '2', '3'].map(s => ({
+                        shift: s,
+                        label: SHIFT_TIME_LABELS[s],
+                        isSaved: false,
+                        hasSenderSig: false,
+                        hasReceiverSig: false,
+                        complete: false,
+                        missingItems: ['ยังไม่ได้เลือกประจำวันที่']
+                    }))
+                };
+            }
+
+            const baseRecord = overrideRecord || getDailyRecord();
+            const sameDateRecords = getAllSavedRecordsForDate(dateVal);
+            const activeLicense = getFieldValue('input-license', 'custom-license');
+
+            // Prioritize record matching current license, then fallback to any saved shift on that same date
+            const candidateRecords = [];
+            if (baseRecord && baseRecord.shifts) candidateRecords.push(baseRecord);
+            sameDateRecords.forEach(r => {
+                if (activeLicense && activeLicense !== '-' && r.license === activeLicense) {
+                    candidateRecords.unshift(r);
+                } else {
+                    candidateRecords.push(r);
+                }
+            });
+
+            let completedCount = 0;
+            let firstIncompleteShift = null;
+
+            const shiftsStatus = ['1', '2', '3'].map(s => {
+                let sData = null;
+                for (const rec of candidateRecords) {
+                    if (rec && rec.shifts && rec.shifts[s]) {
+                        sData = rec.shifts[s];
+                        break;
+                    }
+                }
+
+                // Also consider live unsaved signatures on the currently selected shift if already saved or being edited
+                const isCurrentShift = s === currentShift;
+                const liveSenderSig = isCurrentShift ? currentSignatures.sender : null;
+                const liveReceiverSig = isCurrentShift ? currentSignatures.receiver : null;
+
+                const isSaved = Boolean(sData);
+                const hasSenderSig = Boolean((sData && sData.senderSignature) || (isSaved && liveSenderSig));
+                const hasReceiverSig = Boolean((sData && sData.receiverSignature) || (isSaved && liveReceiverSig));
+                const complete = isSaved && hasSenderSig && hasReceiverSig;
+
+                const missingItems = [];
+                if (!isSaved) {
+                    missingItems.push('ยังไม่ได้บันทึกข้อมูลช่วงเวลานี้');
+                }
+                if (!hasSenderSig) {
+                    missingItems.push('ยังไม่มีลายเซ็นผู้ส่งมอบ');
+                }
+                if (!hasReceiverSig) {
+                    missingItems.push('ยังไม่มีลายเซ็นผู้รับมอบ');
+                }
+
+                if (complete) {
+                    completedCount += 1;
+                } else if (!firstIncompleteShift) {
+                    firstIncompleteShift = s;
+                }
+
+                return {
+                    shift: s,
+                    label: SHIFT_TIME_LABELS[s],
+                    isSaved,
+                    hasSenderSig,
+                    hasReceiverSig,
+                    complete,
+                    missingItems
+                };
+            });
+
+            return {
+                eligible: completedCount === 3,
+                missingDate: false,
+                dateVal,
+                completedCount,
+                firstIncompleteShift: firstIncompleteShift || '1',
+                shiftsStatus
+            };
+        }
+
+        function updateManagerSignatureGateUI(overrideRecord = null) {
+            const badge = document.getElementById('manager-sig-gate-badge');
+            const slotBox = document.getElementById('sig-slot-manager');
+            if (!badge) return;
+
+            const status = evaluateManagerSignatureEligibility(overrideRecord);
+            if (status.missingDate) {
+                badge.className = 'inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 border border-gray-200';
+                badge.innerHTML = '<i data-lucide="calendar" class="w-3 h-3"></i> เลือกวันที่ก่อน';
+                if (slotBox) slotBox.className = 'sm:col-span-2 bg-purple-50/40 p-3 rounded-xl border border-purple-200/80 space-y-2 transition-all';
+            } else if (status.eligible) {
+                badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+                badge.innerHTML = '<i data-lucide="check-circle-2" class="w-3 h-3"></i> พร้อมลงนาม ผจก. (ครบ 3/3 ช่วง)';
+                if (slotBox) slotBox.className = 'sm:col-span-2 bg-emerald-50/40 p-3 rounded-xl border border-emerald-300/90 space-y-2 transition-all';
+            } else {
+                badge.className = 'inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
+                badge.innerHTML = `<i data-lucide="lock" class="w-3 h-3"></i> รอครบ 3 ช่วงเวลา (${status.completedCount}/3)`;
+                if (slotBox) slotBox.className = 'sm:col-span-2 bg-purple-50/40 p-3 rounded-xl border border-amber-300/80 space-y-2 transition-all';
+            }
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        let pendingGateTargetShift = '1';
+        let pendingGateMissingDate = false;
+
+        function openManagerGateModal(statusObj = null) {
+            const status = statusObj || evaluateManagerSignatureEligibility();
+            const modal = document.getElementById('manager-gate-modal');
+            const dateLabel = document.getElementById('manager-gate-date-label');
+            const progressBadge = document.getElementById('manager-gate-progress-badge');
+            const listEl = document.getElementById('manager-gate-shifts-list');
+            const actionText = document.getElementById('manager-gate-action-text');
+            if (!modal || !listEl) return;
+
+            pendingGateMissingDate = Boolean(status.missingDate);
+            pendingGateTargetShift = status.firstIncompleteShift || '1';
+
+            if (dateLabel) {
+                dateLabel.textContent = status.dateVal ? formatThaiDate(status.dateVal) : 'ยังไม่ได้เลือกประจำวันที่';
+            }
+            if (progressBadge) {
+                progressBadge.textContent = `ครบ ${status.completedCount}/3 ช่วง`;
+            }
+
+            if (status.missingDate) {
+                listEl.innerHTML = `
+                    <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-3.5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-x-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-rose-900">กรุณาเลือก "ประจำวันที่" ในส่วนที่ 1 ก่อน</div>
+                            <div class="text-[11px] text-rose-700 mt-0.5">ระบบต้องตรวจสอบข้อมูลและลายเซ็นครบทั้ง 3 ช่วงเวลาของวันที่เดียวกันก่อนลงนาม ผจก.</div>
+                        </div>
+                    </div>
+                `;
+                if (actionText) actionText.textContent = 'ไปเลือกประจำวันที่';
+            } else {
+                listEl.innerHTML = status.shiftsStatus.map(item => {
+                    if (item.complete) {
+                        return `
+                            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-bold text-emerald-950 truncate">${xmlEscape(item.label)}</div>
+                                        <div class="text-[11px] text-emerald-700">ลงนามผู้ส่งมอบ • ผู้รับมอบ และบันทึกครบถ้วนแล้ว</div>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white shrink-0">ครบถ้วน</span>
+                            </div>
+                        `;
+                    }
+
+                    const statusChips = [
+                        `<span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full ${item.hasSenderSig ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700 font-semibold'}">
+                            <i data-lucide="${item.hasSenderSig ? 'check' : 'x'}" class="w-2.5 h-2.5"></i> ผู้ส่งมอบ
+                        </span>`,
+                        `<span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full ${item.hasReceiverSig ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700 font-semibold'}">
+                            <i data-lucide="${item.hasReceiverSig ? 'check' : 'x'}" class="w-2.5 h-2.5"></i> ผู้รับมอบ
+                        </span>`,
+                        `<span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full ${item.isSaved ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800 font-semibold'}">
+                            <i data-lucide="${item.isSaved ? 'check' : 'clock'}" class="w-2.5 h-2.5"></i> ${item.isSaved ? 'บันทึกแล้ว' : 'ยังไม่บันทึก'}
+                        </span>`
+                    ].join('');
+
+                    return `
+                        <button type="button" onclick="jumpToShiftFromGate('${item.shift}')" class="w-full text-left rounded-2xl border border-rose-200 bg-rose-50/60 hover:bg-rose-100/70 px-3.5 py-2.5 transition group">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-bold text-gray-900 truncate">${xmlEscape(item.label)}</div>
+                                        <div class="flex flex-wrap items-center gap-1 mt-1">${statusChips}</div>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-semibold text-pea-purple group-hover:translate-x-0.5 transition shrink-0 flex items-center gap-0.5">
+                                    <span>ไปกรอก</span>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                if (actionText) {
+                    actionText.textContent = `ไปจัดการช่วงที่ ${pendingGateTargetShift}`;
+                }
+            }
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeManagerGateModal() {
+            const modal = document.getElementById('manager-gate-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function jumpToShiftFromGate(shiftNum) {
+            closeManagerGateModal();
+            quickSelectShift(String(shiftNum));
+            setTimeout(() => {
+                focusTargetElement('sig-slot-sender');
+            }, 140);
+        }
+
+        function goToIncompleteShiftFromGate() {
+            if (pendingGateMissingDate) {
+                closeManagerGateModal();
+                setTimeout(() => focusTargetElement('input-date'), 120);
+                return;
+            }
+            jumpToShiftFromGate(pendingGateTargetShift);
+        }
+
         function validateRequiredSection1Fields() {
             const dateVal = document.getElementById('input-date').value.trim();
             const branchVal = getFieldValue('input-branch', 'custom-branch');
@@ -2000,7 +2352,22 @@
             record.license = licenseVal;
             record.date = dateVal;
             record.manager = managerVal;
-            record.managerSignature = currentSignatures.manager || null;
+
+            // Evaluate eligibility including the shift currently being saved
+            const previewRecord = JSON.parse(JSON.stringify(record));
+            previewRecord.shifts[shiftNum] = {
+                sender: getFieldValue('input-sender', 'custom-sender'),
+                receiver: getFieldValue('input-receiver', 'custom-receiver'),
+                senderSignature: currentSignatures.sender || null,
+                receiverSignature: currentSignatures.receiver || null
+            };
+            const gateAfterThisShift = evaluateManagerSignatureEligibility(previewRecord);
+
+            if (currentSignatures.manager && !gateAfterThisShift.eligible) {
+                openManagerGateModal(gateAfterThisShift);
+                return;
+            }
+            record.managerSignature = gateAfterThisShift.eligible ? (currentSignatures.manager || null) : null;
             record.shifts[shiftNum] = {
                 sender: getFieldValue('input-sender', 'custom-sender'),
                 receiver: getFieldValue('input-receiver', 'custom-receiver'),
@@ -3772,6 +4139,13 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
         }
 
         async function openSigVaultModal(role) {
+            if (role === 'manager') {
+                const gateStatus = evaluateManagerSignatureEligibility();
+                if (!gateStatus.eligible) {
+                    openManagerGateModal(gateStatus);
+                    return;
+                }
+            }
             activeVaultTargetRole = role;
             const localVault = getSignatureVault();
             const pinInp = document.getElementById('sig-vault-pin');
@@ -3869,6 +4243,14 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
         }
 
         function applyUnlockedSignatureToRole(role, entry) {
+            if (role === 'manager') {
+                const gateStatus = evaluateManagerSignatureEligibility();
+                if (!gateStatus.eligible) {
+                    closeSigVaultModal();
+                    openManagerGateModal(gateStatus);
+                    return;
+                }
+            }
             setSignatureData(role, entry.signatureData);
             recordHistory();
             closeSigVaultModal();
