@@ -26,9 +26,9 @@
     <script>
         (function initPwaManifestAndIcons() {
             const manifestObj = {
-                name: 'แบบฟอร์มส่งมอบเครื่องมือ 64 รายการ - กฟภ.',
+                name: 'ส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้อง',
                 short_name: 'ส่งมอบเครื่องมือ',
-                description: 'ส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟ 4 ตัน จำนวน 64 รายการ',
+                description: 'ส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน จำนวน 64 รายการ',
                 start_url: './',
                 scope: './',
                 display: 'standalone',
@@ -285,8 +285,8 @@
                             <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#E5B33B]"></span>
                             <span class="text-[10px] font-semibold tracking-wider uppercase text-[#F6D37A]">PROVINCIAL ELECTRICITY AUTHORITY</span>
                         </div>
-                        <h1 class="text-sm sm:text-base font-bold leading-tight tracking-tight truncate">ส่งมอบเครื่องมือรถกระเช้า 4 ตัน</h1>
-                        <p class="text-[11px] text-fuchsia-100/85 truncate">กฟภ. เขต 2 ภาคใต้ • บัญชีมาตรฐาน 64 รายการ</p>
+                        <h1 class="text-sm sm:text-base font-bold leading-tight tracking-tight truncate">ส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้อง</h1>
+                        <p class="text-[11px] text-fuchsia-100/85 truncate">การไฟฟ้าส่วนภูมิภาคเขต 2 ภาคใต้ จังหวัดนครศรีธรรมราช</p>
                     </div>
                 </div>
                 <div class="flex items-center space-x-2 shrink-0">
@@ -391,7 +391,7 @@
                 <div class="rounded-2xl bg-pea-goldLight border border-amber-200/80 p-3 flex items-start gap-2.5 text-[11px] text-amber-950 leading-relaxed">
                     <i data-lucide="sparkles" class="w-4 h-4 text-pea-gold shrink-0 mt-0.5"></i>
                     <div>
-                        ระบบจะปลดล็อกช่อง <strong>ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)</strong> อัตโนมัติ เมื่อช่วงที่ 1, ช่วงที่ 2 และช่วงที่ 3 ของวันที่เดียวกันมีลายเซ็นผู้ส่งมอบ ลายเซ็นผู้รับมอบ และกดบันทึกข้อมูลครบถ้วนแล้ว
+                        ระบบจะปลดล็อกช่อง <strong>ลายเซ็น ผจก.ลงนาม</strong> อัตโนมัติ เมื่อช่วงที่ 1, ช่วงที่ 2 และช่วงที่ 3 ของวันที่เดียวกันมีลายเซ็นผู้ส่งมอบ ลายเซ็นผู้รับมอบ และกดบันทึกข้อมูลครบถ้วนแล้ว
                     </div>
                 </div>
             </div>
@@ -802,10 +802,10 @@
                 <p class="text-[11px] text-gray-500">กด "ลายเซ็นที่บันทึก" เพื่อยืนยันตัวตนด้วยรหัส PIN สแกนนิ้ว หรือสแกนหน้า ลายเซ็นจะประทับลงในรายงาน PDF, Excel และ Word อัตโนมัติ</p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <!-- ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก) -->
+                    <!-- ลายเซ็นผู้ส่งมอบ -->
                     <div id="sig-slot-sender" class="bg-gray-50/80 p-3 sm:p-3.5 rounded-2xl border border-gray-200/90 space-y-2.5 min-w-0">
                         <div class="flex items-center justify-between gap-1.5 flex-nowrap min-w-0">
-                            <span class="text-[11px] sm:text-xs font-bold text-gray-800 whitespace-nowrap truncate">ลายเซ็นผู้ส่งมอบ (ช่วงที่เลือก)</span>
+                            <span class="text-[11px] sm:text-xs font-bold text-gray-800 whitespace-nowrap truncate">ลายเซ็นผู้ส่งมอบ</span>
                             <div class="flex items-center flex-nowrap gap-1 shrink-0">
                                 <button type="button" onclick="openSigVaultModal('sender')" title="ดึงลายเซ็นที่บันทึกไว้ด้วย PIN หรือสแกนตัวตน" class="text-[10px] sm:text-[11px] bg-pea-light text-pea-purple border border-pea-soft hover:bg-pea-soft/70 font-semibold px-2 sm:px-2.5 py-1 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition active:scale-95">
                                     <i data-lucide="fingerprint" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-pea-gold shrink-0"></i>
@@ -823,10 +823,10 @@
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............ผู้ส่งมอบ" ของช่วงเวลาที่กำลังเลือก</div>
                     </div>
 
-                    <!-- ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก) -->
+                    <!-- ลายเซ็นผู้รับมอบ -->
                     <div id="sig-slot-receiver" class="bg-gray-50/80 p-3 sm:p-3.5 rounded-2xl border border-gray-200/90 space-y-2.5 min-w-0">
                         <div class="flex items-center justify-between gap-1.5 flex-nowrap min-w-0">
-                            <span class="text-[11px] sm:text-xs font-bold text-gray-800 whitespace-nowrap truncate">ลายเซ็นผู้รับมอบ (ช่วงที่เลือก)</span>
+                            <span class="text-[11px] sm:text-xs font-bold text-gray-800 whitespace-nowrap truncate">ลายเซ็นผู้รับมอบ</span>
                             <div class="flex items-center flex-nowrap gap-1 shrink-0">
                                 <button type="button" onclick="openSigVaultModal('receiver')" title="ดึงลายเซ็นที่บันทึกไว้ด้วย PIN หรือสแกนตัวตน" class="text-[10px] sm:text-[11px] bg-pea-light text-pea-purple border border-pea-soft hover:bg-pea-soft/70 font-semibold px-2 sm:px-2.5 py-1 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition active:scale-95">
                                     <i data-lucide="fingerprint" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-pea-gold shrink-0"></i>
@@ -844,11 +844,11 @@
                         <div class="text-[10px] text-gray-500">ใช้สำหรับช่อง "ลงชื่อ............ผู้รับมอบ" ของช่วงเวลาที่กำลังเลือก</div>
                     </div>
 
-                    <!-- ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก) -->
+                    <!-- ลายเซ็น ผจก.ลงนาม -->
                     <div id="sig-slot-manager" class="sm:col-span-2 bg-gradient-to-br from-pea-light/80 to-pea-goldLight/50 p-3.5 rounded-2xl border border-pea-soft space-y-2.5 min-w-0">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="text-xs font-bold text-pea-dark whitespace-nowrap">ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)</span>
+                                <span class="text-xs font-bold text-pea-dark whitespace-nowrap">ลายเซ็น ผจก.ลงนาม</span>
                                 <span id="manager-sig-gate-badge" class="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap">
                                     <i data-lucide="lock" class="w-3 h-3 shrink-0"></i> รอครบ 3 ช่วงเวลา (0/3)
                                 </span>
@@ -961,7 +961,7 @@
             <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-gray-100 space-y-3">
                 <h3 class="text-sm font-bold text-pea-dark">2. ประเภทรถยนต์ปฏิบัติงาน</h3>
                 <div class="flex gap-2">
-                    <input type="text" id="new-vehicle" placeholder="เช่น รถยนต์กระเช้าแก้ไฟ 4 ตัน" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
+                    <input type="text" id="new-vehicle" placeholder="เช่น รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
                     <button type="button" onclick="addOption('vehicleTypes', 'new-vehicle')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
                 </div>
                 <div id="list-vehicleTypes" class="flex flex-wrap gap-1.5"></div>
@@ -1604,9 +1604,9 @@
                 return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์แก้ไฟ 1 ตัน จำนวน 40 รายการ';
             }
             if (is2TonVehicleSelected(overrideVehicleVal)) {
-                return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์แก้ไฟ 2 ตัน จำนวน 65 รายการ';
+                return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์แก้ไฟ 2 ตัน หรือ 3 ตัน จำนวน 65 รายการ';
             }
-            return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟ 4 ตัน จำนวน 64 รายการ';
+            return 'แบบฟอร์มเอกสารส่งมอบเครื่องมือมาตรฐานสำหรับงานแก้ไฟฟ้าขัดข้องประจำรถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน จำนวน 64 รายการ';
         }
 
         function updateSection2HeaderAndFilterCounts() {
@@ -1619,19 +1619,13 @@
             const searchEl = document.getElementById('search-tool');
 
             if (titleEl) {
-                if (is1Ton) {
-                    titleEl.textContent = `รายการเครื่องมือมาตรฐาน (${count} รายการ)`;
-                } else if (is2Ton) {
-                    titleEl.textContent = `รายการเครื่องมือมาตรฐานประจำรถยนต์แก้ไฟ 2 ตัน (${count} รายการ)`;
-                } else {
-                    titleEl.textContent = `รายการเครื่องมือมาตรฐาน (${count} รายการ)`;
-                }
+                titleEl.textContent = `รายการเครื่องมือมาตรฐาน (${count} รายการ)`;
             }
             if (descEl) {
                 if (is1Ton) {
                     descEl.textContent = `ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานประจำรถยนต์แก้ไฟ 1 ตัน (${count} รายการ) ปรับเฉพาะรายการที่เปลี่ยนแปลง`;
                 } else if (is2Ton) {
-                    descEl.textContent = `ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานรถยนต์แก้ไฟ 2 ตัน (${count} รายการ) ปรับเฉพาะรายการที่เปลี่ยนแปลง`;
+                    descEl.textContent = `ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานรถยนต์แก้ไฟ 2 ตัน หรือ 3 ตัน (${count} รายการ) ปรับเฉพาะรายการที่เปลี่ยนแปลง`;
                 } else {
                     descEl.textContent = `ตั้งค่าเริ่มต้นตามเกณฑ์มาตรฐานแล้ว ปรับเฉพาะรายการที่เปลี่ยนแปลง`;
                 }
@@ -1679,7 +1673,7 @@
                     is1TonVehicleSelected()
                         ? 'เปลี่ยนส่วนที่ 2 เป็นรายการเครื่องมือมาตรฐาน (40 รายการ) ประจำรถยนต์แก้ไฟฟ้าขัดข้อง 1 ตัน แล้ว'
                         : (is2TonVehicleSelected()
-                            ? 'เปลี่ยนส่วนที่ 2 เป็นรายการเครื่องมือมาตรฐานประจำรถยนต์แก้ไฟ 2 ตัน (65 รายการ) แล้ว'
+                            ? 'เปลี่ยนส่วนที่ 2 เป็นรายการเครื่องมือมาตรฐาน (65 รายการ) แล้ว'
                             : 'เปลี่ยนส่วนที่ 2 เป็นรายการเครื่องมือมาตรฐาน 64 รายการแล้ว')
                 );
             }
@@ -1693,8 +1687,8 @@
                 "การไฟฟ้าส่วนภูมิภาคสาขาท้ายเหมือง"
             ],
             vehicleTypes: [
-                "รถยนต์กระเช้าแก้ไฟ 4 ตัน",
-                "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน",
+                "รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน",
+                "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน หรือ 3 ตัน",
                 "รถยนต์แก้ไฟฟ้าขัดข้อง 1 ตัน"
             ],
             licenses: [
@@ -1726,6 +1720,11 @@
             if (!Array.isArray(saved.vehicleTypes)) {
                 saved.vehicleTypes = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.vehicleTypes));
             } else {
+                saved.vehicleTypes = saved.vehicleTypes.map(vt => {
+                    if (vt === "รถยนต์กระเช้าแก้ไฟ 4 ตัน") return "รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน";
+                    if (vt === "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน") return "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน หรือ 3 ตัน";
+                    return vt;
+                });
                 DEFAULT_OPTIONS.vehicleTypes.forEach(vt => {
                     if (!saved.vehicleTypes.includes(vt)) saved.vehicleTypes.push(vt);
                 });
@@ -2937,13 +2936,13 @@
             const missingSigs = [];
             if (!currentSignatures.sender) {
                 missingSigs.push({
-                    label: 'ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก)',
+                    label: 'ลายเซ็นผู้ส่งมอบ',
                     focusId: 'sig-slot-sender'
                 });
             }
             if (!currentSignatures.receiver) {
                 missingSigs.push({
-                    label: 'ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก)',
+                    label: 'ลายเซ็นผู้รับมอบ',
                     focusId: 'sig-slot-receiver'
                 });
             }
@@ -3085,7 +3084,6 @@
                 btn.style.letterSpacing = '';
             });
 
-            // วัดความกว้างช่องของแต่ละปุ่มภายใต้ CSS Grid และลดขนาดตัวอักษรเฉพาะปุ่มที่ข้อความยาวกว่าช่องตัวเอง
             buttons.forEach(btn => {
                 const slotW = btn.clientWidth;
                 if (!slotW) return;
@@ -3657,7 +3655,7 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
         <tr>
             <td colspan="3" style="width: 532pt; text-align: center; padding: 6pt;">
                 <div style="margin-top: 2pt; line-height: 1.35;">ลงชื่อ ${wordSig(record.managerSignature, 90, 22, '..............................................')} ผจก.ลงนาม</div>
-                <div style="line-height: 1.35;">(${xmlEscape(mgrText)})</div>
+                <div>(${xmlEscape(mgrText)})</div>
             </td>
         </tr>
     </table>
@@ -3678,56 +3676,28 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
         }
 
         // ==========================================
-        // 8. NAVIGATION & SETTINGS MANAGEMENT
+        // 8. SETTINGS MANAGEMENT & NAVIGATION
         // ==========================================
-        function switchTab(tabName) {
-            ['form', 'report', 'settings'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.add('hidden');
-                const nav = document.getElementById(`nav-${t}`);
-                nav.className = "flex flex-col items-center justify-center space-y-1 text-gray-500 hover:text-pea-purple border-t-2 border-transparent transition whitespace-nowrap";
-            });
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-            const activeNav = document.getElementById(`nav-${tabName}`);
-            activeNav.className = "flex flex-col items-center justify-center space-y-1 text-pea-purple font-bold border-t-2 border-pea-purple bg-pea-light/60 rounded-b-xl transition whitespace-nowrap";
-            if (tabName === 'report') {
-                renderReportPreview();
-            } else if (tabName === 'form') {
-                loadDayData(false, false);
-            } else if (tabName === 'settings') {
-                renderSettingsLists();
-                setTimeout(() => resizeVaultCanvas(false), 40);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function goToSettingsSignatureSection() {
-            closeSigVaultModal();
-            switchTab('settings');
-            setTimeout(() => {
-                const sec = document.getElementById('settings-signature-section');
-                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                resizeVaultCanvas(false);
-            }, 150);
-        }
-
         function renderSettingsLists() {
-            const keys = ['branches', 'vehicleTypes', 'licenses', 'staff', 'managers'];
-            keys.forEach(key => {
-                const container = document.getElementById(`list-${key}`);
+            const config = [
+                { key: 'branches', elId: 'list-branches' },
+                { key: 'vehicleTypes', elId: 'list-vehicleTypes' },
+                { key: 'licenses', elId: 'list-licenses' },
+                { key: 'staff', elId: 'list-staff' },
+                { key: 'managers', elId: 'list-managers' }
+            ];
+            config.forEach(item => {
+                const container = document.getElementById(item.elId);
                 container.innerHTML = '';
-                appOptions[key].forEach((item, index) => {
-                    const chip = document.createElement('div');
-                    chip.className = "inline-flex items-center gap-1.5 bg-pea-light/70 text-pea-dark text-xs px-3 py-1.5 rounded-full border border-pea-soft font-medium";
-                    chip.innerHTML = `
-                        <span>${item}</span>
-                        <button type="button" onclick="removeOption('${key}', ${index})" class="text-rose-500 hover:text-rose-700 font-bold ml-1">×</button>
+                appOptions[item.key].forEach((val, idx) => {
+                    const tag = document.createElement('span');
+                    tag.className = "inline-flex items-center gap-1.5 bg-pea-light text-pea-dark border border-pea-soft px-3 py-1 rounded-full text-xs font-medium";
+                    tag.innerHTML = `
+                        <span>${val}</span>
+                        <button type="button" onclick="removeOption('${item.key}', ${idx})" class="text-pea-purple hover:text-rose-600 font-bold ml-1">&times;</button>
                     `;
-                    container.appendChild(chip);
+                    container.appendChild(tag);
                 });
-            });
-            renderSavedSignaturesList();
-            syncSignatureVaultFromCloud(false).then(() => {
-                renderSavedSignaturesList();
             });
         }
 
@@ -3740,9 +3710,11 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                 localStorage.setItem('pea_tool_options', JSON.stringify(appOptions));
                 populateAllDropdowns();
                 renderSettingsLists();
-                showToast("เพิ่มตัวเลือกเรียบร้อยแล้ว");
+                inp.value = '';
+                showToast("เพิ่มตัวเลือกใหม่เรียบร้อยแล้ว");
+            } else {
+                showToast("มีรายการนี้อยู่ในระบบแล้ว");
             }
-            inp.value = '';
         }
 
         function removeOption(key, index) {
@@ -3765,822 +3737,195 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
             showToast("คืนค่าตัวเลือกเริ่มต้นทั้งหมดแล้ว");
         }
 
-        let toastTimer = null;
-        let pendingFocusId = null;
-
-        function hideToast() {
-            const toast = document.getElementById('toast');
-            if (toast) toast.classList.add('hidden');
-            if (toastTimer) {
-                clearTimeout(toastTimer);
-                toastTimer = null;
+        function switchTab(tabName) {
+            ['form', 'report', 'settings'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const nav = document.getElementById(`nav-${t}`);
+                nav.className = "flex flex-col items-center justify-center space-y-1 text-gray-500 hover:text-pea-purple border-t-2 border-transparent transition whitespace-nowrap";
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            activeNav.className = "flex flex-col items-center justify-center space-y-1 text-pea-purple font-bold border-t-2 border-pea-purple bg-pea-light/60 rounded-b-xl transition whitespace-nowrap";
+            if (tabName === 'report') {
+                renderReportPreview();
+            } else if (tabName === 'settings') {
+                syncSignatureVaultFromCloud(false).then(() => {
+                    renderSavedSignaturesList();
+                });
+                resizeVaultDrawCanvas();
             }
-        }
-
-        function showToast(msg, type = 'success') {
-            const toast = document.getElementById('toast');
-            const card = document.getElementById('toast-card');
-            const iconWrap = document.getElementById('toast-icon-wrap');
-            const msgEl = document.getElementById('toast-message');
-            if (!toast || !msgEl) return;
-
-            msgEl.textContent = msg;
-
-            if (type === 'warning' || type === 'error') {
-                if (card) card.className = "pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-rose-200 flex items-center gap-3 text-xs sm:text-sm font-medium";
-                if (iconWrap) iconWrap.className = "w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0";
-                if (iconWrap) iconWrap.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i>';
-            } else {
-                if (card) card.className = "pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-emerald-200/80 flex items-center gap-3 text-xs sm:text-sm font-medium";
-                if (iconWrap) iconWrap.className = "w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0";
-                if (iconWrap) iconWrap.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i>';
-            }
-
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
-            }
-
-            toast.classList.remove('hidden');
-            if (card) {
-                card.classList.remove('toast-enter');
-                void card.offsetWidth;
-                card.classList.add('toast-enter');
-            }
-
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
-        }
-
-        function focusTargetElement(focusId) {
-            if (!focusId) return;
-            const el = document.getElementById(focusId);
-            if (!el) return;
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.classList.add('ring-2', 'ring-rose-500', 'ring-offset-2');
-            setTimeout(() => {
-                el.classList.remove('ring-2', 'ring-rose-500', 'ring-offset-2');
-            }, 2200);
-            if (typeof el.focus === 'function') {
-                try {
-                    el.focus({ preventScroll: true });
-                } catch (e) {
-                    el.focus();
-                }
-            }
-        }
-
-        function openValidationModal(missingFields, missingSigs, firstFocusId) {
-            const modal = document.getElementById('validation-modal');
-            const body = document.getElementById('validation-modal-body');
-            const subtitle = document.getElementById('validation-modal-subtitle');
-            if (!modal || !body) return;
-
-            pendingFocusId = firstFocusId || null;
-            const total = missingFields.length + missingSigs.length;
-            if (subtitle) {
-                subtitle.textContent = `พบรายการที่ยังไม่ได้ดำเนินการ ${total} รายการ`;
-            }
-
-            let htmlParts = [];
-
-            if (missingFields.length > 0) {
-                htmlParts.push(`
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-pea-purple flex items-center gap-1.5">
-                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-pea-gold"></i>
-                                ส่วนที่ 1: ข้อมูลทั่วไปและช่วงเวลาเข้าเวร
-                            </span>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${missingFields.length} รายการ</span>
-                        </div>
-                        <div class="space-y-1.5">
-                            ${missingFields.map(item => `
-                                <button type="button" onclick="jumpToValidationField('${item.focusId}')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 border border-rose-200/80 text-xs sm:text-sm text-gray-800 transition group">
-                                    <span class="flex items-center gap-2 font-medium">
-                                        <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
-                                        <span>${xmlEscape(item.label)}</span>
-                                    </span>
-                                    <span class="text-[11px] font-semibold text-rose-600 group-hover:translate-x-0.5 transition shrink-0 flex items-center gap-0.5 whitespace-nowrap">
-                                        <span>แก้ไข</span>
-                                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
-                                    </span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `);
-            }
-
-            if (missingSigs.length > 0) {
-                htmlParts.push(`
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-pea-purple flex items-center gap-1.5">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-pea-gold"></i>
-                                ส่วนที่ 3: ลายเซ็นที่บันทึกไว้ประจำช่วงที่เลือก
-                            </span>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${missingSigs.length} รายการ</span>
-                        </div>
-                        <div class="space-y-1.5">
-                            ${missingSigs.map(sig => `
-                                <button type="button" onclick="jumpToValidationField('${sig.focusId}')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/90 text-xs sm:text-sm text-gray-800 transition group">
-                                    <span class="flex items-center gap-2 font-medium">
-                                        <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-                                        <span>${xmlEscape(sig.label)}</span>
-                                    </span>
-                                    <span class="text-[11px] font-semibold text-amber-800 group-hover:translate-x-0.5 transition shrink-0 flex items-center gap-0.5 whitespace-nowrap">
-                                        <span>ไปดึงลายเซ็น</span>
-                                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
-                                    </span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `);
-            }
-
-            body.innerHTML = htmlParts.join('');
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeValidationModal(shouldFocusPending = false) {
-            const modal = document.getElementById('validation-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-            const targetId = shouldFocusPending ? pendingFocusId : null;
-            pendingFocusId = null;
-            if (targetId) {
-                setTimeout(() => focusTargetElement(targetId), 120);
-            }
-        }
-
-        function jumpToValidationField(focusId) {
-            pendingFocusId = focusId;
-            closeValidationModal(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ==========================================
-        // 9. SAVED SIGNATURE VAULT (PIN + WEBAUTHN + LIVE DRAW + UPLOAD + PROTECTED EDIT)
+        // 9. SAVED SIGNATURE VAULT (SHARED BY STAFF & MANAGERS)
         // ==========================================
-        const SIG_VAULT_STORAGE_KEY = 'pea_saved_signatures_vault_v1';
-        let activeVaultTargetRole = 'sender';
-        let pendingUploadedSignatureDataUrl = null;
+        const SIG_VAULT_STORAGE_KEY = 'pea_saved_signature_vault_v1';
+        let activeSigVaultRole = 'manager';
+        let pendingVaultPreviewDataUrl = null;
         let vaultSourceMode = 'draw';
-        let vaultHasDrawnStrokes = false;
+        let vaultCanvasHasInk = false;
         let isVaultDrawing = false;
-        let lastVaultPt = null;
+        let lastVaultPoint = { x: 0, y: 0 };
+        let editingVaultSignerName = null;
+        let pendingEditAuthAction = null;
 
-        let editingVaultOriginalName = null;
-        let editingVaultExistingEntry = null;
-        let pendingAuthTargetName = null;
-        let pendingAuthAction = 'edit';
-
-        function getSignatureVault() {
+        function getSignatureVaultMap() {
             try {
-                return JSON.parse(localStorage.getItem(SIG_VAULT_STORAGE_KEY) || '{}');
+                const raw = localStorage.getItem(SIG_VAULT_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
             } catch (e) {
                 return {};
             }
         }
 
-        function setSignatureVault(vaultObj) {
-            localStorage.setItem(SIG_VAULT_STORAGE_KEY, JSON.stringify(vaultObj));
+        function saveSignatureVaultMap(mapObj) {
+            localStorage.setItem(SIG_VAULT_STORAGE_KEY, JSON.stringify(mapObj));
         }
 
-        async function syncSignatureVaultFromCloud(showErrorToast = false) {
+        function getAllSignatureOwnerCandidates() {
+            const vault = getSignatureVaultMap();
+            const merged = new Set([
+                ...(appOptions.staff || []),
+                ...(appOptions.managers || []),
+                ...Object.keys(vault || {})
+            ]);
+            return Array.from(merged).filter(Boolean);
+        }
+
+        function syncSignatureNameDatalist() {
+            const dl = document.getElementById('mgr-vault-name-datalist');
+            if (!dl) return;
+            dl.innerHTML = '';
+            getAllSignatureOwnerCandidates().forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                dl.appendChild(opt);
+            });
+        }
+
+        async function syncSignatureVaultFromCloud(showNotify = false) {
             const cloudUrl = getCloudWebAppUrl();
-            const localVault = getSignatureVault();
-            if (!cloudUrl) return localVault;
+            if (!cloudUrl) return getSignatureVaultMap();
 
             try {
                 const url = new URL(cloudUrl);
-                url.searchParams.set('action', 'get_signature_vault');
-                url.searchParams.set('_t', String(Date.now()));
+                url.searchParams.set('action', 'get_signatures');
                 const res = await fetch(url.toString(), { method: 'GET' });
-                if (!res.ok) return localVault;
+                if (!res.ok) return getSignatureVaultMap();
 
                 const data = await res.json();
-                if (!data || !data.ok || !data.vault || typeof data.vault !== 'object') {
-                    return localVault;
+                if (!data || !data.ok || !Array.isArray(data.signatures)) {
+                    return getSignatureVaultMap();
                 }
 
-                const merged = { ...localVault };
-                Object.keys(data.vault).forEach(name => {
-                    const remoteItem = data.vault[name];
-                    const localItem = merged[name];
-                    if (!remoteItem || !remoteItem.signatureData) return;
+                const localVault = getSignatureVaultMap();
+                const mergedVault = {};
 
-                    if (!localItem) {
-                        merged[name] = remoteItem;
-                    } else {
-                        const remoteTime = Date.parse(remoteItem.updatedAt || 0) || 0;
-                        const localTime = Date.parse(localItem.updatedAt || 0) || 0;
-                        merged[name] = {
-                            ...(remoteTime >= localTime ? remoteItem : localItem),
-                            biometric: (localItem.biometric && localItem.biometric.credentialIdB64)
-                                ? localItem.biometric
-                                : (remoteItem.biometric || null)
-                        };
+                data.signatures.forEach(item => {
+                    const name = String(item.signerName || '').trim();
+                    const sigDataUrl = String(item.signatureDataUrl || '').trim();
+                    if (!name || !sigDataUrl) return;
+                    const existing = localVault[name] || {};
+                    mergedVault[name] = {
+                        signerName: name,
+                        pinHash: String(item.pinHash || existing.pinHash || '').trim(),
+                        signatureDataUrl: sigDataUrl,
+                        credentialIdB64: existing.credentialIdB64 || null,
+                        updatedAt: item.updatedAt || existing.updatedAt || new Date().toISOString()
+                    };
+                });
+
+                Object.keys(localVault).forEach(k => {
+                    if (!mergedVault[k]) {
+                        mergedVault[k] = localVault[k];
                     }
                 });
 
-                setSignatureVault(merged);
-                return merged;
-            } catch (err) {
-                console.warn('ดึงคลังลายเซ็นจาก Google Sheet ไม่สำเร็จ:', err);
-                if (showErrorToast) {
-                    showToast('ดึงลายเซ็นจากคลาวด์ไม่สำเร็จ ใช้ข้อมูลในเครื่องแทน', 'warning');
+                saveSignatureVaultMap(mergedVault);
+                syncSignatureNameDatalist();
+                if (showNotify) {
+                    showToast('ซิงค์คลังลายเซ็นจาก Google Sheet เรียบร้อยแล้ว');
                 }
-                return localVault;
+                return mergedVault;
+            } catch (err) {
+                console.warn('ไม่สามารถดึงคลังลายเซ็นจาก Google Sheet ได้:', err);
+                return getSignatureVaultMap();
             }
         }
 
-        async function pushVaultEntryToCloud(name, entry) {
+        async function pushSignatureEntryToCloud(entry) {
             const cloudUrl = getCloudWebAppUrl();
-            if (!cloudUrl || !name || !entry) return;
+            if (!cloudUrl || !entry || !entry.signerName) return;
             try {
                 await sendPayloadToGoogleSheet({
-                    action: 'save_signature_vault',
-                    name: name,
-                    pinHash: entry.pinHash || '',
-                    signatureData: entry.signatureData || '',
-                    biometric: entry.biometric || null,
+                    action: 'save_signature',
+                    signerName: entry.signerName,
+                    pinHash: entry.pinHash,
+                    signatureDataUrl: entry.signatureDataUrl,
                     updatedAt: entry.updatedAt || new Date().toISOString()
                 });
             } catch (err) {
-                console.warn('ซิงค์ลายเซ็นขึ้น Google Sheet ไม่สำเร็จ:', err);
+                console.warn('ส่งข้อมูลลายเซ็นขึ้น Google Sheet ไม่สำเร็จ:', err);
             }
         }
 
-        async function deleteVaultEntryFromCloud(name) {
+        async function deleteSignatureEntryFromCloud(signerName) {
             const cloudUrl = getCloudWebAppUrl();
-            if (!cloudUrl || !name) return;
+            if (!cloudUrl || !signerName) return;
             try {
                 await sendPayloadToGoogleSheet({
-                    action: 'delete_signature_vault',
-                    name: name
+                    action: 'delete_signature',
+                    signerName: signerName
                 });
             } catch (err) {
                 console.warn('ลบลายเซ็นบน Google Sheet ไม่สำเร็จ:', err);
             }
         }
 
-        async function hashPinValue(pinStr) {
-            const cleanPin = String(pinStr || '').trim();
-            if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-                const buf = new TextEncoder().encode('PEA_SIG_SALT_2026:' + cleanPin);
-                const digest = await window.crypto.subtle.digest('SHA-256', buf);
-                return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        async function hashPinText(pinText, saltName) {
+            const raw = `PEA_SIG_VAULT::${saltName.trim()}::${pinText.trim()}`;
+            if (window.crypto && window.crypto.subtle) {
+                const enc = new TextEncoder().encode(raw);
+                const buf = await window.crypto.subtle.digest('SHA-256', enc);
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
             }
-            let h = 2166136261;
-            for (let i = 0; i < cleanPin.length; i++) {
-                h ^= cleanPin.charCodeAt(i);
-                h = Math.imul(h, 16777619);
+            let h = 0;
+            for (let i = 0; i < raw.length; i++) {
+                h = ((h << 5) - h) + raw.charCodeAt(i);
+                h |= 0;
             }
-            return 'fnv_' + (h >>> 0).toString(16);
+            return `fallback_${h}`;
         }
 
-        function getSuggestedSignerName(role) {
-            if (role === 'sender') {
-                const v = getFieldValue('input-sender', 'custom-sender');
-                return v && v !== '-' ? v : '';
-            }
-            if (role === 'receiver') {
-                const v = getFieldValue('input-receiver', 'custom-receiver');
-                return v && v !== '-' ? v : '';
-            }
-            const v = getFieldValue('input-manager', 'custom-manager');
-            return v && v !== '-' ? v : '';
-        }
-
-        function syncSignatureNameDatalist() {
-            const dl = document.getElementById('mgr-vault-name-datalist');
-            if (!dl) return;
-            const names = Array.from(new Set([
-                ...(appOptions.staff || []),
-                ...(appOptions.managers || [])
-            ]));
-            dl.innerHTML = names.map(n => `<option value="${xmlEscape(n)}"></option>`).join('');
-        }
-
-        function setVaultSourceMode(mode) {
-            vaultSourceMode = mode === 'upload' ? 'upload' : 'draw';
-            const drawTab = document.getElementById('vault-source-tab-draw');
-            const uploadTab = document.getElementById('vault-source-tab-upload');
-            const drawPanel = document.getElementById('vault-source-panel-draw');
-            const uploadPanel = document.getElementById('vault-source-panel-upload');
-
-            if (vaultSourceMode === 'draw') {
-                if (drawTab) drawTab.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-pea-purple text-white shadow-xs transition whitespace-nowrap';
-                if (uploadTab) uploadTab.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition whitespace-nowrap';
-                if (drawPanel) drawPanel.classList.remove('hidden');
-                if (uploadPanel) uploadPanel.classList.add('hidden');
-                setTimeout(() => resizeVaultCanvas(true), 30);
-            } else {
-                if (uploadTab) uploadTab.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-pea-purple text-white shadow-xs transition whitespace-nowrap';
-                if (drawTab) drawTab.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition whitespace-nowrap';
-                if (uploadPanel) uploadPanel.classList.remove('hidden');
-                if (drawPanel) drawPanel.classList.add('hidden');
-            }
-        }
-
-        function resizeVaultCanvas(preserveStrokes = true) {
-            const canvas = document.getElementById('mgr-vault-canvas');
-            if (!canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            const width = Math.max(220, Math.round(rect.width || 400));
-            const height = Math.max(110, Math.round(rect.height || 144));
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-            let prevDataUrl = null;
-            if (preserveStrokes && vaultHasDrawnStrokes && canvas.width > 0 && canvas.height > 0) {
-                try {
-                    prevDataUrl = canvas.toDataURL('image/png');
-                } catch (e) {}
-            }
-
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
-            const ctx = canvas.getContext('2d');
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.strokeStyle = '#1E1B4B';
-            ctx.lineWidth = 3;
-
-            if (prevDataUrl) {
-                const img = new Image();
-                img.onload = () => {
-                    ctx.drawImage(img, 0, 0, width, height);
-                };
-                img.src = prevDataUrl;
-            } else {
-                vaultHasDrawnStrokes = false;
-            }
-        }
-
-        function clearVaultDrawCanvas() {
-            const canvas = document.getElementById('mgr-vault-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.save();
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.restore();
-            vaultHasDrawnStrokes = false;
-        }
-
-        function getVaultCanvasPoint(evt) {
-            const canvas = document.getElementById('mgr-vault-canvas');
-            const rect = canvas.getBoundingClientRect();
-            const src = (evt.touches && evt.touches[0]) || (evt.changedTouches && evt.changedTouches[0]) || evt;
-            return {
-                x: src.clientX - rect.left,
-                y: src.clientY - rect.top
-            };
-        }
-
-        function initVaultCanvasEvents() {
-            const canvas = document.getElementById('mgr-vault-canvas');
-            if (!canvas) return;
-
-            const startDraw = (e) => {
-                if (e.cancelable) e.preventDefault();
-                if (canvas.width === 0 || canvas.height === 0) resizeVaultCanvas(false);
-                const ctx = canvas.getContext('2d');
-                const pt = getVaultCanvasPoint(e);
-                isVaultDrawing = true;
-                lastVaultPt = pt;
-                vaultHasDrawnStrokes = true;
-                ctx.beginPath();
-                ctx.moveTo(pt.x, pt.y);
-                ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
-                ctx.stroke();
-            };
-
-            const moveDraw = (e) => {
-                if (!isVaultDrawing) return;
-                if (e.cancelable) e.preventDefault();
-                const ctx = canvas.getContext('2d');
-                const pt = getVaultCanvasPoint(e);
-                ctx.beginPath();
-                ctx.moveTo(lastVaultPt.x, lastVaultPt.y);
-                ctx.lineTo(pt.x, pt.y);
-                ctx.stroke();
-                lastVaultPt = pt;
-            };
-
-            const endDraw = () => {
-                isVaultDrawing = false;
-                lastVaultPt = null;
-            };
-
-            canvas.addEventListener('mousedown', startDraw);
-            window.addEventListener('mousemove', moveDraw);
-            window.addEventListener('mouseup', endDraw);
-
-            canvas.addEventListener('touchstart', startDraw, { passive: false });
-            canvas.addEventListener('touchmove', moveDraw, { passive: false });
-            canvas.addEventListener('touchend', endDraw);
-
-            window.addEventListener('resize', () => {
-                fitCategoryTabsToSingleLine();
-                const sec = document.getElementById('tab-settings');
-                if (sec && !sec.classList.contains('hidden') && vaultSourceMode === 'draw') {
-                    resizeVaultCanvas(true);
-                }
-            });
-        }
-
-        function exportTrimmedVaultCanvasDataUrl() {
-            const canvas = document.getElementById('mgr-vault-canvas');
-            if (!canvas || !vaultHasDrawnStrokes) return null;
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
-            if (!w || !h) return null;
-
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const data = imgData.data;
-            let minX = w, minY = h, maxX = -1, maxY = -1;
-
-            for (let y = 0; y < h; y++) {
-                for (let x = 0; x < w; x++) {
-                    const alpha = data[(y * w + x) * 4 + 3];
-                    if (alpha > 8) {
-                        if (x < minX) minX = x;
-                        if (y < minY) minY = y;
-                        if (x > maxX) maxX = x;
-                        if (y > maxY) maxY = y;
-                    }
-                }
-            }
-
-            if (maxX < minX || maxY < minY) return null;
-
-            const pad = 12;
-            const sx = Math.max(0, minX - pad);
-            const sy = Math.max(0, minY - pad);
-            const sw = Math.min(w - sx, (maxX - minX + 1) + pad * 2);
-            const sh = Math.min(h - sy, (maxY - minY + 1) + pad * 2);
-
-            const cropCanvas = document.createElement('canvas');
-            const maxOutW = 600;
-            const maxOutH = 240;
-            const scale = Math.min(1, maxOutW / sw, maxOutH / sh);
-            cropCanvas.width = Math.max(1, Math.round(sw * scale));
-            cropCanvas.height = Math.max(1, Math.round(sh * scale));
-            const cropCtx = cropCanvas.getContext('2d');
-            cropCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, cropCanvas.width, cropCanvas.height);
-
-            return cropCanvas.toDataURL('image/png');
-        }
-
-        function handleVaultSignatureFileChange(event) {
-            const file = event && event.target && event.target.files ? event.target.files[0] : null;
-            if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                showToast('กรุณาเลือกไฟล์รูปภาพ (.png, .jpg, .webp)', 'warning');
-                return;
-            }
-            if (file.size > 1.5 * 1024 * 1024) {
-                showToast('ขนาดไฟล์รูปภาพใหญ่เกินไป (แนะนำไม่เกิน 1.5 MB)', 'warning');
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = () => {
-                const img = new Image();
-                img.onload = () => {
-                    const maxW = 600;
-                    const maxH = 240;
-                    let w = img.width;
-                    let h = img.height;
-                    const scale = Math.min(1, maxW / w, maxH / h);
-                    w = Math.max(1, Math.round(w * scale));
-                    h = Math.max(1, Math.round(h * scale));
-
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-
-                    pendingUploadedSignatureDataUrl = canvas.toDataURL('image/png');
-                    const prevImg = document.getElementById('mgr-vault-preview');
-                    const placeholder = document.getElementById('mgr-vault-preview-placeholder');
-                    if (prevImg) {
-                        prevImg.src = pendingUploadedSignatureDataUrl;
-                        prevImg.classList.remove('hidden');
-                    }
-                    if (placeholder) {
-                        placeholder.classList.add('hidden');
-                    }
-                };
-                img.src = reader.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function updateVaultEditModeUI(isEditing) {
-            const badge = document.getElementById('vault-mode-badge');
-            const pinLabel = document.getElementById('mgr-vault-pin-label');
-            const pinNote = document.getElementById('mgr-vault-pin-note');
-            const saveBtnText = document.getElementById('mgr-vault-save-btn-text');
-
-            if (isEditing) {
-                if (badge) badge.classList.remove('hidden');
-                if (pinLabel) pinLabel.textContent = 'รหัส PIN ใหม่ (ไม่บังคับ หากใช้ PIN เดิม)';
-                if (pinNote) pinNote.classList.remove('hidden');
-                if (saveBtnText) saveBtnText.textContent = 'บันทึกการแก้ไขลายเซ็น';
-            } else {
-                if (badge) badge.classList.add('hidden');
-                if (pinLabel) pinLabel.textContent = 'ตั้งรหัส PIN ส่วนตัว (อย่างน้อย 4 ตัว)';
-                if (pinNote) pinNote.classList.add('hidden');
-                if (saveBtnText) saveBtnText.textContent = 'บันทึกลายเซ็นเข้าระบบ';
-            }
-        }
-
-        function clearNewSignatureForm() {
-            pendingUploadedSignatureDataUrl = null;
-            editingVaultOriginalName = null;
-            editingVaultExistingEntry = null;
-            updateVaultEditModeUI(false);
-
-            const nameInp = document.getElementById('mgr-vault-name');
-            const pinInp = document.getElementById('mgr-vault-pin');
-            const fileInp = document.getElementById('mgr-vault-file');
-            const prevImg = document.getElementById('mgr-vault-preview');
-            const placeholder = document.getElementById('mgr-vault-preview-placeholder');
-            if (nameInp) nameInp.value = '';
-            if (pinInp) pinInp.value = '';
-            if (fileInp) fileInp.value = '';
-            if (prevImg) {
-                prevImg.src = '';
-                prevImg.classList.add('hidden');
-            }
-            if (placeholder) placeholder.classList.remove('hidden');
-            clearVaultDrawCanvas();
-        }
-
-        function requestEditSavedSignature(encodedName) {
-            requestAuthForSavedSignature(encodedName, 'edit');
-        }
-
-        function requestAuthForSavedSignature(encodedName, action = 'edit') {
-            const name = decodeURIComponent(encodedName);
-            const vault = getSignatureVault();
-            const entry = vault[name];
-            if (!entry) {
-                showToast(action === 'delete' ? 'ไม่พบข้อมูลลายเซ็นที่ต้องการลบ' : 'ไม่พบข้อมูลลายเซ็นที่ต้องการแก้ไข', 'warning');
-                return;
-            }
-
-            pendingAuthTargetName = name;
-            pendingAuthAction = action === 'delete' ? 'delete' : 'edit';
-
-            const headerEl = document.getElementById('sig-edit-auth-header');
-            const titleEl = document.getElementById('sig-edit-auth-title');
-            const subtitleEl = document.getElementById('sig-edit-auth-subtitle');
-            const roleLabelEl = document.getElementById('sig-edit-auth-role-label');
-            const nameEl = document.getElementById('sig-edit-auth-name');
-            const prevEl = document.getElementById('sig-edit-auth-preview');
-            const pinInp = document.getElementById('sig-edit-auth-pin');
-            const hintEl = document.getElementById('sig-edit-auth-hint');
-
-            const hasBio = Boolean(entry.biometric && entry.biometric.credentialIdB64);
-
-            if (pendingAuthAction === 'delete') {
-                if (headerEl) headerEl.className = 'bg-gradient-to-r from-rose-700 via-rose-600 to-red-700 px-5 py-4 text-white flex items-start justify-between gap-3';
-                if (titleEl) titleEl.textContent = 'ยืนยันตัวตนก่อนลบลายเซ็น';
-                if (subtitleEl) subtitleEl.textContent = 'ต้องใส่ PIN หรือสแกนนิ้ว / สแกนใบหน้าก่อนลบลายเซ็นทุกครั้ง';
-                if (roleLabelEl) roleLabelEl.textContent = 'เจ้าของลายเซ็นที่จะลบออกจากระบบ (ทุกอุปกรณ์)';
-                if (pinInp) pinInp.placeholder = 'กรอกรหัส PIN เพื่อยืนยันการลบลายเซ็น';
-                if (hintEl) {
-                    hintEl.textContent = hasBio
-                        ? '* ยืนยันได้ทั้งรหัส PIN หรือกด "สแกนนิ้ว / สแกนหน้า" ที่ผูกไว้ — เมื่อยืนยันแล้วจะลบลายเซ็นนี้ออกจาก Google Sheet ทันที'
-                        : '* กรุณากรอกรหัส PIN ของเจ้าของลายเซ็นเพื่อยืนยันการลบลายเซ็นนี้ออกจาก Google Sheet';
-                }
-            } else {
-                if (headerEl) headerEl.className = 'bg-gradient-to-r from-pea-dark via-pea-purple to-pea-purpleMid px-5 py-4 text-white flex items-start justify-between gap-3';
-                if (titleEl) titleEl.textContent = 'ยืนยันตัวตนก่อนแก้ไขลายเซ็น';
-                if (subtitleEl) subtitleEl.textContent = 'ต้องใส่ PIN หรือสแกนนิ้ว / สแกนใบหน้าก่อนแก้ไขทุกครั้ง';
-                if (roleLabelEl) roleLabelEl.textContent = 'เจ้าของลายเซ็นที่จะแก้ไข';
-                if (pinInp) pinInp.placeholder = 'กรอกรหัส PIN เพื่อยืนยันตัวตน';
-                if (hintEl) {
-                    hintEl.textContent = hasBio
-                        ? '* ยืนยันได้ทั้งรหัส PIN หรือกด "สแกนนิ้ว / สแกนหน้า" ที่ผูกไว้ก่อนเข้าสู่โหมดแก้ไขลายเซ็น'
-                        : '* กรุณากรอกรหัส PIN ของเจ้าของลายเซ็นก่อนเข้าสู่โหมดแก้ไขลายเซ็น';
-                }
-            }
-
-            if (nameEl) nameEl.textContent = name;
-            if (prevEl) prevEl.src = entry.signatureData || '';
-            if (pinInp) pinInp.value = '';
-
-            const modal = document.getElementById('sig-edit-auth-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
-            }
-            setTimeout(() => {
-                if (pinInp) pinInp.focus();
-            }, 120);
-        }
-
-        function closeEditAuthModal() {
-            const modal = document.getElementById('sig-edit-auth-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-            pendingAuthTargetName = null;
-            pendingAuthAction = 'edit';
-        }
-
-        async function completeEditAuthSuccess(name, entry) {
-            const action = pendingAuthAction;
-            closeEditAuthModal();
-
-            if (action === 'delete') {
-                await executeDeleteVaultSignatureByName(name);
-                return;
-            }
-
-            editingVaultOriginalName = name;
-            editingVaultExistingEntry = { ...entry };
-            updateVaultEditModeUI(true);
-
-            const nameInp = document.getElementById('mgr-vault-name');
-            const pinInp = document.getElementById('mgr-vault-pin');
-            const fileInp = document.getElementById('mgr-vault-file');
-            const prevImg = document.getElementById('mgr-vault-preview');
-            const placeholder = document.getElementById('mgr-vault-preview-placeholder');
-
-            if (nameInp) nameInp.value = name;
-            if (pinInp) pinInp.value = '';
-            if (fileInp) fileInp.value = '';
-            pendingUploadedSignatureDataUrl = entry.signatureData || null;
-
-            if (prevImg && entry.signatureData) {
-                prevImg.src = entry.signatureData;
-                prevImg.classList.remove('hidden');
-            }
-            if (placeholder) {
-                placeholder.classList.add('hidden');
-            }
-
-            setVaultSourceMode('draw');
-            setTimeout(() => {
-                resizeVaultCanvas(false);
-                const canvas = document.getElementById('mgr-vault-canvas');
-                if (canvas && entry.signatureData) {
-                    const ctx = canvas.getContext('2d');
-                    const rect = canvas.getBoundingClientRect();
-                    const w = Math.max(220, Math.round(rect.width || 400));
-                    const h = Math.max(110, Math.round(rect.height || 144));
-                    const img = new Image();
-                    img.onload = () => {
-                        const pad = 14;
-                        const scale = Math.min((w - pad * 2) / img.width, (h - pad * 2) / img.height, 1);
-                        const dw = Math.round(img.width * scale);
-                        const dh = Math.round(img.height * scale);
-                        const dx = Math.round((w - dw) / 2);
-                        const dy = Math.round((h - dh) / 2);
-                        ctx.drawImage(img, dx, dy, dw, dh);
-                        vaultHasDrawnStrokes = true;
-                    };
-                    img.src = entry.signatureData;
-                }
-                const sec = document.getElementById('settings-signature-section');
-                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 80);
-
-            showToast(`ยืนยันตัวตนสำเร็จ พร้อมแก้ไขลายเซ็นของ "${name}"`);
-        }
-
-        async function confirmEditAuthWithPin() {
-            const name = pendingAuthTargetName;
-            const pinInp = document.getElementById('sig-edit-auth-pin');
-            const pin = (pinInp ? pinInp.value : '').trim();
-            if (!name) return;
-
-            const vault = getSignatureVault();
-            const entry = vault[name];
-            if (!entry) {
-                showToast('ไม่พบข้อมูลลายเซ็น', 'warning');
-                return;
-            }
-            if (!pin) {
-                showToast('กรุณากรอกรหัส PIN เพื่อยืนยันตัวตน', 'warning');
-                if (pinInp) pinInp.focus();
-                return;
-            }
-            const inputHash = await hashPinValue(pin);
-            if (inputHash !== entry.pinHash) {
-                showToast('รหัส PIN ไม่ถูกต้อง', 'warning');
-                if (pinInp) {
-                    pinInp.value = '';
-                    pinInp.focus();
-                }
-                return;
-            }
-
-            await completeEditAuthSuccess(name, entry);
-        }
-
-        async function confirmEditAuthWithBiometric() {
-            const name = pendingAuthTargetName;
-            if (!name) return;
-
-            const vault = getSignatureVault();
-            const entry = vault[name];
-            if (!entry) {
-                showToast('ไม่พบข้อมูลลายเซ็น', 'warning');
-                return;
-            }
-            if (!entry.biometric || !entry.biometric.credentialIdB64) {
-                showToast('ลายเซ็นนี้ยังไม่ได้ผูกสแกนนิ้ว/ใบหน้า กรุณายืนยันด้วยรหัส PIN', 'warning');
-                return;
-            }
-            if (!window.PublicKeyCredential || !navigator.credentials) {
-                showToast('อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการสแกนนิ้ว/ใบหน้า กรุณาใช้รหัส PIN', 'warning');
-                return;
-            }
-
-            try {
-                const credId = base64UrlToUint8Array(entry.biometric.credentialIdB64);
-                const challenge = new Uint8Array(32);
-                window.crypto.getRandomValues(challenge);
-
-                const assertion = await navigator.credentials.get({
-                    publicKey: {
-                        challenge,
-                        timeout: 60000,
-                        userVerification: 'required',
-                        allowCredentials: [{
-                            id: credId,
-                            type: 'public-key'
-                        }]
-                    }
-                });
-
-                if (!assertion) {
-                    showToast('การสแกนตัวตนไม่สำเร็จ', 'warning');
-                    return;
-                }
-
-                await completeEditAuthSuccess(name, entry);
-            } catch (err) {
-                console.warn('ยืนยันตัวตนด้วยไบโอเมตริกซ์ไม่สำเร็จ:', err);
-                showToast('สแกนตัวตนไม่สำเร็จหรือถูกยกเลิก กรุณาลองใหม่หรือใช้รหัส PIN', 'warning');
-            }
-        }
-
-        function base64UrlToUint8Array(b64url) {
-            const norm = b64url.replace(/-/g, '+').replace(/_/g, '/');
-            const pad = '='.repeat((4 - (norm.length % 4)) % 4);
-            const raw = atob(norm + pad);
-            const arr = new Uint8Array(raw.length);
-            for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
-            return arr;
-        }
-
-        function uint8ArrayToBase64Url(buf) {
-            const bytes = new Uint8Array(buf);
+        function bytesToBase64Url(bytes) {
             let bin = '';
-            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            bytes.forEach(b => { bin += String.fromCharCode(b); });
             return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
-        async function enrollBiometricForSigner(signerName) {
-            if (!window.PublicKeyCredential || !navigator.credentials) {
-                return { ok: false, reason: 'เบราว์เซอร์ไม่รองรับ WebAuthn' };
-            }
-            if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-                return { ok: false, reason: 'ต้องเปิดผ่าน HTTPS เพื่อใช้สแกนนิ้ว/ใบหน้า' };
+        function base64UrlToBytes(b64url) {
+            const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+            const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+            const bin = atob(b64 + pad);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr;
+        }
+
+        async function registerDeviceBiometricForSigner(signerName) {
+            if (!window.PublicKeyCredential || !navigator.credentials || !window.isSecureContext) {
+                return { ok: false, reason: 'เบราว์เซอร์หรือโหมดเปิดไฟล์นี้ไม่รองรับการสแกนนิ้ว/หน้า (ต้องเปิดผ่าน HTTPS หรือ localhost)' };
             }
             try {
                 const challenge = new Uint8Array(32);
                 window.crypto.getRandomValues(challenge);
-                const userId = new TextEncoder().encode('pea_sig_' + signerName);
-                const rpId = (location.hostname && location.hostname !== '') ? location.hostname : 'localhost';
+                const userId = new TextEncoder().encode(signerName.slice(0, 60));
 
                 const cred = await navigator.credentials.create({
                     publicKey: {
                         challenge,
-                        rp: { name: 'PEA Tool Handover', id: rpId },
+                        rp: { name: 'ระบบส่งมอบเครื่องมือ กฟภ.' },
                         user: {
                             id: userId,
                             name: signerName,
@@ -4593,233 +3938,614 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
                         authenticatorSelection: {
                             authenticatorAttachment: 'platform',
                             userVerification: 'required',
-                            residentKey: 'discouraged'
+                            residentKey: 'preferred'
                         },
                         timeout: 60000
                     }
                 });
-                if (!cred || !cred.rawId) return { ok: false, reason: 'ไม่ได้รับข้อมูลยืนยันตัวตน' };
-                return {
-                    ok: true,
-                    data: {
-                        credentialIdB64: uint8ArrayToBase64Url(cred.rawId),
-                        enrolledAt: new Date().toISOString()
-                    }
-                };
+
+                if (cred && cred.rawId) {
+                    return {
+                        ok: true,
+                        credentialIdB64: bytesToBase64Url(new Uint8Array(cred.rawId))
+                    };
+                }
+                return { ok: false, reason: 'ไม่ได้รับข้อมูลการลงทะเบียนจากอุปกรณ์' };
             } catch (err) {
-                return { ok: false, reason: err && err.message ? err.message : 'ยกเลิกการผูกสแกนตัวตน' };
+                return { ok: false, reason: err && err.message ? err.message : 'ยกเลิกหรือไม่สามารถลงทะเบียนสแกนตัวตนได้' };
             }
+        }
+
+        async function verifyDeviceBiometricForSigner(entry) {
+            if (!window.PublicKeyCredential || !navigator.credentials || !window.isSecureContext) {
+                return { ok: false, reason: 'อุปกรณ์นี้ไม่รองรับสแกนนิ้ว/หน้าในโหมดปัจจุบัน กรุณายืนยันด้วยรหัส PIN แทน' };
+            }
+            try {
+                const challenge = new Uint8Array(32);
+                window.crypto.getRandomValues(challenge);
+                const publicKeyOptions = {
+                    challenge,
+                    userVerification: 'required',
+                    timeout: 60000
+                };
+                if (entry && entry.credentialIdB64) {
+                    publicKeyOptions.allowCredentials = [{
+                        type: 'public-key',
+                        id: base64UrlToBytes(entry.credentialIdB64),
+                        transports: ['internal']
+                    }];
+                }
+                const assertion = await navigator.credentials.get({ publicKey: publicKeyOptions });
+                return { ok: Boolean(assertion) };
+            } catch (err) {
+                return { ok: false, reason: 'การสแกนตัวตนไม่สำเร็จหรือถูกยกเลิก กรุณาลองใหม่หรือใช้รหัส PIN' };
+            }
+        }
+
+        function setVaultSourceMode(mode) {
+            vaultSourceMode = mode === 'upload' ? 'upload' : 'draw';
+            const tabDraw = document.getElementById('vault-source-tab-draw');
+            const tabUpload = document.getElementById('vault-source-tab-upload');
+            const panelDraw = document.getElementById('vault-source-panel-draw');
+            const panelUpload = document.getElementById('vault-source-panel-upload');
+            if (!tabDraw || !tabUpload || !panelDraw || !panelUpload) return;
+
+            if (vaultSourceMode === 'draw') {
+                tabDraw.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-pea-purple text-white shadow-xs transition whitespace-nowrap';
+                tabUpload.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition whitespace-nowrap';
+                panelDraw.classList.remove('hidden');
+                panelUpload.classList.add('hidden');
+                resizeVaultDrawCanvas();
+            } else {
+                tabUpload.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-pea-purple text-white shadow-xs transition whitespace-nowrap';
+                tabDraw.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition whitespace-nowrap';
+                panelUpload.classList.remove('hidden');
+                panelDraw.classList.add('hidden');
+            }
+        }
+
+        function resizeVaultDrawCanvas() {
+            const canvas = document.getElementById('mgr-vault-canvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const targetW = Math.max(280, Math.floor(rect.width || 420));
+            const targetH = Math.max(130, Math.floor(rect.height || 144));
+            if (canvas.width === targetW && canvas.height === targetH) return;
+
+            let prevImg = null;
+            if (vaultCanvasHasInk && canvas.width > 0 && canvas.height > 0) {
+                prevImg = new Image();
+                prevImg.src = canvas.toDataURL('image/png');
+            }
+
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 2.6;
+            ctx.strokeStyle = '#1e1b4b';
+
+            if (prevImg) {
+                prevImg.onload = () => ctx.drawImage(prevImg, 0, 0, targetW, targetH);
+            }
+        }
+
+        function clearVaultDrawCanvas() {
+            const canvas = document.getElementById('mgr-vault-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            vaultCanvasHasInk = false;
+        }
+
+        function getVaultCanvasCoords(e, canvas) {
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches && e.touches[0] ? e.touches[0] : e;
+            return {
+                x: (touch.clientX - rect.left) * (canvas.width / rect.width),
+                y: (touch.clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function initVaultCanvasEvents() {
+            const canvas = document.getElementById('mgr-vault-canvas');
+            if (!canvas) return;
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                resizeVaultDrawCanvas();
+                isVaultDrawing = true;
+                lastVaultPoint = getVaultCanvasCoords(e, canvas);
+            };
+
+            const moveDraw = (e) => {
+                if (!isVaultDrawing) return;
+                e.preventDefault();
+                const pt = getVaultCanvasCoords(e, canvas);
+                const ctx = canvas.getContext('2d');
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = 2.6;
+                ctx.strokeStyle = '#1e1b4b';
+                ctx.beginPath();
+                ctx.moveTo(lastVaultPoint.x, lastVaultPoint.y);
+                ctx.lineTo(pt.x, pt.y);
+                ctx.stroke();
+                lastVaultPoint = pt;
+                vaultCanvasHasInk = true;
+            };
+
+            const endDraw = () => {
+                isVaultDrawing = false;
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+            window.addEventListener('resize', resizeVaultDrawCanvas);
+        }
+
+        function trimTransparentCanvas(sourceCanvas) {
+            const w = sourceCanvas.width;
+            const h = sourceCanvas.height;
+            const ctx = sourceCanvas.getContext('2d');
+            const imgData = ctx.getImageData(0, 0, w, h).data;
+            let minX = w, minY = h, maxX = -1, maxY = -1;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const alpha = imgData[(y * w + x) * 4 + 3];
+                    if (alpha > 10) {
+                        if (x < minX) minX = x;
+                        if (y < minY) minY = y;
+                        if (x > maxX) maxX = x;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+            if (maxX < minX || maxY < minY) return null;
+
+            const pad = 12;
+            const cropX = Math.max(0, minX - pad);
+            const cropY = Math.max(0, minY - pad);
+            const cropW = Math.min(w - cropX, (maxX - minX + 1) + pad * 2);
+            const cropH = Math.min(h - cropY, (maxY - minY + 1) + pad * 2);
+
+            const out = document.createElement('canvas');
+            const scale = cropW > 420 ? (420 / cropW) : 1;
+            out.width = Math.max(1, Math.round(cropW * scale));
+            out.height = Math.max(1, Math.round(cropH * scale));
+            const outCtx = out.getContext('2d');
+            outCtx.drawImage(sourceCanvas, cropX, cropY, cropW, cropH, 0, 0, out.width, out.height);
+            return out.toDataURL('image/png');
+        }
+
+        function handleVaultSignatureFileChange(event) {
+            const file = event.target.files && event.target.files[0];
+            const preview = document.getElementById('mgr-vault-preview');
+            const placeholder = document.getElementById('mgr-vault-preview-placeholder');
+            if (!file) {
+                pendingVaultPreviewDataUrl = null;
+                if (preview) preview.classList.add('hidden');
+                if (placeholder) placeholder.classList.remove('hidden');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(loadEvt) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxW = 420;
+                    const maxH = 160;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxW) {
+                        h = Math.round((h * maxW) / w);
+                        w = maxW;
+                    }
+                    if (h > maxH) {
+                        w = Math.round((w * maxH) / h);
+                        h = maxH;
+                    }
+                    const tmpCanvas = document.createElement('canvas');
+                    tmpCanvas.width = Math.max(1, w);
+                    tmpCanvas.height = Math.max(1, h);
+                    const ctx = tmpCanvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, tmpCanvas.width, tmpCanvas.height);
+                    pendingVaultPreviewDataUrl = tmpCanvas.toDataURL('image/png');
+
+                    if (preview) {
+                        preview.src = pendingVaultPreviewDataUrl;
+                        preview.classList.remove('hidden');
+                    }
+                    if (placeholder) placeholder.classList.add('hidden');
+                };
+                img.src = loadEvt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function enterVaultEditMode(signerName) {
+            const vault = getSignatureVaultMap();
+            const entry = vault[signerName];
+            if (!entry) return;
+
+            editingVaultSignerName = signerName;
+            const nameInp = document.getElementById('mgr-vault-name');
+            const pinInp = document.getElementById('mgr-vault-pin');
+            const badge = document.getElementById('vault-mode-badge');
+            const pinLabel = document.getElementById('mgr-vault-pin-label');
+            const pinNote = document.getElementById('mgr-vault-pin-note');
+            const saveBtnText = document.getElementById('mgr-vault-save-btn-text');
+
+            if (nameInp) {
+                nameInp.value = signerName;
+                nameInp.readOnly = true;
+                nameInp.classList.add('bg-amber-50', 'text-gray-700');
+            }
+            if (pinInp) pinInp.value = '';
+            if (badge) badge.classList.remove('hidden');
+            if (pinLabel) pinLabel.textContent = 'เปลี่ยนรหัส PIN ใหม่ (ไม่บังคับ)';
+            if (pinNote) pinNote.classList.remove('hidden');
+            if (saveBtnText) saveBtnText.textContent = 'บันทึกการแก้ไขลายเซ็น';
+
+            pendingVaultPreviewDataUrl = entry.signatureDataUrl;
+            const preview = document.getElementById('mgr-vault-preview');
+            const placeholder = document.getElementById('mgr-vault-preview-placeholder');
+            if (preview) {
+                preview.src = entry.signatureDataUrl;
+                preview.classList.remove('hidden');
+            }
+            if (placeholder) placeholder.classList.add('hidden');
+
+            setVaultSourceMode('draw');
+            clearVaultDrawCanvas();
+            const sec = document.getElementById('settings-signature-section');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(`ยืนยันตัวตนสำเร็จ พร้อมแก้ไขลายเซ็นของ "${signerName}"`);
+        }
+
+        function clearNewSignatureForm() {
+            editingVaultSignerName = null;
+            const nameInp = document.getElementById('mgr-vault-name');
+            const pinInp = document.getElementById('mgr-vault-pin');
+            const fileInp = document.getElementById('mgr-vault-file');
+            const preview = document.getElementById('mgr-vault-preview');
+            const placeholder = document.getElementById('mgr-vault-preview-placeholder');
+            const badge = document.getElementById('vault-mode-badge');
+            const pinLabel = document.getElementById('mgr-vault-pin-label');
+            const pinNote = document.getElementById('mgr-vault-pin-note');
+            const saveBtnText = document.getElementById('mgr-vault-save-btn-text');
+
+            if (nameInp) {
+                nameInp.value = '';
+                nameInp.readOnly = false;
+                nameInp.classList.remove('bg-amber-50', 'text-gray-700');
+            }
+            if (pinInp) pinInp.value = '';
+            if (fileInp) fileInp.value = '';
+            pendingVaultPreviewDataUrl = null;
+            if (preview) {
+                preview.src = '';
+                preview.classList.add('hidden');
+            }
+            if (placeholder) placeholder.classList.remove('hidden');
+            if (badge) badge.classList.add('hidden');
+            if (pinLabel) pinLabel.textContent = 'ตั้งรหัส PIN ส่วนตัว (อย่างน้อย 4 ตัว)';
+            if (pinNote) pinNote.classList.add('hidden');
+            if (saveBtnText) saveBtnText.textContent = 'บันทึกลายเซ็นเข้าระบบ';
+            clearVaultDrawCanvas();
         }
 
         async function saveNewSignatureFromSettings() {
             const nameInp = document.getElementById('mgr-vault-name');
             const pinInp = document.getElementById('mgr-vault-pin');
-            const enrollBio = document.getElementById('mgr-vault-enroll-bio');
+            const bioChk = document.getElementById('mgr-vault-enroll-bio');
 
-            const name = (nameInp ? nameInp.value : '').trim();
-            const pin = (pinInp ? pinInp.value : '').trim();
+            const signerName = (nameInp ? nameInp.value : '').trim();
+            const pinVal = (pinInp ? pinInp.value : '').trim();
 
-            if (!name) {
-                showToast('กรุณาระบุชื่อเจ้าของลายเซ็นก่อน', 'warning');
+            if (!signerName) {
+                showToast('กรุณาระบุชื่อเจ้าของลายเซ็น');
                 if (nameInp) nameInp.focus();
                 return;
             }
 
-            const isEditingExisting = Boolean(editingVaultOriginalName && editingVaultExistingEntry);
+            const vault = getSignatureVaultMap();
+            const existingEntry = vault[signerName];
 
-            if (!isEditingExisting) {
-                if (!pin || pin.length < 4) {
-                    showToast('กรุณาตั้งรหัส PIN อย่างน้อย 4 ตัวอักษร/ตัวเลข', 'warning');
-                    if (pinInp) pinInp.focus();
-                    return;
-                }
-            } else if (pin && pin.length < 4) {
-                showToast('หากต้องการเปลี่ยนรหัส PIN กรุณากรอกอย่างน้อย 4 ตัวอักษร/ตัวเลข', 'warning');
+            if (existingEntry && editingVaultSignerName !== signerName) {
+                showToast('ชื่อนี้มีลายเซ็นบันทึกไว้แล้ว กรุณากด "แก้ไขลายเซ็น" และยืนยันตัวตนก่อน');
+                requestProtectedSignatureAction('edit', signerName);
+                return;
+            }
+
+            if (!existingEntry && pinVal.length < 4) {
+                showToast('กรุณาตั้งรหัส PIN อย่างน้อย 4 ตัวอักษร/ตัวเลข');
+                if (pinInp) pinInp.focus();
+                return;
+            }
+            if (existingEntry && pinVal.length > 0 && pinVal.length < 4) {
+                showToast('หากต้องการเปลี่ยนรหัส PIN ต้องมีอย่างน้อย 4 ตัว');
                 if (pinInp) pinInp.focus();
                 return;
             }
 
-            let signatureDataUrl = null;
+            let finalSignatureDataUrl = null;
             if (vaultSourceMode === 'draw') {
-                signatureDataUrl = exportTrimmedVaultCanvasDataUrl();
-                if (!signatureDataUrl && pendingUploadedSignatureDataUrl) {
-                    signatureDataUrl = pendingUploadedSignatureDataUrl;
+                const canvas = document.getElementById('mgr-vault-canvas');
+                if (vaultCanvasHasInk && canvas) {
+                    finalSignatureDataUrl = trimTransparentCanvas(canvas);
+                } else if (existingEntry && pendingVaultPreviewDataUrl) {
+                    finalSignatureDataUrl = pendingVaultPreviewDataUrl;
                 }
             } else {
-                signatureDataUrl = pendingUploadedSignatureDataUrl;
-                if (!signatureDataUrl && vaultHasDrawnStrokes) {
-                    signatureDataUrl = exportTrimmedVaultCanvasDataUrl();
-                }
+                finalSignatureDataUrl = pendingVaultPreviewDataUrl;
             }
 
-            if (!signatureDataUrl) {
-                showToast(
-                    vaultSourceMode === 'draw'
-                        ? 'กรุณาวาดลายเซ็นลงในกรอบก่อนบันทึก'
-                        : 'กรุณาเลือกรูปภาพลายเซ็นก่อนบันทึก',
-                    'warning'
-                );
+            if (!finalSignatureDataUrl) {
+                showToast(vaultSourceMode === 'draw' ? 'กรุณาวาดลายเซ็นลงในกรอบก่อนบันทึก' : 'กรุณาเลือกรูปภาพลายเซ็นก่อนบันทึก');
                 return;
             }
 
-            const vault = getSignatureVault();
-            const prevEntry = isEditingExisting ? editingVaultExistingEntry : (vault[name] || null);
-            const pinHash = pin ? await hashPinValue(pin) : (prevEntry ? prevEntry.pinHash : '');
+            const pinHash = pinVal.length >= 4
+                ? await hashPinText(pinVal, signerName)
+                : existingEntry.pinHash;
 
-            let biometricData = prevEntry && prevEntry.biometric ? prevEntry.biometric : null;
-            let bioMessage = '';
-            if (enrollBio && enrollBio.checked) {
-                const bioRes = await enrollBiometricForSigner(name);
-                if (bioRes.ok) {
-                    biometricData = bioRes.data;
-                    bioMessage = ' และผูกสแกนนิ้ว/ใบหน้าแล้ว';
+            let credentialIdB64 = existingEntry ? (existingEntry.credentialIdB64 || null) : null;
+            let bioStatusText = '';
+            if (bioChk && bioChk.checked) {
+                const bioRes = await registerDeviceBiometricForSigner(signerName);
+                if (bioRes.ok && bioRes.credentialIdB64) {
+                    credentialIdB64 = bioRes.credentialIdB64;
+                    bioStatusText = ' + ผูกสแกนนิ้ว/หน้าสำเร็จ';
                 } else {
-                    bioMessage = ' (บันทึกด้วย PIN แล้ว)';
+                    bioStatusText = ' (ใช้รหัส PIN ยืนยันตัวตน)';
                 }
             }
 
-            const updatedEntry = {
-                name,
+            vault[signerName] = {
+                signerName,
                 pinHash,
-                signatureData: signatureDataUrl,
-                biometric: biometricData,
+                signatureDataUrl: finalSignatureDataUrl,
+                credentialIdB64,
                 updatedAt: new Date().toISOString()
             };
+            saveSignatureVaultMap(vault);
+            await pushSignatureEntryToCloud(vault[signerName]);
 
-            vault[name] = updatedEntry;
-            if (isEditingExisting && editingVaultOriginalName && editingVaultOriginalName !== name) {
-                delete vault[editingVaultOriginalName];
-                await deleteVaultEntryFromCloud(editingVaultOriginalName);
-            }
-            setSignatureVault(vault);
-            await pushVaultEntryToCloud(name, updatedEntry);
-
-            if (currentSignatures.sender && (!editingVaultOriginalName || name === getSuggestedSignerName('sender'))) {
-                setSignatureData('sender', signatureDataUrl);
-            }
-            if (currentSignatures.receiver && (!editingVaultOriginalName || name === getSuggestedSignerName('receiver'))) {
-                setSignatureData('receiver', signatureDataUrl);
-            }
-            if (currentSignatures.manager && (!editingVaultOriginalName || name === getSuggestedSignerName('manager'))) {
-                setSignatureData('manager', signatureDataUrl);
+            if (activeSigVaultRole && document.getElementById('sig-vault-modal') && !document.getElementById('sig-vault-modal').classList.contains('hidden')) {
+                setSignatureData(activeSigVaultRole, finalSignatureDataUrl);
             }
 
-            renderSavedSignaturesList();
+            const wasEdit = Boolean(existingEntry);
             clearNewSignatureForm();
-            showToast(
-                isEditingExisting
-                    ? `อัปเดตลายเซ็นของ "${name}" เรียบร้อยแล้ว${bioMessage}`
-                    : `บันทึกลายเซ็นของ "${name}" เรียบร้อยแล้ว${bioMessage}`
-            );
+            renderSavedSignaturesList();
+            showToast(`${wasEdit ? 'อัปเดตลายเซ็น' : 'บันทึกลายเซ็น'}ของ "${signerName}" เรียบร้อยแล้ว${bioStatusText}`);
+        }
+
+        function requestProtectedSignatureAction(actionType, signerName) {
+            const vault = getSignatureVaultMap();
+            const entry = vault[signerName];
+            if (!entry) return;
+
+            pendingEditAuthAction = { type: actionType, signerName };
+            const modal = document.getElementById('sig-edit-auth-modal');
+            const titleEl = document.getElementById('sig-edit-auth-title');
+            const subtitleEl = document.getElementById('sig-edit-auth-subtitle');
+            const nameEl = document.getElementById('sig-edit-auth-name');
+            const previewEl = document.getElementById('sig-edit-auth-preview');
+            const pinInp = document.getElementById('sig-edit-auth-pin');
+            const hintEl = document.getElementById('sig-edit-auth-hint');
+
+            if (titleEl) {
+                titleEl.textContent = actionType === 'delete'
+                    ? 'ยืนยันตัวตนก่อนลบลายเซ็น'
+                    : 'ยืนยันตัวตนก่อนแก้ไขลายเซ็น';
+            }
+            if (subtitleEl) {
+                subtitleEl.textContent = actionType === 'delete'
+                    ? 'ต้องยืนยัน PIN หรือสแกนนิ้ว/ใบหน้าก่อนลบลายเซ็นออกจากระบบ'
+                    : 'ต้องใส่ PIN หรือสแกนนิ้ว / สแกนใบหน้าก่อนแก้ไขลายเซ็นทุกครั้ง';
+            }
+            if (nameEl) nameEl.textContent = signerName;
+            if (previewEl) previewEl.src = entry.signatureDataUrl || '';
+            if (pinInp) pinInp.value = '';
+            if (hintEl) {
+                hintEl.textContent = entry.credentialIdB64
+                    ? '* บัญชีนี้ผูกสแกนนิ้ว/ใบหน้าไว้แล้ว สามารถกดสแกนตัวตนหรือใส่ PIN ได้ทันที'
+                    : '* สามารถใส่รหัส PIN หรือกดสแกนตัวตนของอุปกรณ์เพื่อยืนยันสิทธิ์';
+            }
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => { if (pinInp) pinInp.focus(); }, 80);
+            }
+        }
+
+        function closeEditAuthModal() {
+            const modal = document.getElementById('sig-edit-auth-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            pendingEditAuthAction = null;
+        }
+
+        async function executeVerifiedProtectedAction() {
+            if (!pendingEditAuthAction) return;
+            const { type, signerName } = pendingEditAuthAction;
+            closeEditAuthModal();
+
+            if (type === 'delete') {
+                const vault = getSignatureVaultMap();
+                delete vault[signerName];
+                saveSignatureVaultMap(vault);
+                await deleteSignatureEntryFromCloud(signerName);
+                if (editingVaultSignerName === signerName) {
+                    clearNewSignatureForm();
+                }
+                renderSavedSignaturesList();
+                showToast(`ลบลายเซ็นของ "${signerName}" ออกจากระบบแล้ว`);
+            } else {
+                enterVaultEditMode(signerName);
+            }
+        }
+
+        async function confirmEditAuthWithPin() {
+            if (!pendingEditAuthAction) return;
+            const { signerName } = pendingEditAuthAction;
+            const vault = getSignatureVaultMap();
+            const entry = vault[signerName];
+            const pinInp = document.getElementById('sig-edit-auth-pin');
+            const pinVal = (pinInp ? pinInp.value : '').trim();
+
+            if (!entry) return;
+            if (!pinVal) {
+                showToast('กรุณากรอกรหัส PIN เดิมเพื่อยืนยันตัวตน');
+                if (pinInp) pinInp.focus();
+                return;
+            }
+            const hashed = await hashPinText(pinVal, signerName);
+            if (hashed !== entry.pinHash) {
+                showToast('รหัส PIN ไม่ถูกต้อง ไม่สามารถแก้ไขลายเซ็นได้');
+                if (pinInp) {
+                    pinInp.value = '';
+                    pinInp.focus();
+                }
+                return;
+            }
+            executeVerifiedProtectedAction();
+        }
+
+        async function confirmEditAuthWithBiometric() {
+            if (!pendingEditAuthAction) return;
+            const { signerName } = pendingEditAuthAction;
+            const vault = getSignatureVaultMap();
+            const entry = vault[signerName];
+            if (!entry) return;
+
+            const bioRes = await verifyDeviceBiometricForSigner(entry);
+            if (!bioRes.ok) {
+                showToast(bioRes.reason || 'ยืนยันสแกนตัวตนไม่สำเร็จ');
+                return;
+            }
+            executeVerifiedProtectedAction();
         }
 
         function renderSavedSignaturesList() {
-            const container = document.getElementById('list-saved-signatures');
-            if (!container) return;
-            const vault = getSignatureVault();
+            const listEl = document.getElementById('list-saved-signatures');
+            if (!listEl) return;
+            const vault = getSignatureVaultMap();
             const names = Object.keys(vault);
+
             if (names.length === 0) {
-                container.innerHTML = `<div class="text-xs text-gray-400 py-2">ยังไม่มีลายเซ็นที่บันทึกไว้ในระบบ</div>`;
+                listEl.innerHTML = `<div class="text-xs text-gray-400 py-2">ยังไม่มีลายเซ็นที่บันทึกไว้ (สามารถเซ็นสดหรืออัปโหลดรูปด้านบนเพื่อบันทึกครั้งแรก)</div>`;
                 return;
             }
-            container.innerHTML = names.map(name => {
+
+            listEl.innerHTML = names.map(name => {
                 const item = vault[name];
-                const hasBio = Boolean(item.biometric && item.biometric.credentialIdB64);
-                const encodedName = encodeURIComponent(name);
+                const safeName = xmlEscape(name);
+                const jsName = name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const bioBadge = item.credentialIdB64
+                    ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">PIN + สแกนตัวตน</span>'
+                    : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-pea-light text-pea-purple border border-pea-soft whitespace-nowrap">ยืนยันด้วย PIN</span>';
                 return `
-                    <div class="flex items-center justify-between gap-2 bg-gray-50 border border-gray-200 rounded-2xl p-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl border border-gray-200 bg-gray-50">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${item.signatureData}" alt="${xmlEscape(name)}" class="h-10 w-16 object-contain bg-white rounded-lg border border-gray-200 p-1 shrink-0">
+                            <img src="${item.signatureDataUrl}" alt="ลายเซ็น" class="h-10 w-16 object-contain bg-white rounded-lg border border-gray-200 p-0.5 shrink-0">
                             <div class="min-w-0">
-                                <div class="text-xs font-bold text-gray-800 truncate">${xmlEscape(name)}</div>
-                                <div class="text-[10px] text-gray-500 flex items-center gap-1 flex-wrap">
-                                    <span class="px-1.5 py-0.5 rounded bg-pea-light text-pea-purple font-medium">รหัส PIN</span>
-                                    ${hasBio ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-medium">สแกนนิ้ว/หน้า</span>' : ''}
-                                </div>
+                                <div class="text-xs font-bold text-gray-800 truncate">${safeName}</div>
+                                <div class="mt-0.5">${bioBadge}</div>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="requestEditSavedSignature('${encodedName}')" class="text-[11px] text-pea-purple hover:text-pea-dark font-semibold px-2.5 py-1 rounded-lg bg-pea-light hover:bg-pea-soft transition whitespace-nowrap">แก้ไข</button>
-                            <button type="button" onclick="requestAuthForSavedSignature('${encodedName}', 'delete')" class="text-[11px] text-rose-600 hover:text-rose-700 font-medium px-2 py-1 rounded-lg hover:bg-rose-50 transition whitespace-nowrap">ลบ</button>
+                            <button type="button" onclick="requestProtectedSignatureAction('edit', '${jsName}')" class="text-xs text-pea-purple hover:bg-pea-light border border-pea-soft px-2.5 py-1.5 rounded-xl font-semibold flex items-center gap-1 transition whitespace-nowrap">
+                                <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
+                                <span>แก้ไขลายเซ็น</span>
+                            </button>
+                            <button type="button" onclick="requestProtectedSignatureAction('delete', '${jsName}')" class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1.5 rounded-xl font-medium transition whitespace-nowrap">
+                                ลบ
+                            </button>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
         }
 
-        async function executeDeleteVaultSignatureByName(name) {
-            if (!name) return;
-            const vault = getSignatureVault();
-            delete vault[name];
-            setSignatureVault(vault);
-            await deleteVaultEntryFromCloud(name);
-            if (editingVaultOriginalName === name) {
-                clearNewSignatureForm();
-            }
-            renderSavedSignaturesList();
-            onVaultSignerChange();
-            showToast(`ลบลายเซ็นของ "${name}" แล้ว`);
+        function getSelectedSignerNameForRole(role) {
+            if (role === 'sender') return getFieldValue('input-sender', 'custom-sender');
+            if (role === 'receiver') return getFieldValue('input-receiver', 'custom-receiver');
+            return getFieldValue('input-manager', 'custom-manager');
         }
 
         async function openSigVaultModal(role) {
-            if (role === 'manager') {
-                const gate = evaluateManagerSignatureEligibility();
-                if (!gate.eligible) {
-                    openManagerGateModal(gate);
+            activeSigVaultRole = role || 'manager';
+
+            if (activeSigVaultRole === 'manager') {
+                const gateStatus = evaluateManagerSignatureEligibility();
+                if (!gateStatus.eligible) {
+                    openManagerGateModal(gateStatus);
                     return;
                 }
             }
 
-            activeVaultTargetRole = role;
+            await syncSignatureVaultFromCloud(false);
+
             const modal = document.getElementById('sig-vault-modal');
             const titleEl = document.getElementById('sig-vault-title');
-            const subtitleEl = document.getElementById('sig-vault-subtitle');
-            const selectEl = document.getElementById('sig-vault-signer');
+            const signerSel = document.getElementById('sig-vault-signer');
             const pinInp = document.getElementById('sig-vault-pin');
-            if (!modal || !selectEl) return;
+            if (!modal || !signerSel) return;
 
             const roleLabelMap = {
-                sender: 'ลายเซ็นผู้ส่งมอบ (ประจำช่วงที่เลือก)',
-                receiver: 'ลายเซ็นผู้รับมอบ (ประจำช่วงที่เลือก)',
-                manager: 'ลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)'
+                sender: 'ดึงลายเซ็นผู้ส่งมอบ (ช่วงที่เลือก)',
+                receiver: 'ดึงลายเซ็นผู้รับมอบ (ช่วงที่เลือก)',
+                manager: 'ดึงลายเซ็น ผจก.ลงนาม (ประจำวันที่เลือก)'
             };
-            if (titleEl) titleEl.textContent = `ดึง${roleLabelMap[role] || 'ลายเซ็นที่บันทึกไว้'}`;
-            if (subtitleEl) subtitleEl.textContent = 'กำลังตรวจสอบคลังลายเซ็นและยืนยันตัวตน...';
+            if (titleEl) titleEl.textContent = roleLabelMap[activeSigVaultRole] || 'ดึงลายเซ็นที่บันทึกไว้';
+
+            const vault = getSignatureVaultMap();
+            const currentSelectedName = getSelectedSignerNameForRole(activeSigVaultRole);
+            const allNames = new Set([
+                ...(currentSelectedName && currentSelectedName !== '-' ? [currentSelectedName] : []),
+                ...getAllSignatureOwnerCandidates()
+            ]);
+
+            signerSel.innerHTML = '';
+            allNames.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = vault[name] ? `${name} (มีลายเซ็นบันทึกแล้ว)` : `${name} (ยังไม่บันทึกลายเซ็น)`;
+                signerSel.appendChild(opt);
+            });
+
+            if (currentSelectedName && currentSelectedName !== '-') {
+                signerSel.value = currentSelectedName;
+            } else {
+                const firstSaved = Array.from(allNames).find(n => Boolean(vault[n]));
+                if (firstSaved) signerSel.value = firstSaved;
+            }
+
             if (pinInp) pinInp.value = '';
+            onVaultSignerChange();
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-
-            const vault = await syncSignatureVaultFromCloud(false);
-            if (subtitleEl) subtitleEl.textContent = 'เลือกชื่อผู้ลงนามและยืนยันรหัส PIN หรือสแกนตัวตน';
-
-            const suggested = getSuggestedSignerName(role);
-            const candidateNames = Array.from(new Set([
-                ...(suggested ? [suggested] : []),
-                ...Object.keys(vault),
-                ...(role === 'manager' ? (appOptions.managers || []) : (appOptions.staff || []))
-            ]));
-
-            selectEl.innerHTML = candidateNames.length
-                ? candidateNames.map(n => {
-                    const hasSaved = Boolean(vault[n]);
-                    return `<option value="${xmlEscape(n)}">${xmlEscape(n)}${hasSaved ? ' (มีลายเซ็นบันทึกไว้)' : ' (ยังไม่ได้บันทึก)'}</option>`;
-                }).join('')
-                : '<option value="">-- ยังไม่มีรายชื่อ --</option>';
-
-            if (suggested && candidateNames.includes(suggested)) {
-                selectEl.value = suggested;
-            }
-
-            onVaultSignerChange();
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
-            }
             setTimeout(() => {
-                if (pinInp && !pinInp.closest('#sig-vault-unlock-section')?.classList.contains('hidden')) {
-                    pinInp.focus();
-                }
-            }, 120);
+                if (pinInp && !pinInp.closest('.hidden')) pinInp.focus();
+            }, 80);
         }
 
         function closeSigVaultModal() {
@@ -4831,136 +4557,300 @@ table.sig-tbl td { border: 0.75pt solid #000000; padding: 5pt 5pt; vertical-alig
         }
 
         function onVaultSignerChange() {
-            const selectEl = document.getElementById('sig-vault-signer');
+            const signerSel = document.getElementById('sig-vault-signer');
             const unlockSec = document.getElementById('sig-vault-unlock-section');
             const emptyHint = document.getElementById('sig-vault-empty-hint');
             const delBtn = document.getElementById('sig-vault-delete-btn');
             const bioHint = document.getElementById('sig-vault-bio-hint');
-            if (!selectEl) return;
+            if (!signerSel) return;
 
-            const name = selectEl.value;
-            const vault = getSignatureVault();
-            const entry = name ? vault[name] : null;
+            const name = signerSel.value;
+            const vault = getSignatureVaultMap();
+            const entry = vault[name];
 
-            if (!entry) {
-                if (unlockSec) unlockSec.classList.add('hidden');
-                if (emptyHint) emptyHint.classList.remove('hidden');
-                if (delBtn) delBtn.classList.add('hidden');
-            } else {
+            if (entry) {
                 if (unlockSec) unlockSec.classList.remove('hidden');
                 if (emptyHint) emptyHint.classList.add('hidden');
                 if (delBtn) delBtn.classList.remove('hidden');
-                const hasBio = Boolean(entry.biometric && entry.biometric.credentialIdB64);
                 if (bioHint) {
-                    bioHint.textContent = hasBio
-                        ? '✓ ชื่อนี้ผูกการสแกนนิ้วมือ / สแกนใบหน้าไว้แล้ว สามารถกดปุ่มสีเขียวเพื่อสแกนได้ทันที หรือกรอกรหัส PIN'
-                        : '* ชื่อนี้ยังไม่ได้ผูกสแกนนิ้ว/ใบหน้า สามารถยืนยันด้วยรหัส PIN หรือไปผูกสแกนตัวตนได้ที่เมนูตั้งค่า';
+                    bioHint.textContent = entry.credentialIdB64
+                        ? '* รายชื่อนี้ลงทะเบียนสแกนนิ้ว/สแกนหน้ากับอุปกรณ์นี้แล้ว สามารถกดสแกนหรือใส่ PIN ได้ทันที'
+                        : '* สามารถยืนยันตัวตนด้วยรหัส PIN หรือกดปุ่มสแกนตัวตนของอุปกรณ์';
                 }
+            } else {
+                if (unlockSec) unlockSec.classList.add('hidden');
+                if (emptyHint) emptyHint.classList.remove('hidden');
+                if (delBtn) delBtn.classList.add('hidden');
             }
         }
 
-        function applyUnlockedSignatureToActiveRole(signerName, signatureDataUrl, methodLabel) {
-            setSignatureData(activeVaultTargetRole, signatureDataUrl);
+        function applyUnlockedSignatureToActiveRole(signerName, signatureDataUrl) {
+            if (activeSigVaultRole === 'sender') {
+                setFieldValue('input-sender', 'custom-sender', signerName);
+            } else if (activeSigVaultRole === 'receiver') {
+                setFieldValue('input-receiver', 'custom-receiver', signerName);
+            } else if (activeSigVaultRole === 'manager') {
+                const gateStatus = evaluateManagerSignatureEligibility();
+                if (!gateStatus.eligible) {
+                    closeSigVaultModal();
+                    openManagerGateModal(gateStatus);
+                    return;
+                }
+                setFieldValue('input-manager', 'custom-manager', signerName);
+            }
+
+            setSignatureData(activeSigVaultRole, signatureDataUrl);
             recordHistory();
             closeSigVaultModal();
-            showToast(`ยืนยันตัวตน (${methodLabel}) และดึงลายเซ็นของ "${signerName}" แล้ว`);
+            showToast(`ยืนยันตัวตนสำเร็จ ประทับลายเซ็นของ "${signerName}" เรียบร้อยแล้ว`);
         }
 
         async function unlockSavedSignatureWithPin() {
-            const selectEl = document.getElementById('sig-vault-signer');
+            const signerSel = document.getElementById('sig-vault-signer');
             const pinInp = document.getElementById('sig-vault-pin');
-            const name = selectEl ? selectEl.value : '';
-            const pin = pinInp ? pinInp.value.trim() : '';
+            if (!signerSel || !pinInp) return;
 
-            if (!name) {
-                showToast('กรุณาเลือกชื่อผู้ลงนาม', 'warning');
-                return;
-            }
-            const vault = getSignatureVault();
-            const entry = vault[name];
+            const signerName = signerSel.value;
+            const pinVal = pinInp.value.trim();
+            const vault = getSignatureVaultMap();
+            const entry = vault[signerName];
+
             if (!entry) {
-                showToast('ไม่พบลายเซ็นที่บันทึกไว้สำหรับชื่อนี้', 'warning');
+                showToast('ยังไม่มีลายเซ็นที่บันทึกไว้สำหรับชื่อนี้');
                 return;
             }
-            if (!pin) {
-                showToast('กรุณากรอกรหัส PIN', 'warning');
-                if (pinInp) pinInp.focus();
-                return;
-            }
-
-            const inputHash = await hashPinValue(pin);
-            if (inputHash !== entry.pinHash) {
-                showToast('รหัส PIN ไม่ถูกต้อง', 'warning');
-                if (pinInp) {
-                    pinInp.value = '';
-                    pinInp.focus();
-                }
+            if (!pinVal) {
+                showToast('กรุณากรอกรหัส PIN เพื่อยืนยันตัวตน');
+                pinInp.focus();
                 return;
             }
 
-            applyUnlockedSignatureToActiveRole(name, entry.signatureData, 'PIN');
+            const hashed = await hashPinText(pinVal, signerName);
+            if (hashed !== entry.pinHash) {
+                showToast('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+                pinInp.value = '';
+                pinInp.focus();
+                return;
+            }
+
+            applyUnlockedSignatureToActiveRole(signerName, entry.signatureDataUrl);
         }
 
         async function unlockSavedSignatureWithBiometric() {
-            const selectEl = document.getElementById('sig-vault-signer');
-            const name = selectEl ? selectEl.value : '';
-            if (!name) {
-                showToast('กรุณาเลือกชื่อผู้ลงนาม', 'warning');
-                return;
-            }
-            const vault = getSignatureVault();
-            const entry = vault[name];
+            const signerSel = document.getElementById('sig-vault-signer');
+            if (!signerSel) return;
+            const signerName = signerSel.value;
+            const vault = getSignatureVaultMap();
+            const entry = vault[signerName];
+
             if (!entry) {
-                showToast('ไม่พบลายเซ็นที่บันทึกไว้สำหรับชื่อนี้', 'warning');
-                return;
-            }
-            if (!entry.biometric || !entry.biometric.credentialIdB64) {
-                showToast('ชื่อนี้ยังไม่ได้ผูกสแกนนิ้ว/ใบหน้า กรุณาใช้รหัส PIN', 'warning');
-                return;
-            }
-            if (!window.PublicKeyCredential || !navigator.credentials) {
-                showToast('อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการสแกนนิ้ว/ใบหน้า', 'warning');
+                showToast('ยังไม่มีลายเซ็นที่บันทึกไว้สำหรับชื่อนี้');
                 return;
             }
 
-            try {
-                const credId = base64UrlToUint8Array(entry.biometric.credentialIdB64);
-                const challenge = new Uint8Array(32);
-                window.crypto.getRandomValues(challenge);
-
-                const assertion = await navigator.credentials.get({
-                    publicKey: {
-                        challenge,
-                        timeout: 60000,
-                        userVerification: 'required',
-                        allowCredentials: [{
-                            id: credId,
-                            type: 'public-key'
-                        }]
-                    }
-                });
-
-                if (!assertion) {
-                    showToast('การสแกนตัวตนไม่สำเร็จ', 'warning');
-                    return;
-                }
-
-                applyUnlockedSignatureToActiveRole(name, entry.signatureData, 'สแกนนิ้ว/ใบหน้า');
-            } catch (err) {
-                console.warn('ยืนยันตัวตนด้วยไบโอเมตริกซ์ไม่สำเร็จ:', err);
-                showToast('สแกนตัวตนไม่สำเร็จหรือถูกยกเลิก กรุณาลองใหม่หรือใช้รหัส PIN', 'warning');
+            const bioRes = await verifyDeviceBiometricForSigner(entry);
+            if (!bioRes.ok) {
+                showToast(bioRes.reason || 'ยืนยันสแกนตัวตนไม่สำเร็จ');
+                return;
             }
+
+            applyUnlockedSignatureToActiveRole(signerName, entry.signatureDataUrl);
         }
 
-        async function deleteSelectedVaultSignature() {
-            const selectEl = document.getElementById('sig-vault-signer');
-            const name = selectEl ? selectEl.value : '';
-            if (!name) return;
-            const vault = getSignatureVault();
-            if (!vault[name]) return;
+        function deleteSelectedVaultSignature() {
+            const signerSel = document.getElementById('sig-vault-signer');
+            if (!signerSel) return;
+            const signerName = signerSel.value;
             closeSigVaultModal();
-            requestAuthForSavedSignature(encodeURIComponent(name), 'delete');
+            requestProtectedSignatureAction('delete', signerName);
         }
+
+        function goToSettingsSignatureSection() {
+            const signerSel = document.getElementById('sig-vault-signer');
+            const chosenName = signerSel ? signerSel.value : '';
+            closeSigVaultModal();
+            switchTab('settings');
+            setTimeout(() => {
+                clearNewSignatureForm();
+                const nameInp = document.getElementById('mgr-vault-name');
+                if (nameInp && chosenName) nameInp.value = chosenName;
+                const sec = document.getElementById('settings-signature-section');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 180);
+        }
+
+        // ==========================================
+        // 10. MODERN NOTIFICATION & VALIDATION MODAL
+        // ==========================================
+        let toastTimer = null;
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            if (toast) toast.classList.add('hidden');
+        }
+
+        function showToast(msg, variant = 'auto') {
+            const toast = document.getElementById('toast');
+            const card = document.getElementById('toast-card');
+            const iconWrap = document.getElementById('toast-icon-wrap');
+            const iconEl = document.getElementById('toast-icon');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            let resolved = variant;
+            if (resolved === 'auto') {
+                if (/ไม่สำเร็จ|ไม่ถูกต้อง|ไม่สามารถ|ขาด\s*\d+|กรุณา/.test(msg)) {
+                    resolved = 'warning';
+                } else if (/ล้าง|ลบ/.test(msg)) {
+                    resolved = 'info';
+                } else {
+                    resolved = 'success';
+                }
+            }
+
+            if (card && iconWrap && iconEl) {
+                if (resolved === 'warning') {
+                    card.className = 'pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-amber-200 flex items-center gap-3 text-xs sm:text-sm font-medium';
+                    iconWrap.className = 'w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0';
+                    iconEl.setAttribute('data-lucide', 'alert-circle');
+                } else if (resolved === 'info') {
+                    card.className = 'pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-pea-soft flex items-center gap-3 text-xs sm:text-sm font-medium';
+                    iconWrap.className = 'w-8 h-8 rounded-xl bg-pea-light text-pea-purple flex items-center justify-center shrink-0';
+                    iconEl.setAttribute('data-lucide', 'info');
+                } else {
+                    card.className = 'pointer-events-auto bg-white/95 backdrop-blur-md text-gray-900 px-4 py-3 rounded-2xl shadow-xl border border-emerald-200 flex items-center gap-3 text-xs sm:text-sm font-medium';
+                    iconWrap.className = 'w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0';
+                    iconEl.setAttribute('data-lucide', 'check-circle-2');
+                }
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            }
+
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden', 'toast-enter');
+            void toast.offsetWidth;
+            toast.classList.add('toast-enter');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+
+        let pendingValidationFocusId = null;
+
+        function focusTargetElement(targetId) {
+            if (!targetId) return;
+            const targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetEl.classList.add('ring-4', 'ring-rose-300', 'border-rose-500');
+            if (typeof targetEl.focus === 'function' && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(targetEl.tagName)) {
+                targetEl.focus({ preventScroll: true });
+            }
+            setTimeout(() => {
+                targetEl.classList.remove('ring-4', 'ring-rose-300', 'border-rose-500');
+            }, 2200);
+        }
+
+        function openValidationModal(missingFields, missingSigs, firstFocusId) {
+            const modal = document.getElementById('validation-modal');
+            const body = document.getElementById('validation-modal-body');
+            if (!modal || !body) return;
+
+            pendingValidationFocusId = firstFocusId || null;
+            const sections = [];
+
+            if (missingFields.length > 0) {
+                const itemsHtml = missingFields.map(item => `
+                    <button type="button" onclick="jumpToValidationItem('${item.focusId}')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-rose-50/80 hover:bg-rose-100/80 border border-rose-200/80 text-xs font-medium text-rose-900 transition group">
+                        <span class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                            <span>${xmlEscape(item.label)}</span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-rose-600 group-hover:translate-x-0.5 transition flex items-center gap-0.5 shrink-0">
+                            <span>กรอก</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </button>
+                `).join('');
+
+                sections.push(`
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-gray-800">
+                            <span class="w-5 h-5 rounded-md bg-pea-light text-pea-purple flex items-center justify-center text-[11px] font-bold">1</span>
+                            <span>ข้อมูลทั่วไปและช่วงเวลาเข้าเวร (ขาด ${missingFields.length} ช่อง)</span>
+                        </div>
+                        <div class="space-y-1.5">${itemsHtml}</div>
+                    </div>
+                `);
+            }
+
+            if (missingSigs.length > 0) {
+                const sigItemsHtml = missingSigs.map(item => `
+                    <button type="button" onclick="jumpToValidationItem('${item.focusId}')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200 text-xs font-medium text-amber-950 transition group">
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                            <span>${xmlEscape(item.label)}</span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-amber-700 group-hover:translate-x-0.5 transition flex items-center gap-0.5 shrink-0">
+                            <span>ลงนาม</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </button>
+                `).join('');
+
+                sections.push(`
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-gray-800">
+                            <span class="w-5 h-5 rounded-md bg-pea-goldLight text-pea-goldDark flex items-center justify-center text-[11px] font-bold">3</span>
+                            <span>ลงนามดิจิทัล (ขาด ${missingSigs.length} ลายเซ็น)</span>
+                        </div>
+                        <div class="space-y-1.5">${sigItemsHtml}</div>
+                    </div>
+                `);
+            }
+
+            body.innerHTML = sections.join('');
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeValidationModal(shouldFocusFirst = false) {
+            const modal = document.getElementById('validation-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            if (shouldFocusFirst && pendingValidationFocusId) {
+                const target = pendingValidationFocusId;
+                pendingValidationFocusId = null;
+                setTimeout(() => focusTargetElement(target), 120);
+            }
+        }
+
+        function jumpToValidationItem(targetId) {
+            pendingValidationFocusId = targetId;
+            closeValidationModal(true);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const valModal = document.getElementById('validation-modal');
+                if (valModal && !valModal.classList.contains('hidden')) {
+                    closeValidationModal(false);
+                }
+                const mgrGateModal = document.getElementById('manager-gate-modal');
+                if (mgrGateModal && !mgrGateModal.classList.contains('hidden')) {
+                    closeManagerGateModal();
+                }
+            }
+        });
     </script>
 </body>
 </html>
