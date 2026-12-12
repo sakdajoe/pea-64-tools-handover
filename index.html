@@ -381,7 +381,7 @@
 
                 <!-- Clear Thai Sync Button ('ซิงค์ข้อมูล') -->
                 <div class="flex items-center space-x-2 shrink-0">
-                    <button type="button" id="sync-cloud-btn" onclick="loadDayData(true)" title="ซิงค์ข้อมูลล่าสุดจาก Google Sheet" class="text-xs font-bold bg-gradient-to-r from-white/15 to-amber-400/20 hover:from-white/25 hover:to-amber-400/30 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#F8CE62]/55 flex items-center gap-1.5 transition active:scale-95 shadow-sm whitespace-nowrap text-white">
+                    <button type="button" id="sync-cloud-btn" onclick="syncAllFromCloud()" title="ซิงค์ข้อมูลล่าสุดจาก Google Sheet" class="text-xs font-bold bg-gradient-to-r from-white/15 to-amber-400/20 hover:from-white/25 hover:to-amber-400/30 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#F8CE62]/55 flex items-center gap-1.5 transition active:scale-95 shadow-sm whitespace-nowrap text-white">
                         <i id="sync-cloud-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#F8CE62] shrink-0"></i>
                         <span id="header-status-badge">ซิงค์ข้อมูล</span>
                     </button>
@@ -3660,14 +3660,37 @@ xmlns="http://www.w3.org/TR/REC-html40">
         function parseVaultEntriesFromCloudResponse_(data) {
             if (!data) return null;
             if (data.vault && typeof data.vault === 'object' && !Array.isArray(data.vault)) {
-                return data.vault;
+                const map = {};
+                Object.keys(data.vault).forEach(key => {
+                    const item = data.vault[key] || {};
+                    const name = String(item.name || item.signer_name || key || '').trim();
+                    const sigUrl = String(item.signatureDataUrl || item.signatureData || item.signature_data || '').trim();
+                    const pinHash = String(item.pinHash || item.pin_hash || '').trim();
+                    if (!name || !sigUrl || !pinHash) return;
+
+                    let bioCred = item.webauthnCredId || item.webauthn_cred_id || null;
+                    if (!bioCred && item.biometric) {
+                        bioCred = typeof item.biometric === 'object'
+                            ? (item.biometric.webauthnCredId || item.biometric.id || null)
+                            : String(item.biometric);
+                    }
+
+                    map[name] = {
+                        name,
+                        pinHash,
+                        signatureDataUrl: sigUrl,
+                        webauthnCredId: bioCred,
+                        updatedAt: item.updatedAt || item.updated_at || new Date().toISOString()
+                    };
+                });
+                return map;
             }
             const arr = Array.isArray(data.signatures) ? data.signatures : (Array.isArray(data.rows) ? data.rows : null);
             if (!arr) return null;
             const map = {};
             arr.forEach(item => {
                 const name = String(item.name || item.signer_name || item.signerName || '').trim();
-                const sigUrl = String(item.signatureDataUrl || item.signature_data_url || item.signature || '').trim();
+                const sigUrl = String(item.signatureDataUrl || item.signatureData || item.signature_data || '').trim();
                 const pinHash = String(item.pinHash || item.pin_hash || '').trim();
                 if (!name || !sigUrl || !pinHash) return;
                 map[name] = {
@@ -3689,10 +3712,12 @@ xmlns="http://www.w3.org/TR/REC-html40">
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
-                    action: 'save_signature',
+                    action: 'save_signature_vault',
                     name: entry.name,
                     pinHash: entry.pinHash,
+                    signatureData: entry.signatureDataUrl,
                     signatureDataUrl: entry.signatureDataUrl,
+                    biometric: entry.webauthnCredId ? { webauthnCredId: entry.webauthnCredId } : null,
                     webauthnCredId: entry.webauthnCredId || '',
                     updatedAt: entry.updatedAt || new Date().toISOString()
                 })
@@ -3708,7 +3733,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({
-                    action: 'delete_signature',
+                    action: 'delete_signature_vault',
                     name: String(name).trim()
                 })
             });
@@ -3720,7 +3745,8 @@ xmlns="http://www.w3.org/TR/REC-html40">
             if (!cloudUrl) return false;
             try {
                 const url = new URL(cloudUrl);
-                url.searchParams.set('action', 'get_signatures');
+                url.searchParams.set('action', 'get_signature_vault');
+                url.searchParams.set('_t', String(Date.now()));
                 const res = await fetch(url.toString(), { method: 'GET' });
                 if (!res.ok) return false;
                 const data = await res.json();
@@ -3730,26 +3756,24 @@ xmlns="http://www.w3.org/TR/REC-html40">
                 if (!remoteMap) return false;
 
                 const localVault = getSignatureVault();
-                const mergedVault = { ...localVault };
-                let changed = false;
+                const syncedVault = {};
 
                 Object.keys(remoteMap).forEach(name => {
                     const rItem = remoteMap[name];
-                    const lItem = mergedVault[name];
-                    if (!lItem || new Date(rItem.updatedAt || 0) >= new Date(lItem.updatedAt || 0)) {
-                        mergedVault[name] = {
-                            ...rItem,
-                            webauthnCredId: (lItem && lItem.webauthnCredId) ? lItem.webauthnCredId : (rItem.webauthnCredId || null)
-                        };
-                        changed = true;
-                    }
+                    const lItem = localVault[name];
+                    syncedVault[name] = {
+                        ...rItem,
+                        webauthnCredId: (lItem && lItem.webauthnCredId) ? lItem.webauthnCredId : (rItem.webauthnCredId || null)
+                    };
                 });
 
+                const changed = JSON.stringify(localVault) !== JSON.stringify(syncedVault);
                 if (changed) {
-                    saveSignatureVault(mergedVault);
+                    saveSignatureVault(syncedVault);
                     renderSavedSignaturesList();
                     syncSignatureNameDatalist();
                 }
+
                 if (showNotify) {
                     showToast('ซิงค์คลังลายเซ็นจาก Google Sheet เรียบร้อยแล้ว');
                 }
@@ -3757,6 +3781,29 @@ xmlns="http://www.w3.org/TR/REC-html40">
             } catch (err) {
                 console.warn('ซิงค์คลังลายเซ็นไม่สำเร็จ:', err);
                 return false;
+            }
+        }
+
+        async function syncAllFromCloud() {
+            const syncIcon = document.getElementById('sync-cloud-icon');
+            const syncLabel = document.getElementById('header-status-badge');
+            if (syncIcon && syncLabel) {
+                syncIcon.classList.add('animate-spin');
+                syncLabel.textContent = 'กำลังซิงค์...';
+            }
+            try {
+                await syncSignatureVaultFromCloud(false);
+                const dateVal = document.getElementById('input-date').value;
+                if (dateVal) {
+                    await loadDayData(true, false);
+                } else {
+                    showToast('ซิงค์รายชื่อลายเซ็นล่าสุดจาก Google Sheet เรียบร้อยแล้ว');
+                }
+            } finally {
+                if (syncIcon && syncLabel) {
+                    syncIcon.classList.remove('animate-spin');
+                    syncLabel.textContent = 'ซิงค์ข้อมูล';
+                }
             }
         }
 
@@ -4158,11 +4205,17 @@ xmlns="http://www.w3.org/TR/REC-html40">
                 delete vault[name];
                 saveSignatureVault(vault);
                 renderSavedSignaturesList();
-                deleteSignatureEntryFromCloud_(name).catch(() => {});
+                syncSignatureNameDatalist();
                 if (vaultEditingOriginalName === name) {
                     clearNewSignatureForm();
                 }
-                showToast(`ลบลายเซ็นของ ${name} เรียบร้อยแล้ว`);
+                try {
+                    await deleteSignatureEntryFromCloud_(name);
+                    setTimeout(() => syncSignatureVaultFromCloud(false), 1200);
+                    showToast(`ลบลายเซ็นของ ${name} และซิงค์ลบออกจากทุกอุปกรณ์แล้ว`);
+                } catch (e) {
+                    showToast(`ลบลายเซ็นของ ${name} ในเครื่องแล้ว`);
+                }
                 return;
             }
 
@@ -4305,6 +4358,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
             pushSignatureEntryToCloud_(vault[name])
                 .then(() => {
+                    setTimeout(() => syncSignatureVaultFromCloud(false), 1200);
                     showToast(`${isEditMode ? 'อัปเดต' : 'บันทึก'}ลายเซ็นของ ${name} และซิงค์ขึ้นระบบกลางแล้ว${bioStatusText}`);
                 })
                 .catch(() => {
@@ -4595,6 +4649,8 @@ xmlns="http://www.w3.org/TR/REC-html40">
             if (activeIcon) activeIcon.classList.add('text-[#F8CE62]');
             if (tabName === 'report') {
                 renderReportPreview();
+            } else if (tabName === 'settings') {
+                syncSignatureVaultFromCloud(false).then(() => renderSavedSignaturesList());
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
