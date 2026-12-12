@@ -1093,50 +1093,65 @@
 
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
                 <h3 class="text-sm font-bold text-pea-dark">1. รายชื่อการไฟฟ้าส่วนภูมิภาค (สาขา)</h3>
-                <div class="flex gap-2">
-                    <input type="text" id="new-branch" placeholder="เช่น การไฟฟ้าส่วนภูมิภาคสาขา..." class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
-                    <button type="button" onclick="addOption('branches', 'new-branch')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
-                    <button type="button" onclick="deleteOptionByInput('branches', 'new-branch')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                <div class="relative">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-branch" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาหรือเพิ่ม เช่น การไฟฟ้าส่วนภูมิภาคสาขา..." class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
+                        <button type="button" onclick="addOption('branches', 'new-branch')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                        <button type="button" onclick="deleteOptionByInput('branches', 'new-branch')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                    </div>
+                    <div id="suggest-branches" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-pea-soft rounded-2xl shadow-lg max-h-48 overflow-y-auto divide-y divide-gray-100"></div>
                 </div>
                 <div id="list-branches" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
                 <h3 class="text-sm font-bold text-pea-dark">2. ประเภทรถยนต์ปฏิบัติงาน</h3>
-                <div class="flex gap-2">
-                    <input type="text" id="new-vehicle" placeholder="เช่น รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
-                    <button type="button" onclick="addOption('vehicleTypes', 'new-vehicle')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
-                    <button type="button" onclick="deleteOptionByInput('vehicleTypes', 'new-vehicle')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                <div class="relative">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-vehicle" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาหรือเพิ่ม เช่น รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
+                        <button type="button" onclick="addOption('vehicleTypes', 'new-vehicle')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                        <button type="button" onclick="deleteOptionByInput('vehicleTypes', 'new-vehicle')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                    </div>
+                    <div id="suggest-vehicleTypes" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-pea-soft rounded-2xl shadow-lg max-h-48 overflow-y-auto divide-y divide-gray-100"></div>
                 </div>
                 <div id="list-vehicleTypes" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
                 <h3 class="text-sm font-bold text-pea-dark">3. หมายเลขทะเบียนรถ</h3>
-                <div class="flex gap-2">
-                    <input type="text" id="new-license" placeholder="เช่น กข 1234 พังงา" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
-                    <button type="button" onclick="addOption('licenses', 'new-license')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
-                    <button type="button" onclick="deleteOptionByInput('licenses', 'new-license')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                <div class="relative">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-license" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาหรือเพิ่ม เช่น กข 1234 พังงา" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
+                        <button type="button" onclick="addOption('licenses', 'new-license')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                        <button type="button" onclick="deleteOptionByInput('licenses', 'new-license')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                    </div>
+                    <div id="suggest-licenses" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-pea-soft rounded-2xl shadow-lg max-h-48 overflow-y-auto divide-y divide-gray-100"></div>
                 </div>
                 <div id="list-licenses" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
                 <h3 class="text-sm font-bold text-pea-dark">4. รายชื่อพนักงาน (ผู้ส่งมอบ / ผู้รับมอบ)</h3>
-                <div class="flex gap-2">
-                    <input type="text" id="new-staff" placeholder="เช่น นายสมชาย ใจดี" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
-                    <button type="button" onclick="addOption('staff', 'new-staff')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
-                    <button type="button" onclick="deleteOptionByInput('staff', 'new-staff')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                <div class="relative">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-staff" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาหรือเพิ่ม เช่น นายสมชาย ใจดี" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
+                        <button type="button" onclick="addOption('staff', 'new-staff')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                        <button type="button" onclick="deleteOptionByInput('staff', 'new-staff')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                    </div>
+                    <div id="suggest-staff" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-pea-soft rounded-2xl shadow-lg max-h-48 overflow-y-auto divide-y divide-gray-100"></div>
                 </div>
                 <div id="list-staff" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
                 <h3 class="text-sm font-bold text-pea-dark">5. รายชื่อผู้จัดการ (ผจก.ลงนาม)</h3>
-                <div class="flex gap-2">
-                    <input type="text" id="new-manager" placeholder="เช่น นายอำนาจ เจริญสุข" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
-                    <button type="button" onclick="addOption('managers', 'new-manager')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
-                    <button type="button" onclick="deleteOptionByInput('managers', 'new-manager')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                <div class="relative">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-manager" autocomplete="off" placeholder="พิมพ์เพื่อค้นหาหรือเพิ่ม เช่น นายอำนาจ เจริญสุข" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
+                        <button type="button" onclick="addOption('managers', 'new-manager')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                        <button type="button" onclick="deleteOptionByInput('managers', 'new-manager')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
+                    </div>
+                    <div id="suggest-managers" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-pea-soft rounded-2xl shadow-lg max-h-48 overflow-y-auto divide-y divide-gray-100"></div>
                 </div>
                 <div id="list-managers" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -2083,7 +2098,9 @@
 
             updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
             onShiftChange(false);
-            resetHistoryWithCurrentState();resetOptionsHistoryWithCurrentState();
+            resetHistoryWithCurrentState(); 
+                        initOptionTypeahead_();
+            resetOptionsHistoryWithCurrentState();
         });
 
         function populateSelect(selectId, items, placeholderText, customLabel) {
@@ -4860,6 +4877,117 @@ xmlns="http://www.w3.org/TR/REC-html40">
             populateAllDropdowns();
             renderSettingsLists();
             showToast("คืนค่าตัวเลือกเริ่มต้นประจำเครื่องนี้เรียบร้อยแล้ว");
+        }
+const OPTION_INPUT_MAP = [
+            { cat: 'branches', inputId: 'new-branch', suggestId: 'suggest-branches' },
+            { cat: 'vehicleTypes', inputId: 'new-vehicle', suggestId: 'suggest-vehicleTypes' },
+            { cat: 'licenses', inputId: 'new-license', suggestId: 'suggest-licenses' },
+            { cat: 'staff', inputId: 'new-staff', suggestId: 'suggest-staff' },
+            { cat: 'managers', inputId: 'new-manager', suggestId: 'suggest-managers' }
+        ];
+
+        function hideAllOptionSuggestions_(exceptId = '') {
+            OPTION_INPUT_MAP.forEach(cfg => {
+                if (cfg.suggestId === exceptId) return;
+                const box = document.getElementById(cfg.suggestId);
+                if (box) box.classList.add('hidden');
+            });
+        }
+
+        function renderOptionSuggestions_(cat, inputId, suggestId) {
+            const inp = document.getElementById(inputId);
+            const box = document.getElementById(suggestId);
+            if (!inp || !box) return;
+
+            const query = String(inp.value || '').trim();
+            const qLower = query.toLowerCase();
+            const allItems = Array.isArray(appOptions[cat]) ? appOptions[cat] : [];
+
+            const matched = query
+                ? allItems.filter(item => String(item || '').toLowerCase().includes(qLower))
+                : allItems.slice(0, 8);
+
+            box.innerHTML = '';
+            if (matched.length === 0) {
+                const emptyRow = document.createElement('div');
+                emptyRow.className = 'px-3.5 py-2 text-xs text-gray-500';
+                emptyRow.textContent = `ไม่พบรายการที่ตรงกับ "${query}" — กดปุ่ม "เพิ่ม" เพื่อบันทึกรายการใหม่`;
+                box.appendChild(emptyRow);
+                box.classList.remove('hidden');
+                return;
+            }
+
+            matched.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left px-3.5 py-2 text-xs sm:text-sm text-pea-dark hover:bg-pea-light flex items-center justify-between gap-2 transition cursor-pointer';
+
+                const labelSpan = document.createElement('span');
+                const strItem = String(item || '');
+                if (query) {
+                    const idx = strItem.toLowerCase().indexOf(qLower);
+                    if (idx >= 0) {
+                        const before = strItem.slice(0, idx);
+                        const matchPart = strItem.slice(idx, idx + query.length);
+                        const after = strItem.slice(idx + query.length);
+                        labelSpan.appendChild(document.createTextNode(before));
+                        const mark = document.createElement('mark');
+                        mark.className = 'bg-amber-200/80 text-pea-dark font-bold rounded px-0.5';
+                        mark.textContent = matchPart;
+                        labelSpan.appendChild(mark);
+                        labelSpan.appendChild(document.createTextNode(after));
+                    } else {
+                        labelSpan.textContent = strItem;
+                    }
+                } else {
+                    labelSpan.textContent = strItem;
+                }
+
+                const hintSpan = document.createElement('span');
+                hintSpan.className = 'text-[11px] text-gray-400 shrink-0';
+                hintSpan.textContent = 'เลือก';
+
+                btn.appendChild(labelSpan);
+                btn.appendChild(hintSpan);
+                btn.onclick = () => {
+                    inp.value = strItem;
+                    box.classList.add('hidden');
+                    inp.focus();
+                };
+                box.appendChild(btn);
+            });
+
+            box.classList.remove('hidden');
+        }
+
+        function initOptionTypeahead_() {
+            OPTION_INPUT_MAP.forEach(cfg => {
+                const inp = document.getElementById(cfg.inputId);
+                if (!inp || inp.dataset.typeaheadBound === '1') return;
+                inp.dataset.typeaheadBound = '1';
+
+                inp.addEventListener('input', () => {
+                    hideAllOptionSuggestions_(cfg.suggestId);
+                    renderOptionSuggestions_(cfg.cat, cfg.inputId, cfg.suggestId);
+                });
+
+                inp.addEventListener('focus', () => {
+                    hideAllOptionSuggestions_(cfg.suggestId);
+                    renderOptionSuggestions_(cfg.cat, cfg.inputId, cfg.suggestId);
+                });
+            });
+
+            if (!document.body.dataset.typeaheadDocBound) {
+                document.body.dataset.typeaheadDocBound = '1';
+                document.addEventListener('click', (e) => {
+                    const clickedInside = OPTION_INPUT_MAP.some(cfg => {
+                        const inp = document.getElementById(cfg.inputId);
+                        const box = document.getElementById(cfg.suggestId);
+                        return (inp && inp.contains(e.target)) || (box && box.contains(e.target));
+                    });
+                    if (!clickedInside) hideAllOptionSuggestions_();
+                });
+            }
         }
 
         // ==========================================
