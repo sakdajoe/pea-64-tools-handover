@@ -1055,6 +1055,20 @@
                 </h2>
                 <p class="text-xs text-fuchsia-100/90 mt-1 relative">เพิ่มหรือลบรายชื่อสาขา รถ ทะเบียน รายชื่อพนักงาน รวมถึงบันทึกลายเซ็นครั้งแรกและแก้ไขลายเซ็นเดิม</p>
             </div>
+<div class="bento-card rounded-3xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs text-gray-600">
+                    <span class="font-bold text-pea-dark">ประวัติการแก้ไขตัวเลือก (เครื่องนี้):</span>
+                    <span id="options-history-status" class="text-gray-500 ml-1">พร้อมใช้งาน</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="btn-options-undo" onclick="undoOptionChange()" disabled class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-pea-purple/30 text-pea-purple bg-pea-light/70 hover:bg-pea-light disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap">
+                        ↩ Undo
+                    </button>
+                    <button type="button" id="btn-options-redo" onclick="redoOptionChange()" disabled class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-pea-purple/30 text-pea-purple bg-pea-light/70 hover:bg-pea-light disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap">
+                        Redo ↪
+                    </button>
+                </div>
+            </div>
 
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
                 <div class="flex items-center justify-between">
@@ -1082,6 +1096,7 @@
                 <div class="flex gap-2">
                     <input type="text" id="new-branch" placeholder="เช่น การไฟฟ้าส่วนภูมิภาคสาขา..." class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
                     <button type="button" onclick="addOption('branches', 'new-branch')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                    <button type="button" onclick="deleteOptionByInput('branches', 'new-branch')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
                 </div>
                 <div id="list-branches" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -1091,6 +1106,7 @@
                 <div class="flex gap-2">
                     <input type="text" id="new-vehicle" placeholder="เช่น รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
                     <button type="button" onclick="addOption('vehicleTypes', 'new-vehicle')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                    <button type="button" onclick="deleteOptionByInput('vehicleTypes', 'new-vehicle')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
                 </div>
                 <div id="list-vehicleTypes" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -1100,6 +1116,7 @@
                 <div class="flex gap-2">
                     <input type="text" id="new-license" placeholder="เช่น กข 1234 พังงา" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
                     <button type="button" onclick="addOption('licenses', 'new-license')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                    <button type="button" onclick="deleteOptionByInput('licenses', 'new-license')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
                 </div>
                 <div id="list-licenses" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -1109,6 +1126,7 @@
                 <div class="flex gap-2">
                     <input type="text" id="new-staff" placeholder="เช่น นายสมชาย ใจดี" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
                     <button type="button" onclick="addOption('staff', 'new-staff')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                    <button type="button" onclick="deleteOptionByInput('staff', 'new-staff')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
                 </div>
                 <div id="list-staff" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -1118,6 +1136,7 @@
                 <div class="flex gap-2">
                     <input type="text" id="new-manager" placeholder="เช่น นายอำนาจ เจริญสุข" class="modern-input flex-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:outline-none">
                     <button type="button" onclick="addOption('managers', 'new-manager')" class="bg-pea-purple hover:bg-pea-dark text-white px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">เพิ่ม</button>
+                    <button type="button" onclick="deleteOptionByInput('managers', 'new-manager')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">ลบ</button>
                 </div>
                 <div id="list-managers" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -1556,26 +1575,152 @@
         // ==========================================
         // 3. STATE & DATE HELPERS
         // ==========================================
-        let appOptions = (() => {
-            const saved = JSON.parse(localStorage.getItem('pea_tool_options'));
-            if (!saved) return JSON.parse(JSON.stringify(DEFAULT_OPTIONS));
-            saved.branches = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.branches));
-            saved.managers = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.managers));
-            if (!Array.isArray(saved.vehicleTypes)) {
-                saved.vehicleTypes = JSON.parse(JSON.stringify(DEFAULT_OPTIONS.vehicleTypes));
-            } else {
-                saved.vehicleTypes = saved.vehicleTypes.map(vt => {
-                    if (vt === "รถยนต์กระเช้าแก้ไฟ 4 ตัน") return "รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน";
-                    if (vt === "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน") return "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน หรือ 3 ตัน";
-                    return vt;
-                });
-                DEFAULT_OPTIONS.vehicleTypes.forEach(vt => {
-                    if (!saved.vehicleTypes.includes(vt)) saved.vehicleTypes.push(vt);
-                });
+        // ==========================================
+        // 2 & 3. DEVICE OPTIONS + UNDO / REDO STACK
+        // ==========================================
+        const OPTIONS_STORAGE_KEY = 'pea_tool_options';
+        const MAX_OPTIONS_HISTORY = 30;
+
+        let optionsHistoryStack = [];
+        let optionsHistoryIndex = -1;
+        let isApplyingOptionsHistory = false;
+
+        function cloneOptionsData_(opts) {
+            return JSON.parse(JSON.stringify(opts || DEFAULT_OPTIONS));
+        }
+
+        function normalizeOptionsArray_(arr, fallbackArr) {
+            const base = Array.isArray(arr) ? arr : (Array.isArray(fallbackArr) ? fallbackArr : []);
+            const seen = new Set();
+            const cleaned = [];
+            base.forEach(item => {
+                const str = String(item || '').trim();
+                if (!str || seen.has(str)) return;
+                seen.add(str);
+                cleaned.push(str);
+            });
+            return cleaned;
+        }
+
+        function sanitizeAppOptions_(rawOpts) {
+            const src = rawOpts && typeof rawOpts === 'object' ? rawOpts : {};
+            const mappedVehicles = normalizeOptionsArray_(src.vehicleTypes, DEFAULT_OPTIONS.vehicleTypes).map(vt => {
+                if (vt === "รถยนต์กระเช้าแก้ไฟ 4 ตัน") return "รถยนต์กระเช้าแก้ไฟฟ้าขัดข้อง 4 ตัน";
+                if (vt === "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน") return "รถยนต์แก้ไฟฟ้าขัดข้อง 2 ตัน หรือ 3 ตัน";
+                return vt;
+            });
+
+            return {
+                branches: normalizeOptionsArray_(src.branches, DEFAULT_OPTIONS.branches),
+                vehicleTypes: normalizeOptionsArray_(mappedVehicles, DEFAULT_OPTIONS.vehicleTypes),
+                licenses: normalizeOptionsArray_(src.licenses, DEFAULT_OPTIONS.licenses),
+                staff: normalizeOptionsArray_(src.staff, DEFAULT_OPTIONS.staff),
+                managers: normalizeOptionsArray_(src.managers, DEFAULT_OPTIONS.managers)
+            };
+        }
+
+        function loadDeviceOptions_() {
+            try {
+                const raw = localStorage.getItem(OPTIONS_STORAGE_KEY);
+                if (!raw) {
+                    const initial = cloneOptionsData_(DEFAULT_OPTIONS);
+                    localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
+                }
+                const parsed = JSON.parse(raw);
+                const normalized = sanitizeAppOptions_(parsed);
+                localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify(normalized));
+                return normalized;
+            } catch (e) {
+                const fallback = cloneOptionsData_(DEFAULT_OPTIONS);
+                try {
+                    localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify(fallback));
+                } catch (err) {}
+                return fallback;
             }
-            localStorage.setItem('pea_tool_options', JSON.stringify(saved));
-            return saved;
-        })();
+        }
+
+        function saveDeviceOptions_() {
+            appOptions = sanitizeAppOptions_(appOptions);
+            try {
+                localStorage.setItem(OPTIONS_STORAGE_KEY, JSON.stringify(appOptions));
+            } catch (e) {}
+        }
+
+        function updateOptionsHistoryUI_() {
+            const undoBtn = document.getElementById('btn-options-undo');
+            const redoBtn = document.getElementById('btn-options-redo');
+            const statusEl = document.getElementById('options-history-status');
+
+            const canUndo = optionsHistoryIndex > 0;
+            const canRedo = optionsHistoryIndex >= 0 && optionsHistoryIndex < optionsHistoryStack.length - 1;
+
+            if (undoBtn) undoBtn.disabled = !canUndo;
+            if (redoBtn) redoBtn.disabled = !canRedo;
+
+            if (statusEl) {
+                if (optionsHistoryStack.length <= 1) {
+                    statusEl.textContent = 'พร้อมใช้งาน (ยังไม่พบการแก้ไขในรอบนี้)';
+                } else {
+                    statusEl.textContent = `ย้อนกลับได้ ${optionsHistoryIndex} ขั้น / ทำซ้ำได้ ${optionsHistoryStack.length - 1 - optionsHistoryIndex} ขั้น`;
+                }
+            }
+        }
+
+        function resetOptionsHistoryWithCurrentState() {
+            optionsHistoryStack = [cloneOptionsData_(appOptions)];
+            optionsHistoryIndex = 0;
+            updateOptionsHistoryUI_();
+        }
+
+        function pushOptionsHistory_(label = '') {
+            if (isApplyingOptionsHistory) return;
+            const snap = cloneOptionsData_(appOptions);
+            const currentSnap = optionsHistoryStack[optionsHistoryIndex];
+            if (currentSnap && JSON.stringify(currentSnap) === JSON.stringify(snap)) {
+                updateOptionsHistoryUI_();
+                return;
+            }
+
+            if (optionsHistoryIndex < optionsHistoryStack.length - 1) {
+                optionsHistoryStack = optionsHistoryStack.slice(0, optionsHistoryIndex + 1);
+            }
+
+            optionsHistoryStack.push(snap);
+            if (optionsHistoryStack.length > MAX_OPTIONS_HISTORY) {
+                optionsHistoryStack.shift();
+            }
+            optionsHistoryIndex = optionsHistoryStack.length - 1;
+            updateOptionsHistoryUI_();
+        }
+
+        function applyOptionsSnapshot_(snap, toastMessage = '') {
+            isApplyingOptionsHistory = true;
+            try {
+                appOptions = sanitizeAppOptions_(snap);
+                saveDeviceOptions_();
+                populateAllDropdowns();
+                renderSettingsLists();
+                updateOptionsHistoryUI_();
+                if (toastMessage) showToast(toastMessage);
+            } finally {
+                isApplyingOptionsHistory = false;
+            }
+        }
+
+        function undoOptionChange() {
+            if (optionsHistoryIndex <= 0) return;
+            optionsHistoryIndex -= 1;
+            applyOptionsSnapshot_(optionsHistoryStack[optionsHistoryIndex], 'ย้อนกลับการแก้ไขตัวเลือกเรียบร้อยแล้ว');
+        }
+
+        function redoOptionChange() {
+            if (optionsHistoryIndex < 0 || optionsHistoryIndex >= optionsHistoryStack.length - 1) return;
+            optionsHistoryIndex += 1;
+            applyOptionsSnapshot_(optionsHistoryStack[optionsHistoryIndex], 'ทำซ้ำการแก้ไขตัวเลือกเรียบร้อยแล้ว');
+        }
+
+        let appOptions = loadDeviceOptions_();
         let currentCategory = 'all';
         let currentStatusFilter = 'all'; // 'all' | 'normal' | 'diff'
         let currentToolsState = {};
@@ -1938,7 +2083,7 @@
 
             updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
             onShiftChange(false);
-            resetHistoryWithCurrentState();
+            resetHistoryWithCurrentState();resetOptionsHistoryWithCurrentState();
         });
 
         function populateSelect(selectId, items, placeholderText, customLabel) {
@@ -4582,53 +4727,139 @@ xmlns="http://www.w3.org/TR/REC-html40">
             }
         }
 
+        function escapeHtmlText_(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function isDefaultOptionValue_(cat, value) {
+            const target = String(value || '').trim();
+            if (!target) return false;
+            const defaults = (DEFAULT_OPTIONS && Array.isArray(DEFAULT_OPTIONS[cat])) ? DEFAULT_OPTIONS[cat] : [];
+            return defaults.some(d => String(d || '').trim() === target);
+        }
+
         function renderSettingsLists() {
             const categories = ['branches', 'vehicleTypes', 'licenses', 'staff', 'managers'];
             categories.forEach(cat => {
                 const container = document.getElementById(`list-${cat}`);
+                if (!container) return;
                 container.innerHTML = '';
-                appOptions[cat].forEach((item, idx) => {
+                const list = Array.isArray(appOptions[cat]) ? appOptions[cat] : [];
+                list.forEach((item, idx) => {
+                    const isDefault = isDefaultOptionValue_(cat, item);
                     const tag = document.createElement('span');
-                    tag.className = "inline-flex items-center gap-1.5 bg-pea-light border border-pea-soft text-pea-dark text-xs font-medium px-3 py-1.5 rounded-xl";
-                    tag.innerHTML = `
-                        <span>${item}</span>
-                        <button type="button" onclick="removeOption('${cat}', ${idx})" class="text-pea-purple hover:text-rose-600 font-bold ml-1">&times;</button>
-                    `;
+                    tag.className = isDefault
+                        ? "inline-flex items-center gap-1.5 bg-pea-light/80 border border-pea-soft/80 text-pea-dark text-xs font-medium px-3 py-1.5 rounded-xl"
+                        : "inline-flex items-center gap-1.5 bg-pea-light border border-pea-soft text-pea-dark text-xs font-medium px-3 py-1.5 rounded-xl";
+
+                    const textSpan = document.createElement('span');
+                    textSpan.textContent = item;
+                    tag.appendChild(textSpan);
+
+                    if (isDefault) {
+                        const badge = document.createElement('span');
+                        badge.className = "text-[10px] px-1.5 py-0.5 rounded-md bg-white/80 text-gray-500 border border-gray-200";
+                        badge.textContent = "ค่าเริ่มต้น";
+                        tag.appendChild(badge);
+                    } else {
+                        const delBtn = document.createElement('button');
+                        delBtn.type = "button";
+                        delBtn.className = "w-5 h-5 inline-flex items-center justify-center rounded-full bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold leading-none transition cursor-pointer";
+                        delBtn.title = `ลบ ${item}`;
+                        delBtn.setAttribute('aria-label', `ลบ ${item}`);
+                        delBtn.textContent = "✕";
+                        delBtn.onclick = () => removeOption(cat, idx);
+                        tag.appendChild(delBtn);
+                    }
+
                     container.appendChild(tag);
                 });
             });
+            if (typeof updateOptionsHistoryUI_ === 'function') {
+                updateOptionsHistoryUI_();
+            }
         }
 
         function addOption(cat, inputId) {
             const inp = document.getElementById(inputId);
+            if (!inp) return;
             const val = inp.value.trim();
-            if (!val) return;
+            if (!val) {
+                showToast('กรุณาพิมพ์ข้อมูลที่ต้องการเพิ่มก่อน', 'warning');
+                inp.focus();
+                return;
+            }
+            if (!Array.isArray(appOptions[cat])) {
+                appOptions[cat] = [];
+            }
             if (!appOptions[cat].includes(val)) {
                 appOptions[cat].push(val);
-                localStorage.setItem('pea_tool_options', JSON.stringify(appOptions));
+                saveDeviceOptions_();
+                if (typeof pushOptionsHistory_ === 'function') {
+                    pushOptionsHistory_(`add:${cat}`);
+                }
                 populateAllDropdowns();
                 renderSettingsLists();
                 inp.value = '';
-                showToast(`เพิ่ม "${val}" เรียบร้อยแล้ว`);
+                showToast(`เพิ่ม "${val}" บันทึกประจำเครื่องนี้แล้ว`);
             } else {
                 showToast(`มีรายการนี้อยู่ในระบบแล้ว`, 'warning');
             }
         }
 
         function removeOption(cat, idx) {
+            if (!Array.isArray(appOptions[cat]) || idx < 0 || idx >= appOptions[cat].length) return;
+            const targetVal = appOptions[cat][idx];
+            if (isDefaultOptionValue_(cat, targetVal)) {
+                showToast(`"${targetVal}" เป็นค่าเริ่มต้น ไม่สามารถลบได้`, 'warning');
+                return;
+            }
             appOptions[cat].splice(idx, 1);
-            localStorage.setItem('pea_tool_options', JSON.stringify(appOptions));
+            saveDeviceOptions_();
+            if (typeof pushOptionsHistory_ === 'function') {
+                pushOptionsHistory_(`remove:${cat}`);
+            }
             populateAllDropdowns();
             renderSettingsLists();
-            showToast(`ลบรายการเรียบร้อยแล้ว`);
+            showToast(`ลบ "${targetVal}" ออกจากเครื่องนี้แล้ว`);
+        }
+
+        function deleteOptionByInput(cat, inputId) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            const val = inp.value.trim();
+            if (!val) {
+                showToast('กรุณาพิมพ์ชื่อรายการที่ต้องการลบในช่องก่อน', 'warning');
+                inp.focus();
+                return;
+            }
+            if (isDefaultOptionValue_(cat, val)) {
+                showToast(`"${val}" เป็นค่าเริ่มต้น ไม่สามารถลบได้`, 'warning');
+                return;
+            }
+            const list = Array.isArray(appOptions[cat]) ? appOptions[cat] : [];
+            const idx = list.findIndex(item => String(item || '').trim() === val);
+            if (idx === -1) {
+                showToast(`ไม่พบ "${val}" ในรายการนี้`, 'warning');
+                return;
+            }
+            removeOption(cat, idx);
+            inp.value = '';
         }
 
         function resetDefaultOptions() {
             appOptions = JSON.parse(JSON.stringify(DEFAULT_OPTIONS));
-            localStorage.setItem('pea_tool_options', JSON.stringify(appOptions));
+            saveDeviceOptions_();
+            if (typeof pushOptionsHistory_ === 'function') {
+                pushOptionsHistory_('reset:all');
+            }
             populateAllDropdowns();
             renderSettingsLists();
-            showToast("คืนค่าตัวเลือกเริ่มต้นเรียบร้อยแล้ว");
+            showToast("คืนค่าตัวเลือกเริ่มต้นประจำเครื่องนี้เรียบร้อยแล้ว");
         }
 
         // ==========================================
