@@ -2326,7 +2326,7 @@
                 const license = String(r.license || '').trim();
                 const shift = String(r.shift || '').trim();
                 if (!branch || !formDate || !vehicleType || !license || !shift) return;
-                const compKey = `${branch}|${form_date}|${license}|${shift}`;
+                const compKey = `${branch}|${formdate}|${license}|${shift}`;
                 map.set(compKey, {
                     branch,
                     form_date: formDate,
