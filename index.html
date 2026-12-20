@@ -12,6 +12,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Flatpickr Calendar (Custom Thai Calendar with Enabled/Disabled Dates) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>
     
     <!-- PWA Manifest & Icons (Official PEA Pantone 7650 C & 1245 C) -->
     <meta name="application-name" content="ส่งมอบเครื่องมือมาตรฐาน กฟภ.">
@@ -310,6 +314,81 @@
         }
         .toast-enter {
             animation: toastSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+
+        /* Custom Flatpickr PEA Theme & Enabled/Disabled Date Styling */
+        .flatpickr-calendar {
+            font-family: 'Prompt', sans-serif !important;
+            border-radius: 1.25rem !important;
+            border: 1px solid rgba(116, 4, 95, 0.18) !important;
+            box-shadow: 0 20px 44px -12px rgba(36, 1, 29, 0.35) !important;
+            overflow: hidden;
+        }
+        .flatpickr-months {
+            background: linear-gradient(135deg, #24011D 0%, #74045F 55%, #9E0B83 100%) !important;
+            padding: 8px 0 6px !important;
+        }
+        .flatpickr-months .flatpickr-month,
+        .flatpickr-current-month .flatpickr-monthDropdown-months,
+        .flatpickr-current-month input.cur-year,
+        .flatpickr-months .flatpickr-prev-month,
+        .flatpickr-months .flatpickr-next-month {
+            color: #ffffff !important;
+            fill: #F8CE62 !important;
+        }
+        .flatpickr-current-month .flatpickr-monthDropdown-months option {
+            color: #24011D !important;
+            background: #ffffff !important;
+        }
+        .flatpickr-weekdays {
+            background: #FCF3FA !important;
+            border-bottom: 1px solid rgba(116, 4, 95, 0.1);
+        }
+        span.flatpickr-weekday {
+            color: #74045F !important;
+            font-weight: 700 !important;
+            font-size: 11px !important;
+        }
+        /* วันที่ที่เคยมีการบันทึกใน Daily_Records (เลือกได้) -> พื้นหลังสีม่วง กฟภ. ตัวอักษรสีขาว */
+        .flatpickr-day:not(.flatpickr-disabled):not(.prevMonthDay):not(.nextMonthDay),
+        .flatpickr-day.has-record:not(.flatpickr-disabled) {
+            background-color: #74045F !important;
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+            border-color: #74045F !important;
+            border-radius: 10px !important;
+        }
+        .flatpickr-day:not(.flatpickr-disabled):hover,
+        .flatpickr-day.has-record:hover {
+            background-color: #930A7A !important;
+            border-color: #C7911B !important;
+            color: #FFFFFF !important;
+        }
+        .flatpickr-day.selected,
+        .flatpickr-day.selected:hover {
+            background: linear-gradient(135deg, #C7911B, #966A0D) !important;
+            border-color: #F2BC38 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 10px rgba(199, 145, 27, 0.45) !important;
+        }
+        /* วันที่ที่ไม่เคยมีการบันทึกใน Daily_Records (เลือกไม่ได้) -> ตัวอักษรสีเทา */
+        .flatpickr-day.flatpickr-disabled,
+        .flatpickr-day.flatpickr-disabled:hover {
+            color: #9CA3AF !important;
+            background-color: #F3F4F6 !important;
+            border-color: transparent !important;
+            cursor: not-allowed !important;
+            font-weight: 400 !important;
+            opacity: 0.72 !important;
+        }
+        .flatpickr-day.prevMonthDay.flatpickr-disabled,
+        .flatpickr-day.nextMonthDay.flatpickr-disabled {
+            color: #D1D5DB !important;
+            background-color: transparent !important;
+        }
+        .flatpickr-day.today:not(.selected):not(.flatpickr-disabled) {
+            box-shadow: inset 0 0 0 2px #F2BC38 !important;
         }
 
         @keyframes modalPopIn {
@@ -735,12 +814,14 @@
                             <i data-lucide="calendar" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>ประจำวันที่</span>
                         </label>
-                        <input type="date" id="input-date" list="saved-dates-datalist"
-                            onclick="try{if(typeof this.showPicker==='function')this.showPicker();}catch(e){}"
-                            onchange="handleDateChange(); onFiveFieldCascadeChange('form_date');"
-                            class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <div class="relative">
+                            <input type="text" id="input-date" readonly placeholder="-- คลิกเพื่อเลือกประจำวันที่ --"
+                                class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 pl-3.5 pr-10 py-2.5 text-sm font-medium cursor-pointer focus:outline-none">
+                            <i data-lucide="calendar-days" class="w-4 h-4 text-pea-purple pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        </div>
                         <datalist id="saved-dates-datalist"></datalist>
                         <p id="thai-date-preview" class="text-[11px] text-pea-purple mt-1 font-semibold"></p>
+                        <p id="date-filter-hint" class="text-[10px] text-gray-500 mt-0.5 leading-snug"></p>
                     </div>
 
                     <!-- ประจำรถ -->
@@ -1952,15 +2033,92 @@
             onFiveFieldCascadeChange('form_date');
         }
 
+        let datePickerInstance = null;
+        let allowedRecordDatesSet = new Set();
+
+        function initOrUpdateDatePicker(enabledDates = null) {
+            const inp = document.getElementById('input-date');
+            if (!inp || typeof flatpickr !== 'function') return;
+
+            const todayStr = getTodayISO();
+            const hasFilter = Array.isArray(enabledDates);
+            const cleanDates = hasFilter
+                ? Array.from(new Set(enabledDates.map(d => String(d || '').trim()).filter(Boolean)))
+                : null;
+
+            allowedRecordDatesSet = new Set(cleanDates || []);
+
+            const hintEl = document.getElementById('date-filter-hint');
+            if (hintEl) {
+                if (!hasFilter) {
+                    hintEl.textContent = '';
+                } else if (cleanDates.length === 0) {
+                    hintEl.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่มีการบันทึกตามเงื่อนไขที่เลือกใน Daily_Records</span>';
+                } else {
+                    hintEl.innerHTML = `<span class="text-pea-purple font-medium">พบ ${cleanDates.length} วันที่มีการบันทึก (ตัวสีขาว = เลือกได้ / ตัวสีเทา = ไม่เคยบันทึก)</span>`;
+                }
+            }
+
+            const config = {
+                locale: (window.flatpickr && flatpickr.l10ns && flatpickr.l10ns.th) ? flatpickr.l10ns.th : 'default',
+                dateFormat: 'Y-m-d',
+                maxDate: todayStr,
+                disableMobile: true,
+                allowInput: false,
+                clickOpens: true,
+                onDayCreate: function(dObj, dStr, fp, dayElem) {
+                    if (!dayElem || !dayElem.dateObj) return;
+                    const yyyy = dayElem.dateObj.getFullYear();
+                    const mm = String(dayElem.dateObj.getMonth() + 1).padStart(2, '0');
+                    const dd = String(dayElem.dateObj.getDate()).padStart(2, '0');
+                    const iso = `${yyyy}-${mm}-${dd}`;
+                    if (allowedRecordDatesSet.has(iso)) {
+                        dayElem.classList.add('has-record');
+                    }
+                },
+                onChange: function(selectedDates, dateStr) {
+                    if (inp) inp.value = dateStr || '';
+                    handleDateChange();
+                    onFiveFieldCascadeChange('form_date');
+                }
+            };
+
+            if (hasFilter) {
+                config.enable = cleanDates.length > 0 ? cleanDates : [function() { return false; }];
+            }
+
+            if (datePickerInstance) {
+                datePickerInstance.set('maxDate', todayStr);
+                if (hasFilter) {
+                    datePickerInstance.set('enable', config.enable);
+                } else {
+                    datePickerInstance.set('enable', [function(date) { return true; }]);
+                }
+                // ถ้าวันที่ที่เคยเลือกไว้ไม่อยู่ในรายการที่อนุญาต ให้ล้างค่าออก
+                const curVal = inp.value;
+                if (hasFilter && curVal && !allowedRecordDatesSet.has(curVal)) {
+                    datePickerInstance.clear(false);
+                    inp.value = '';
+                    const previewEl = document.getElementById('thai-date-preview');
+                    if (previewEl) previewEl.textContent = 'วันที่: -';
+                }
+                datePickerInstance.redraw();
+            } else {
+                datePickerInstance = flatpickr(inp, config);
+            }
+        }
+
         function populateDateSelect(dateList = []) {
             const dl = document.getElementById('saved-dates-datalist');
-            if (!dl) return;
             const uniqueDates = Array.from(new Set(
                 (Array.isArray(dateList) ? dateList : [])
                     .map(d => String(d || '').trim())
                     .filter(Boolean)
             )).sort((a, b) => b.localeCompare(a));
-            dl.innerHTML = uniqueDates.map(d => `<option value="${xmlEscape(d)}"></option>`).join('');
+            if (dl) {
+                dl.innerHTML = uniqueDates.map(d => `<option value="${xmlEscape(d)}"></option>`).join('');
+            }
+            initOrUpdateDatePicker(uniqueDates);
         }
 
         function handleDateChange() {
@@ -2056,14 +2214,26 @@
         function clearSection1Fields() {
             cascadeSelectionOrder = [];
             resetHeaderSelectionsToBlank(false);
+
             const dateInp = document.getElementById('input-date');
             if (dateInp) dateInp.value = '';
+            if (datePickerInstance) datePickerInstance.clear(false);
 
             const shiftSel = document.getElementById('input-shift');
             if (shiftSel) shiftSel.value = '';
+
             const previewEl = document.getElementById('thai-date-preview');
             if (previewEl) previewEl.textContent = 'วันที่: -';
-            applyCascadingOptionsFromDailyRecords(null);
+
+            // คืนค่า Dropdown ทั้งหมดเป็นค่าเริ่มต้นเหมือนตอนเปิดแอปใหม่ๆ
+            populateSelect('input-branch', appOptions.branches, '-- เลือกสาขา กฟภ. --', 'ระบุสาขาอื่นๆ...');
+            populateSelect('input-vehicle-type', appOptions.vehicleTypes, '-- เลือกประเภทรถ --', 'ระบุประเภทรถอื่นๆ...');
+            populateSelect('input-license', appOptions.licenses, '-- เลือกหมายเลขทะเบียน --', 'ระบุทะเบียนรถอื่นๆ...');
+            populateShiftSelect(['1', '2', '3']);
+
+            // ปลดล็อกปฏิทินประจำวันที่ให้เลือกได้ทุกวัน ยกเว้นวันที่ในอนาคต (maxDate = วันนี้)
+            initOrUpdateDatePicker(null);
+
             updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
             recordHistory();
             showToast("ล้างข้อมูลในข้อ 1 ทั้งหมดแล้ว");
@@ -2115,6 +2285,12 @@
             applyMaxDateConstraint();
             document.getElementById('input-date').value = '';
             document.getElementById('thai-date-preview').textContent = 'วันที่: -';
+            initOrUpdateDatePicker(null);
+            fetchDailyRecordsIndexFromCloud_().then(recs => {
+                if (Array.isArray(recs) && recs.length > 0) {
+                    applyCascadingOptionsFromDailyRecords(null);
+                }
+            });
 
             MASTER_TOOLS = getActiveToolDataset().slice();
             initToolsState();
