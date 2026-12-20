@@ -2055,7 +2055,7 @@
                 } else if (cleanDates.length === 0) {
                     hintEl.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่มีการบันทึกตามเงื่อนไขที่เลือกใน Daily_Records</span>';
                 } else {
-                    hintEl.innerHTML = `<span class="text-pea-purple font-medium">พบ ${cleanDates.length} วันที่มีการบันทึกในเดือนปัจจุบัน (ตัวสีม่วง = เลือกได้ / ตัวสีเทา = ไม่เคยบันทึก)</span>`;
+                    hintEl.innerHTML = `<span class="text-pea-purple font-medium">พบ ${cleanDates.length} วันที่มีการบันทึกใน Daily_Records (ตัวสีม่วง = เลือกได้ / ตัวสีเทา = ไม่เคยบันทึก)</span>`;
                 }
             }
 
@@ -2562,20 +2562,23 @@
             return Array.from(map.values());
         }
 
-        function mergeDailyRecordsIndex_(remoteList) {
+        function mergeDailyRecordsIndex_(remoteList, replaceWithRemote = false) {
             const map = new Map();
-            collectLocalDailyRecordsIndex_().forEach(r => {
-                map.set(`${r.branch}|${r.form_date}|${r.license}|${r.shift}`, r);
-            });
+            const hasRemote = Array.isArray(remoteList) && remoteList.length > 0;
+            if (!replaceWithRemote || !hasRemote) {
+                collectLocalDailyRecordsIndex_().forEach(r => {
+                    map.set(`${r.branch}|${r.form_date}|${r.license}|${r.shift}`, r);
+                });
+            }
             (Array.isArray(remoteList) ? remoteList : []).forEach(r => {
                 if (!r) return;
                 const branch = String(r.branch || '').trim();
-                const formDate = String(r.form_date || '').trim();
+                const formDate = String(r.form_date || '').trim().slice(0, 10);
                 const vehicleType = String(r.vehicle_type || '').trim();
                 const license = String(r.license || '').trim();
                 const shift = String(r.shift || '').trim();
-                if (!branch || !formDate || !vehicleType || !license || !shift) return;
-                const compKey = `${branch}|${formdate}|${license}|${shift}`;
+                if (!branch || !formDate) return;
+                const compKey = `${branch}|${formDate}|${license}|${shift}`;
                 map.set(compKey, {
                     branch,
                     form_date: formDate,
@@ -2610,10 +2613,13 @@
                 if (!res.ok) return dailyRecordsCache;
                 const data = await res.json();
                 if (data && data.ok && Array.isArray(data.records)) {
-                    mergeDailyRecordsIndex_(data.records);
+                    mergeDailyRecordsIndex_(data.records, true);
                 }
             } catch (err) {
                 console.warn('ไม่สามารถดึงดัชนี Daily_Records ได้:', err);
+                if (typeof showToast === 'function') {
+                    showToast('ดึงรายการวันจาก Google Sheet ไม่สำเร็จ แสดงข้อมูลในเครื่องแทน', 'warning');
+                }
             }
             return dailyRecordsCache;
         }
