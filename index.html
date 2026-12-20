@@ -724,7 +724,7 @@
                             <i data-lucide="building-2" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>การไฟฟ้าส่วนภูมิภาค (สาขา)</span>
                         </label>
-                        <select id="input-branch" onchange="handleCustomSelect('branch')" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-branch" onchange="handleCustomSelect('branch'); onFiveFieldCascadeChange('branch');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-branch" placeholder="พิมพ์ชื่อสาขา กฟภ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -735,7 +735,7 @@
                             <i data-lucide="calendar" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>ประจำวันที่</span>
                         </label>
-                        <input type="date" id="input-date" onchange="handleDateChange()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2 text-sm font-medium focus:outline-none">
+                        <input type="date" id="input-date" onchange="handleDateChange(); onFiveFieldCascadeChange('form_date');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2 text-sm font-medium focus:outline-none">
                         <p id="thai-date-preview" class="text-[11px] text-pea-purple mt-1 font-semibold"></p>
                     </div>
 
@@ -745,7 +745,7 @@
                             <i data-lucide="truck" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>ประจำรถ</span>
                         </label>
-                        <select id="input-vehicle-type" onchange="handleCustomSelect('vehicle-type')" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-vehicle-type" onchange="handleCustomSelect('vehicle-type'); onFiveFieldCascadeChange('vehicle_type');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-vehicle-type" placeholder="ระบุประเภทรถ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -756,7 +756,7 @@
                             <i data-lucide="hash" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>หมายเลขทะเบียน</span>
                         </label>
-                        <select id="input-license" onchange="handleCustomSelect('license'); loadDayData(false, true);" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-license" onchange="handleCustomSelect('license'); onFiveFieldCascadeChange('license');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-license" onchange="loadDayData()" placeholder="ระบุหมายเลขทะเบียน..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -767,7 +767,7 @@
                             <i data-lucide="timer" class="w-3.5 h-3.5 text-pea-gold"></i>
                             <span>ช่วงเวลาเข้าเวร (Shift)</span>
                         </label>
-                        <select id="input-shift" onchange="onShiftChange()" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
+                        <select id="input-shift" onchange="onShiftChange(); onFiveFieldCascadeChange('shift');" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
                             <option value="1">ช่วงที่ 1 เวลา 00.30 - 08.30 น.</option>
                             <option value="2">ช่วงที่ 2 เวลา 08.30 - 16.30 น.</option>
                             <option value="3">ช่วงที่ 3 เวลา 16.30 - 00.30 น.</option>
@@ -2255,6 +2255,268 @@
             };
         }
 
+        // ==========================================
+        // 5B. 5-FIELD PRIORITY CASCADE & DAILY_RECORDS LOADER
+        // ==========================================
+        const CASCADE_FIELDS = ['branch', 'form_date', 'vehicle_type', 'license', 'shift'];
+        const DAILY_INDEX_CACHE_KEY = 'pea_daily_records_index_v1';
+        let cascadeSelectionOrder = [];
+        let dailyRecordsCache = [];
+        let isApplyingCascade = false;
+
+        function getCascadeFieldValue(field) {
+            if (field === 'branch') return getFieldValue('input-branch', 'custom-branch');
+            if (field === 'form_date') return (document.getElementById('input-date')?.value || '').trim();
+            if (field === 'vehicle_type') return getFieldValue('input-vehicle-type', 'custom-vehicle-type');
+            if (field === 'license') return getFieldValue('input-license', 'custom-license');
+            if (field === 'shift') return String(document.getElementById('input-shift')?.value || '').trim();
+            return '';
+        }
+
+        function isCascadeFieldFilled(field) {
+            const v = getCascadeFieldValue(field);
+            return Boolean(v && v !== '-');
+        }
+
+        function collectLocalDailyRecordsIndex_() {
+            const map = new Map();
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (!k || !k.startsWith('pea_record_')) continue;
+                try {
+                    const rec = JSON.parse(localStorage.getItem(k));
+                    if (!rec || !rec.shifts) continue;
+                    ['1', '2', '3'].forEach(sKey => {
+                        const sData = rec.shifts[sKey];
+                        if (!sData) return;
+                        const branch = String(rec.branch || '').trim();
+                        const formDate = String(rec.date || '').trim();
+                        const vehicleType = String(rec.vehicleType || '').trim();
+                        const license = String(rec.license || '').trim();
+                        if (!branch || branch === '-' || !formDate || !vehicleType || vehicleType === '-' || !license || license === '-') return;
+                        const compKey = `${branch}|${formDate}|${license}|${sKey}`;
+                        const ts = String(sData.savedAt || '');
+                        const prev = map.get(compKey);
+                        if (!prev || ts >= prev.timestamp_server) {
+                            map.set(compKey, {
+                                branch,
+                                form_date: formDate,
+                                vehicle_type: vehicleType,
+                                license,
+                                shift: sKey,
+                                timestamp_server: ts
+                            });
+                        }
+                    });
+                } catch (e) {}
+            }
+            return Array.from(map.values());
+        }
+
+        function mergeDailyRecordsIndex_(remoteList) {
+            const map = new Map();
+            collectLocalDailyRecordsIndex_().forEach(r => {
+                map.set(`${r.branch}|${r.form_date}|${r.license}|${r.shift}`, r);
+            });
+            (Array.isArray(remoteList) ? remoteList : []).forEach(r => {
+                if (!r) return;
+                const branch = String(r.branch || '').trim();
+                const formDate = String(r.form_date || '').trim();
+                const vehicleType = String(r.vehicle_type || '').trim();
+                const license = String(r.license || '').trim();
+                const shift = String(r.shift || '').trim();
+                if (!branch || !formDate || !vehicleType || !license || !shift) return;
+                const compKey = `${branch}|${form_date}|${license}|${shift}`;
+                map.set(compKey, {
+                    branch,
+                    form_date: formDate,
+                    vehicle_type: vehicleType,
+                    license,
+                    shift,
+                    timestamp_server: String(r.timestamp_server || '')
+                });
+            });
+            dailyRecordsCache = Array.from(map.values());
+            try {
+                localStorage.setItem(DAILY_INDEX_CACHE_KEY, JSON.stringify(dailyRecordsCache));
+            } catch (e) {}
+            return dailyRecordsCache;
+        }
+
+        async function fetchDailyRecordsIndexFromCloud_() {
+            try {
+                const cached = localStorage.getItem(DAILY_INDEX_CACHE_KEY);
+                if (cached) mergeDailyRecordsIndex_(JSON.parse(cached));
+            } catch (e) {}
+            const cloudUrl = getCloudWebAppUrl();
+            if (!cloudUrl) {
+                mergeDailyRecordsIndex_([]);
+                return dailyRecordsCache;
+            }
+            try {
+                const url = new URL(cloudUrl);
+                url.searchParams.set('action', 'get_daily_index');
+                url.searchParams.set('_t', String(Date.now()));
+                const res = await fetch(url.toString(), { method: 'GET' });
+                if (!res.ok) return dailyRecordsCache;
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.records)) {
+                    mergeDailyRecordsIndex_(data.records);
+                }
+            } catch (err) {
+                console.warn('ไม่สามารถดึงดัชนี Daily_Records ได้:', err);
+            }
+            return dailyRecordsCache;
+        }
+
+        function touchCascadeOrder(field) {
+            cascadeSelectionOrder = cascadeSelectionOrder.filter(f => f !== field);
+            if (isCascadeFieldFilled(field)) {
+                cascadeSelectionOrder.push(field);
+            }
+        }
+
+        function filterRecordsByOrderedSelections_(records, orderList) {
+            let filtered = records.slice();
+            for (const field of orderList) {
+                if (!isCascadeFieldFilled(field)) continue;
+                const val = getCascadeFieldValue(field);
+                const next = filtered.filter(r => String(r[field] || '').trim() === val);
+                if (next.length > 0) {
+                    filtered = next;
+                }
+            }
+            return filtered;
+        }
+
+        function applyCascadingOptionsFromDailyRecords(changedField = null) {
+            if (isApplyingCascade) return;
+            isApplyingCascade = true;
+            try {
+                if (changedField) touchCascadeOrder(changedField);
+                const allRecords = dailyRecordsCache.length ? dailyRecordsCache : collectLocalDailyRecordsIndex_();
+                if (!allRecords.length) return;
+
+                const activeOrder = cascadeSelectionOrder.filter(f => isCascadeFieldFilled(f));
+                if (!activeOrder.length) return;
+
+                const matched = filterRecordsByOrderedSelections_(allRecords, activeOrder);
+                if (!matched.length) return;
+
+                const fieldSelectMap = {
+                    branch: { selId: 'input-branch', customId: 'custom-branch', baseOpts: appOptions.branches, placeholder: '-- เลือกสาขา กฟภ. --', customLabel: 'ระบุสาขาอื่นๆ...' },
+                    vehicle_type: { selId: 'input-vehicle-type', customId: 'custom-vehicle-type', baseOpts: appOptions.vehicleTypes, placeholder: '-- เลือกประเภทรถ --', customLabel: 'ระบุประเภทรถอื่นๆ...' },
+                    license: { selId: 'input-license', customId: 'custom-license', baseOpts: appOptions.licenses, placeholder: '-- เลือกหมายเลขทะเบียน --', customLabel: 'ระบุทะเบียนรถอื่นๆ...' }
+                };
+
+                ['branch', 'vehicle_type', 'license'].forEach(f => {
+                    if (activeOrder.includes(f)) return;
+                    const cfg = fieldSelectMap[f];
+                    const uniqueVals = Array.from(new Set(matched.map(r => String(r[f] || '').trim()).filter(Boolean)));
+                    if (!uniqueVals.length) return;
+                    const mergedOpts = Array.from(new Set([...uniqueVals, ...cfg.baseOpts]));
+                    populateSelect(cfg.selId, mergedOpts, cfg.placeholder, cfg.customLabel);
+                    if (uniqueVals.length === 1) {
+                        setFieldValue(cfg.selId, cfg.customId, uniqueVals[0]);
+                        touchCascadeOrder(f);
+                    }
+                });
+
+                if (!activeOrder.includes('form_date')) {
+                    const uniqueDates = Array.from(new Set(matched.map(r => String(r.form_date || '').trim()).filter(Boolean)));
+                    if (uniqueDates.length === 1) {
+                        const dateInp = document.getElementById('input-date');
+                        if (dateInp && dateInp.value !== uniqueDates[0]) {
+                            dateInp.value = uniqueDates[0];
+                            document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(uniqueDates[0])}`;
+                            touchCascadeOrder('form_date');
+                        }
+                    }
+                }
+
+                if (!activeOrder.includes('shift')) {
+                    const uniqueShifts = Array.from(new Set(matched.map(r => String(r.shift || '').trim()).filter(Boolean)));
+                    if (uniqueShifts.length === 1) {
+                        const shiftSel = document.getElementById('input-shift');
+                        if (shiftSel && shiftSel.value !== uniqueShifts[0]) {
+                            shiftSel.value = uniqueShifts[0];
+                            document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${uniqueShifts[0]}`;
+                            touchCascadeOrder('shift');
+                        }
+                    }
+                }
+            } finally {
+                isApplyingCascade = false;
+            }
+        }
+
+        function areAllFiveCascadeFieldsSelected() {
+            return CASCADE_FIELDS.every(f => isCascadeFieldFilled(f));
+        }
+
+        async function onFiveFieldCascadeChange(changedField) {
+            if (isApplyingCascade) return;
+            await fetchDailyRecordsIndexFromCloud_();
+            applyCascadingOptionsFromDailyRecords(changedField);
+            if (areAllFiveCascadeFieldsSelected()) {
+                await loadLatestDailyRecordWhenComplete();
+            } else {
+                const shiftNum = document.getElementById('input-shift').value;
+                document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${shiftNum}`;
+            }
+            recordHistory();
+        }
+
+        async function loadLatestDailyRecordWhenComplete() {
+            if (!areAllFiveCascadeFieldsSelected()) return;
+            const branchVal = getCascadeFieldValue('branch');
+            const dateVal = getCascadeFieldValue('form_date');
+            const vehicleVal = getCascadeFieldValue('vehicle_type');
+            const licenseVal = getCascadeFieldValue('license');
+            const shiftVal = getCascadeFieldValue('shift');
+
+            const cloudUrl = getCloudWebAppUrl();
+            if (!cloudUrl) return;
+
+            try {
+                const url = new URL(cloudUrl);
+                url.searchParams.set('action', 'get_day');
+                url.searchParams.set('branch', branchVal);
+                url.searchParams.set('date', dateVal);
+                url.searchParams.set('vehicle_type', vehicleVal);
+                url.searchParams.set('license', licenseVal);
+                url.searchParams.set('shift', shiftVal);
+                const res = await fetch(url.toString(), { method: 'GET' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data || !data.ok || !data.shifts) return;
+
+                const latestLocal = getDailyRecord();
+                const syncedRecord = mergeRemoteShiftsToRecord_(latestLocal, data.shifts, dateVal, licenseVal);
+                syncedRecord.branch = branchVal;
+                syncedRecord.vehicleType = vehicleVal;
+                syncedRecord.license = licenseVal;
+                localStorage.setItem(getRecordKey(dateVal, licenseVal), JSON.stringify(syncedRecord));
+
+                const sRow = data.shifts[shiftVal];
+                if (sRow) {
+                    if (sRow.manager) setFieldValue('input-manager', 'custom-manager', sRow.manager);
+                    if (sRow.sender) setFieldValue('input-sender', 'custom-sender', sRow.sender);
+                    if (sRow.receiver) setFieldValue('input-receiver', 'custom-receiver', sRow.receiver);
+                    setSignatureData('sender', sRow.sender_signature || sRow.senderSignature || null);
+                    setSignatureData('receiver', sRow.receiver_signature || sRow.receiverSignature || null);
+                    setSignatureData('manager', sRow.manager_signature || sRow.managerSignature || syncedRecord.managerSignature || null);
+                    MASTER_TOOLS = getActiveToolDataset(vehicleVal).slice();
+                    initToolsState(parseToolsFromSheetRow_(sRow, null));
+                    updateSection2HeaderAndFilterCounts();
+                    renderToolsList();
+                }
+                updateShiftPills(syncedRecord);
+                showToast(`ดึงข้อมูลล่าสุดช่วงที่ ${shiftVal} จาก Daily_Records แล้ว`);
+            } catch (err) {
+                console.warn('ดึงข้อมูลล่าสุดจาก Daily_Records ไม่สำเร็จ:', err);
+            }
+        }
         function parseToolsFromSheetRow_(rowObj, fallbackTools = null) {
             const tools = {};
             MASTER_TOOLS.forEach(t => {
@@ -2426,6 +2688,7 @@
                 const url = new URL(cloudUrl);
                 url.searchParams.set('action', 'get_day');
                 url.searchParams.set('date', dateVal);
+                url.searchParams.set('branch', getFieldValue('input-branch', 'custom-branch'));
                 if (licenseVal && licenseVal !== '-') {
                     url.searchParams.set('license', licenseVal);
                 }
