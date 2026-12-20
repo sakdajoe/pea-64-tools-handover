@@ -735,7 +735,10 @@
                             <i data-lucide="calendar" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>ประจำวันที่</span>
                         </label>
-                        <input type="date" id="input-date" onchange="handleDateChange(); onFiveFieldCascadeChange('form_date');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2 text-sm font-medium focus:outline-none">
+                        <select id="input-date" onchange="handleDateChange(); onFiveFieldCascadeChange('form_date');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                            <option value="">-- เลือกประจำวันที่ --</option>
+                        </select>
+                        <input type="date" id="custom-date" onchange="onCustomDateInputChange();" class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                         <p id="thai-date-preview" class="text-[11px] text-pea-purple mt-1 font-semibold"></p>
                     </div>
 
@@ -767,7 +770,8 @@
                             <i data-lucide="timer" class="w-3.5 h-3.5 text-pea-gold"></i>
                             <span>ช่วงเวลาเข้าเวร (Shift)</span>
                         </label>
-                        <select id="input-shift" onchange="onShiftChange(); onFiveFieldCascadeChange('shift');" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
+                        <select id="input-shift" onchange="onShiftChange(false, false); onFiveFieldCascadeChange('shift');" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
+                            <option value="">-- เลือกช่วงเวลาเข้าเวร (Shift) --</option>
                             <option value="1">ช่วงที่ 1 เวลา 00.30 - 08.30 น.</option>
                             <option value="2">ช่วงที่ 2 เวลา 08.30 - 16.30 น.</option>
                             <option value="3">ช่วงที่ 3 เวลา 16.30 - 00.30 น.</option>
@@ -1928,21 +1932,90 @@
             }
         }
 
-        function handleDateChange() {
-            applyMaxDateConstraint();
-            const dateInp = document.getElementById('input-date');
+        function getSelectedDateValue() {
+            const sel = document.getElementById('input-date');
+            if (!sel || !sel.value) return '';
+            if (sel.value === '__CUSTOM__') {
+                return (document.getElementById('custom-date')?.value || '').trim();
+            }
+            return sel.value.trim();
+        }
+
+        function onCustomDateInputChange() {
+            const customDate = document.getElementById('custom-date');
+            if (!customDate) return;
             const todayStr = getTodayISO();
-            resetHeaderSelectionsToBlank(true);
-            if (dateInp.value && dateInp.value > todayStr) {
-                dateInp.value = '';
+            if (customDate.value && customDate.value > todayStr) {
+                customDate.value = '';
                 document.getElementById('thai-date-preview').textContent = 'วันที่: -';
                 showToast('ไม่สามารถเลือกวันที่ล่วงหน้า (อนาคต) ที่ยังไม่ถึงวันปัจจุบันได้', 'warning');
-                updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
-                onShiftChange(false, false);
-                recordHistory();
                 return;
             }
-            loadDayData(false, true);
+            document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(customDate.value)}`;
+            onFiveFieldCascadeChange('form_date');
+        }
+
+        function populateDateSelect(dateList = []) {
+            const sel = document.getElementById('input-date');
+            if (!sel) return;
+            const currentVal = sel.value;
+            const uniqueDates = Array.from(new Set(
+                (Array.isArray(dateList) ? dateList : [])
+                    .map(d => String(d || '').trim())
+                    .filter(Boolean)
+            )).sort((a, b) => b.localeCompare(a));
+
+            sel.innerHTML = '';
+            const emptyOpt = document.createElement('option');
+            emptyOpt.value = '';
+            emptyOpt.textContent = '-- เลือกประจำวันที่ --';
+            sel.appendChild(emptyOpt);
+
+            uniqueDates.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = d;
+                sel.appendChild(opt);
+            });
+
+            const customOpt = document.createElement('option');
+            customOpt.value = '__CUSTOM__';
+            customOpt.textContent = '+ ระบุวันที่อื่นๆ...';
+            sel.appendChild(customOpt);
+
+            if (currentVal && (currentVal === '' || uniqueDates.includes(currentVal) || currentVal === '__CUSTOM__')) {
+                sel.value = currentVal;
+            } else {
+                sel.value = '';
+            }
+        }
+
+        function handleDateChange() {
+            applyMaxDateConstraint();
+            const sel = document.getElementById('input-date');
+            const customInp = document.getElementById('custom-date');
+            const todayStr = getTodayISO();
+
+            if (sel && sel.value === '__CUSTOM__') {
+                if (customInp) {
+                    customInp.max = todayStr;
+                    customInp.classList.remove('hidden');
+                    customInp.focus();
+                }
+                document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(customInp ? customInp.value : '')}`;
+                return;
+            } else if (customInp) {
+                customInp.classList.add('hidden');
+            }
+
+            const dateVal = getSelectedDateValue();
+            if (dateVal && dateVal > todayStr) {
+                sel.value = '';
+                document.getElementById('thai-date-preview').textContent = 'วันที่: -';
+                showToast('ไม่สามารถเลือกวันที่ล่วงหน้า (อนาคต) ที่ยังไม่ถึงวันปัจจุบันได้', 'warning');
+                return;
+            }
+            document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(dateVal)}`;
         }
 
         function formatThaiDate(dateStr) {
@@ -2022,11 +2095,17 @@
         }
 
         function clearSection1Fields() {
+            cascadeSelectionOrder = [];
             resetHeaderSelectionsToBlank(false);
             const dateInp = document.getElementById('input-date');
             if (dateInp) dateInp.value = '';
+            const customDate = document.getElementById('custom-date');
+            if (customDate) { customDate.value = ''; customDate.classList.add('hidden'); }
+            const shiftSel = document.getElementById('input-shift');
+            if (shiftSel) shiftSel.value = '';
             const previewEl = document.getElementById('thai-date-preview');
             if (previewEl) previewEl.textContent = 'วันที่: -';
+            applyCascadingOptionsFromDailyRecords(null);
             updateShiftPills({ shifts: { 1: null, 2: null, 3: null } });
             recordHistory();
             showToast("ล้างข้อมูลในข้อ 1 ทั้งหมดแล้ว");
@@ -2264,9 +2343,45 @@
         let dailyRecordsCache = [];
         let isApplyingCascade = false;
 
+        const SHIFT_LABELS = {
+            '1': 'ช่วงที่ 1 เวลา 00.30 - 08.30 น.',
+            '2': 'ช่วงที่ 2 เวลา 08.30 - 16.30 น.',
+            '3': 'ช่วงที่ 3 เวลา 16.30 - 00.30 น.'
+        };
+
+        function populateShiftSelect(shiftList = ['1', '2', '3']) {
+            const sel = document.getElementById('input-shift');
+            if (!sel) return;
+            const currentVal = sel.value;
+            const uniqueShifts = Array.from(new Set(
+                (Array.isArray(shiftList) ? shiftList : ['1', '2', '3'])
+                    .map(s => String(s || '').trim())
+                    .filter(s => ['1', '2', '3'].includes(s))
+            )).sort();
+
+            sel.innerHTML = '';
+            const emptyOpt = document.createElement('option');
+            emptyOpt.value = '';
+            emptyOpt.textContent = '-- เลือกช่วงเวลาเข้าเวร (Shift) --';
+            sel.appendChild(emptyOpt);
+
+            uniqueShifts.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s;
+                opt.textContent = SHIFT_LABELS[s] || `ช่วงที่ ${s}`;
+                sel.appendChild(opt);
+            });
+
+            if (currentVal && uniqueShifts.includes(currentVal)) {
+                sel.value = currentVal;
+            } else {
+                sel.value = '';
+            }
+        }
+
         function getCascadeFieldValue(field) {
             if (field === 'branch') return getFieldValue('input-branch', 'custom-branch');
-            if (field === 'form_date') return (document.getElementById('input-date')?.value || '').trim();
+            if (field === 'form_date') return getSelectedDateValue();
             if (field === 'vehicle_type') return getFieldValue('input-vehicle-type', 'custom-vehicle-type');
             if (field === 'license') return getFieldValue('input-license', 'custom-license');
             if (field === 'shift') return String(document.getElementById('input-shift')?.value || '').trim();
@@ -2398,52 +2513,41 @@
                 if (!allRecords.length) return;
 
                 const activeOrder = cascadeSelectionOrder.filter(f => isCascadeFieldFilled(f));
-                if (!activeOrder.length) return;
+                if (!activeOrder.length) {
+                    // เมื่อยังไม่เลือกอะไร ให้แสดงตัวเลือกเริ่มต้นทั้งหมด + วันที่ทั้งหมดที่มีในชีต
+                    populateSelect('input-branch', appOptions.branches, '-- เลือกสาขา กฟภ. --', 'ระบุสาขาอื่นๆ...');
+                    populateSelect('input-vehicle-type', appOptions.vehicleTypes, '-- เลือกประเภทรถ --', 'ระบุประเภทรถอื่นๆ...');
+                    populateSelect('input-license', appOptions.licenses, '-- เลือกหมายเลขทะเบียน --', 'ระบุทะเบียนรถอื่นๆ...');
+                    populateDateSelect(allRecords.map(r => r.form_date));
+                    populateShiftSelect(['1', '2', '3']);
+                    return;
+                }
 
                 const matched = filterRecordsByOrderedSelections_(allRecords, activeOrder);
                 if (!matched.length) return;
 
                 const fieldSelectMap = {
-                    branch: { selId: 'input-branch', customId: 'custom-branch', baseOpts: appOptions.branches, placeholder: '-- เลือกสาขา กฟภ. --', customLabel: 'ระบุสาขาอื่นๆ...' },
-                    vehicle_type: { selId: 'input-vehicle-type', customId: 'custom-vehicle-type', baseOpts: appOptions.vehicleTypes, placeholder: '-- เลือกประเภทรถ --', customLabel: 'ระบุประเภทรถอื่นๆ...' },
-                    license: { selId: 'input-license', customId: 'custom-license', baseOpts: appOptions.licenses, placeholder: '-- เลือกหมายเลขทะเบียน --', customLabel: 'ระบุทะเบียนรถอื่นๆ...' }
+                    branch: { selId: 'input-branch', customId: 'custom-branch', placeholder: '-- เลือกสาขา กฟภ. --', customLabel: 'ระบุสาขาอื่นๆ...' },
+                    vehicle_type: { selId: 'input-vehicle-type', customId: 'custom-vehicle-type', placeholder: '-- เลือกประเภทรถ --', customLabel: 'ระบุประเภทรถอื่นๆ...' },
+                    license: { selId: 'input-license', customId: 'custom-license', placeholder: '-- เลือกหมายเลขทะเบียน --', customLabel: 'ระบุทะเบียนรถอื่นๆ...' }
                 };
 
+                // คัดกรองเฉพาะค่าที่มีจริงในแถวที่ตรงกับลำดับที่เลือกมาก่อนหน้าเท่านั้น
                 ['branch', 'vehicle_type', 'license'].forEach(f => {
                     if (activeOrder.includes(f)) return;
                     const cfg = fieldSelectMap[f];
                     const uniqueVals = Array.from(new Set(matched.map(r => String(r[f] || '').trim()).filter(Boolean)));
-                    if (!uniqueVals.length) return;
-                    const mergedOpts = Array.from(new Set([...uniqueVals, ...cfg.baseOpts]));
-                    populateSelect(cfg.selId, mergedOpts, cfg.placeholder, cfg.customLabel);
-                    if (uniqueVals.length === 1) {
-                        setFieldValue(cfg.selId, cfg.customId, uniqueVals[0]);
-                        touchCascadeOrder(f);
-                    }
+                    populateSelect(cfg.selId, uniqueVals, cfg.placeholder, cfg.customLabel);
                 });
 
                 if (!activeOrder.includes('form_date')) {
                     const uniqueDates = Array.from(new Set(matched.map(r => String(r.form_date || '').trim()).filter(Boolean)));
-                    if (uniqueDates.length === 1) {
-                        const dateInp = document.getElementById('input-date');
-                        if (dateInp && dateInp.value !== uniqueDates[0]) {
-                            dateInp.value = uniqueDates[0];
-                            document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(uniqueDates[0])}`;
-                            touchCascadeOrder('form_date');
-                        }
-                    }
+                    populateDateSelect(uniqueDates);
                 }
 
                 if (!activeOrder.includes('shift')) {
                     const uniqueShifts = Array.from(new Set(matched.map(r => String(r.shift || '').trim()).filter(Boolean)));
-                    if (uniqueShifts.length === 1) {
-                        const shiftSel = document.getElementById('input-shift');
-                        if (shiftSel && shiftSel.value !== uniqueShifts[0]) {
-                            shiftSel.value = uniqueShifts[0];
-                            document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${uniqueShifts[0]}`;
-                            touchCascadeOrder('shift');
-                        }
-                    }
+                    populateShiftSelect(uniqueShifts);
                 }
             } finally {
                 isApplyingCascade = false;
@@ -2783,8 +2887,12 @@
         }
 
         function quickSelectShift(shiftNum) {
-            document.getElementById('input-shift').value = shiftNum;
-            onShiftChange(true, true);
+            const shiftSel = document.getElementById('input-shift');
+            if (shiftSel) {
+                shiftSel.value = String(shiftNum);
+            }
+            onShiftChange(false, false);
+            onFiveFieldCascadeChange('shift');
         }
 
         function onShiftChange(shouldRecord = true, resetHeaderFields = true) {
