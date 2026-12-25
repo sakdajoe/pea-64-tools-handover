@@ -803,7 +803,7 @@
                             <i data-lucide="building-2" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>การไฟฟ้าส่วนภูมิภาค (สาขา)</span>
                         </label>
-                        <select id="input-branch" onchange="handleCustomSelect('branch'); onFiveFieldCascadeChange('branch');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-branch" onchange="handleCustomSelect('branch');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-branch" placeholder="พิมพ์ชื่อสาขา กฟภ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -830,7 +830,7 @@
                             <i data-lucide="truck" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>ประจำรถ</span>
                         </label>
-                        <select id="input-vehicle-type" onchange="handleCustomSelect('vehicle-type'); onFiveFieldCascadeChange('vehicle_type');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-vehicle-type" onchange="handleCustomSelect('vehicle-type');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-vehicle-type" placeholder="ระบุประเภทรถ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -841,7 +841,7 @@
                             <i data-lucide="hash" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>หมายเลขทะเบียน</span>
                         </label>
-                        <select id="input-license" onchange="handleCustomSelect('license'); onFiveFieldCascadeChange('license');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-license" onchange="handleCustomSelect('license');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-license" onchange="loadDayData()" placeholder="ระบุหมายเลขทะเบียน..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -852,7 +852,7 @@
                             <i data-lucide="timer" class="w-3.5 h-3.5 text-pea-gold"></i>
                             <span>ช่วงเวลาเข้าเวร (Shift)</span>
                         </label>
-                        <select id="input-shift" onchange="onShiftChange(false, false); onFiveFieldCascadeChange('shift');" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
+                        <select id="input-shift" onchange="onShiftChange(false, false);" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
                             <option value="">-- เลือกช่วงเวลาเข้าเวร (Shift) --</option>
                             <option value="1">ช่วงที่ 1 เวลา 00.30 - 08.30 น.</option>
                             <option value="2">ช่วงที่ 2 เวลา 08.30 - 16.30 น.</option>
@@ -1097,6 +1097,78 @@
             </div>
         </section>
 
+        
+        <!-- ================= TAB 1.5: SEARCH & FETCH FROM GOOGLE SHEET ================= -->
+        <section id="tab-search" class="hidden space-y-4">
+            <div class="bg-gradient-to-br from-[#24011D] via-[#74045F] to-[#9E0B83] rounded-3xl p-4 sm:p-5 shadow-pea-lg text-white relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-pea-goldBright/30 blur-xl pointer-events-none"></div>
+                <div class="flex items-center justify-between gap-2 relative">
+                    <div>
+                        <h2 class="text-base font-extrabold flex items-center gap-2">
+                            <i data-lucide="database-zap" class="w-5 h-5 text-[#F8CE62] shrink-0"></i>
+                            ดึงข้อมูลที่บันทึกใน Google Sheet
+                        </h2>
+                        <p class="text-xs text-fuchsia-100/90 mt-1">ค้นหาข้อมูลย้อนหลังจาก Daily_Records และประวัติการบันทึก (History)</p>
+                    </div>
+                    <button type="button" onclick="refreshSearchIndexFromCloud()" class="text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-2 rounded-xl border border-[#F8CE62]/50 flex items-center gap-1.5 whitespace-nowrap shrink-0 transition active:scale-95">
+                        <i id="search-refresh-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#F8CE62]"></i>
+                        <span>อัปเดตรายการ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Card -->
+            <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between border-b border-pea-soft/70 pb-2.5">
+                    <h3 class="text-sm font-bold text-pea-dark flex items-center gap-2">
+                        <i data-lucide="filter" class="w-4 h-4 text-pea-purple"></i>
+                        เงื่อนไขการค้นหาข้อมูล (เว้นว่างเพื่อดูทั้งหมด)
+                    </h3>
+                    <button type="button" onclick="clearSearchFilters()" class="text-xs text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-semibold transition">
+                        ล้างตัวกรอง
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">การไฟฟ้าส่วนภูมิภาค (สาขา)</label>
+                        <select id="search-branch" onchange="renderSearchResultsList()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
+                            <option value="">-- ทุกสาขา --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">ประจำวันที่</label>
+                        <input type="date" id="search-date" onchange="renderSearchResultsList()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">ประเภทรถ</label>
+                        <select id="search-vehicle" onchange="renderSearchResultsList()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
+                            <option value="">-- ทุกประเภทรถ --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">หมายเลขทะเบียน</label>
+                        <select id="search-license" onchange="renderSearchResultsList()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
+                            <option value="">-- ทุกทะเบียน --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results List -->
+            <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-pea-dark">รายการที่พบในฐานข้อมูล</h3>
+                    <span id="search-result-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pea-light text-pea-purple border border-pea-soft">0 รายการ</span>
+                </div>
+                <div id="search-results-container" class="space-y-2.5">
+                    <div class="text-center py-8 text-xs text-gray-400 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                        กำลังเตรียมข้อมูล... กดปุ่ม "อัปเดตรายการ" เพื่อดึงข้อมูลล่าสุดจาก Google Sheet
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ================= TAB 2: REPORT PREVIEW & EXPORT ================= -->
         <section id="tab-report" class="hidden space-y-4">
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3.5 no-print">
@@ -1338,19 +1410,23 @@
     </main>
 
     <!-- Floating Glass Bottom Navigation Bar -->
-    <nav class="fixed bottom-3 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-lg bg-white/92 backdrop-blur-xl border border-pea-gold/30 rounded-2xl z-40 shadow-float no-print px-1.5 py-1.5">
-        <div class="grid grid-cols-3 gap-1">
+    <nav class="fixed bottom-3 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-xl bg-white/92 backdrop-blur-xl border border-pea-gold/30 rounded-2xl z-40 shadow-float no-print px-1.5 py-1.5">
+        <div class="grid grid-cols-4 gap-1">
             <button type="button" onclick="switchTab('form')" id="nav-form" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-gradient-to-r from-pea-purple to-pea-purpleMid text-white font-bold shadow-sm transition whitespace-nowrap">
                 <i data-lucide="clipboard-check" class="w-4 h-4 text-[#F8CE62]"></i>
-                <span class="text-[11px] mt-0.5">กรอกข้อมูล</span>
+                <span class="text-[10px] sm:text-[11px] mt-0.5">บันทึกข้อมูล</span>
+            </button>
+            <button type="button" onclick="switchTab('search')" id="nav-search" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl text-gray-600 hover:bg-pea-light/70 hover:text-pea-purple font-medium transition whitespace-nowrap">
+                <i data-lucide="database-zap" class="w-4 h-4"></i>
+                <span class="text-[10px] sm:text-[11px] mt-0.5">ดึงข้อมูล</span>
             </button>
             <button type="button" onclick="switchTab('report')" id="nav-report" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl text-gray-600 hover:bg-pea-light/70 hover:text-pea-purple font-medium transition whitespace-nowrap">
                 <i data-lucide="file-output" class="w-4 h-4"></i>
-                <span class="text-[11px] mt-0.5">รายงาน / ส่งออก</span>
+                <span class="text-[10px] sm:text-[11px] mt-0.5">รายงาน/ส่งออก</span>
             </button>
             <button type="button" onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl text-gray-600 hover:bg-pea-light/70 hover:text-pea-purple font-medium transition whitespace-nowrap">
                 <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-                <span class="text-[11px] mt-0.5">ตั้งค่าตัวเลือก</span>
+                <span class="text-[10px] sm:text-[11px] mt-0.5">ตั้งค่า</span>
             </button>
         </div>
     </nav>
@@ -2030,7 +2106,7 @@
                 return;
             }
             document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(customDate.value)}`;
-            onFiveFieldCascadeChange('form_date');
+            loadDayData(false, true);
         }
 
         let datePickerInstance = null;
@@ -2041,22 +2117,12 @@
             if (!inp || typeof flatpickr !== 'function') return;
 
             const todayStr = getTodayISO();
-            const hasFilter = Array.isArray(enabledDates);
-            const cleanDates = hasFilter
-                ? Array.from(new Set(enabledDates.map(d => String(d || '').trim()).filter(Boolean)))
-                : null;
-
-            allowedRecordDatesSet = new Set(cleanDates || []);
+            // แท็บ "บันทึกข้อมูล": เลือกได้ทุกวันที่ ยกเว้นวันที่ในอนาคต (maxDate = วันนี้)
+            allowedRecordDatesSet = new Set();
 
             const hintEl = document.getElementById('date-filter-hint');
             if (hintEl) {
-                if (!hasFilter) {
-                    hintEl.textContent = '';
-                } else if (cleanDates.length === 0) {
-                    hintEl.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่มีการบันทึกตามเงื่อนไขที่เลือกใน Daily_Records</span>';
-                } else {
-                    hintEl.innerHTML = `<span class="text-pea-purple font-medium">พบ ${cleanDates.length} วันที่มีการบันทึกในเดือนปัจจุบัน (ตัวสีม่วง = เลือกได้ / ตัวสีเทา = ไม่เคยบันทึก)</span>`;
-                }
+                hintEl.innerHTML = '<span class="text-pea-purple font-medium">เลือกได้ทุกวันที่ ยกเว้นวันที่ในอนาคต (ยังไม่ถึงวันปัจจุบัน)</span>';
             }
 
             const config = {
@@ -2066,42 +2132,16 @@
                 disableMobile: true,
                 allowInput: false,
                 clickOpens: true,
-                onDayCreate: function(dObj, dStr, fp, dayElem) {
-                    if (!dayElem || !dayElem.dateObj) return;
-                    const yyyy = dayElem.dateObj.getFullYear();
-                    const mm = String(dayElem.dateObj.getMonth() + 1).padStart(2, '0');
-                    const dd = String(dayElem.dateObj.getDate()).padStart(2, '0');
-                    const iso = `${yyyy}-${mm}-${dd}`;
-                    if (allowedRecordDatesSet.has(iso)) {
-                        dayElem.classList.add('has-record');
-                    }
-                },
                 onChange: function(selectedDates, dateStr) {
                     if (inp) inp.value = dateStr || '';
                     handleDateChange();
-                    onFiveFieldCascadeChange('form_date');
+                    loadDayData(false, true);
                 }
             };
 
-            if (hasFilter) {
-                config.enable = cleanDates.length > 0 ? cleanDates : [function() { return false; }];
-            }
-
             if (datePickerInstance) {
                 datePickerInstance.set('maxDate', todayStr);
-                if (hasFilter) {
-                    datePickerInstance.set('enable', config.enable);
-                } else {
-                    datePickerInstance.set('enable', [function(date) { return true; }]);
-                }
-                // ถ้าวันที่ที่เคยเลือกไว้ไม่อยู่ในรายการที่อนุญาต ให้ล้างค่าออก
-                const curVal = inp.value;
-                if (hasFilter && curVal && !allowedRecordDatesSet.has(curVal)) {
-                    datePickerInstance.clear(false);
-                    inp.value = '';
-                    const previewEl = document.getElementById('thai-date-preview');
-                    if (previewEl) previewEl.textContent = 'วันที่: -';
-                }
+                datePickerInstance.set('enable', [function(date) { return true; }]);
                 datePickerInstance.redraw();
             } else {
                 datePickerInstance = flatpickr(inp, config);
@@ -2658,7 +2698,7 @@
                     populateSelect('input-branch', appOptions.branches, '-- เลือกสาขา กฟภ. --', 'ระบุสาขาอื่นๆ...');
                     populateSelect('input-vehicle-type', appOptions.vehicleTypes, '-- เลือกประเภทรถ --', 'ระบุประเภทรถอื่นๆ...');
                     populateSelect('input-license', appOptions.licenses, '-- เลือกหมายเลขทะเบียน --', 'ระบุทะเบียนรถอื่นๆ...');
-                    populateDateSelect(allRecords.map(r => r.form_date));
+                    initOrUpdateDatePicker(null);
                     populateShiftSelect(['1', '2', '3']);
                     return;
                 }
@@ -2681,8 +2721,7 @@
                 });
 
                 if (!activeOrder.includes('form_date')) {
-                    const uniqueDates = Array.from(new Set(matched.map(r => String(r.form_date || '').trim()).filter(Boolean)));
-                    populateDateSelect(uniqueDates);
+                    initOrUpdateDatePicker(null);
                 }
 
                 if (!activeOrder.includes('shift')) {
@@ -3033,7 +3072,7 @@
                 shiftSel.value = String(shiftNum);
             }
             onShiftChange(false, false);
-            onFiveFieldCascadeChange('shift');
+            recordHistory();
         }
 
         function onShiftChange(shouldRecord = true, resetHeaderFields = true) {
@@ -4291,6 +4330,136 @@ xmlns="http://www.w3.org/TR/REC-html40">
     </tr>
   </table>
 </div>
+
+<script id="pea-patch-v2">
+(function () {
+  function escHtml(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Guard saveCurrentShift against empty shiftNum
+  if (typeof window.saveCurrentShift === 'function' && !window.saveCurrentShift._patchedV2) {
+    const origSave = window.saveCurrentShift;
+    window.saveCurrentShift = function () {
+      const shiftEl = document.getElementById('input-shift');
+      const shiftNum = shiftEl ? String(shiftEl.value || '').trim() : '';
+      if (!shiftNum || !['1', '2', '3'].includes(shiftNum)) {
+        if (typeof window.showToast === 'function') {
+          window.showToast('กรุณาเลือกช่วงเวลาผลัด (1, 2 หรือ 3) ก่อนบันทึก', 'warning');
+        }
+        return;
+      }
+      return origSave.apply(this, arguments);
+    };
+    window.saveCurrentShift._patchedV2 = true;
+  }
+
+  // Escape header fields in buildOfficialReportHTML
+  if (typeof window.buildOfficialReportHTML === 'function' && !window.buildOfficialReportHTML._patchedV2) {
+    const origBuild = window.buildOfficialReportHTML;
+    window.buildOfficialReportHTML = function () {
+      let out = origBuild.apply(this, arguments);
+      if (typeof out === 'string' && typeof window.xmlEscape === 'function') {
+        const ids = ['input-branch', 'input-vehicle-type', 'input-license', 'input-manager'];
+        ids.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && el.value) {
+            const raw = el.value;
+            const safe = window.xmlEscape(raw);
+            if (raw !== safe) {
+              out = out.split('>' + raw + '<').join('>' + safe + '<');
+            }
+          }
+        });
+      }
+      return out;
+    };
+    window.buildOfficialReportHTML._patchedV2 = true;
+  }
+
+  // Event delegation for search results & saved signatures
+  document.addEventListener('click', function (e) {
+    const searchBtn = e.target.closest('[data-search-load]');
+    if (searchBtn && typeof window.loadRecordFromSearchToForm === 'function') {
+      e.preventDefault();
+      window.loadRecordFromSearchToForm(
+        searchBtn.getAttribute('data-branch') || '',
+        searchBtn.getAttribute('data-date') || '',
+        searchBtn.getAttribute('data-license') || '',
+        searchBtn.getAttribute('data-vehicle-type') || ''
+      );
+      return;
+    }
+
+    const sigOpen = e.target.closest('[data-sig-open]');
+    if (sigOpen && typeof window.openSignatureVaultModal === 'function') {
+      e.preventDefault();
+      window.openSignatureVaultModal(sigOpen.getAttribute('data-sig-name') || '');
+      return;
+    }
+
+    const sigDel = e.target.closest('[data-sig-del]');
+    if (sigDel && typeof window.deleteVaultSignatureByName === 'function') {
+      e.preventDefault();
+      window.deleteVaultSignatureByName(sigDel.getAttribute('data-sig-name') || '');
+    }
+  });
+
+  // Upgrade rendered buttons in search list and signature vault list to use data-*
+  function upgradeLists() {
+    document.querySelectorAll('[onclick*="loadRecordFromSearchToForm"]').forEach(function (el) {
+      const raw = el.getAttribute('onclick') || '';
+      const m = raw.match(/loadRecordFromSearchToForm\((.*)\)/);
+      if (!m) return;
+      try {
+        const args = Function('return [' + m[1] + ']')();
+        el.removeAttribute('onclick');
+        el.setAttribute('data-search-load', '1');
+        el.setAttribute('data-branch', args[0] || '');
+        el.setAttribute('data-date', args[1] || '');
+        el.setAttribute('data-license', args[2] || '');
+        el.setAttribute('data-vehicle-type', args[3] || '');
+      } catch (_) {}
+    });
+
+    document.querySelectorAll('[onclick*="openSignatureVaultModal"]').forEach(function (el) {
+      const raw = el.getAttribute('onclick') || '';
+      const m = raw.match(/openSignatureVaultModal\((.*)\)/);
+      if (!m) return;
+      try {
+        const args = Function('return [' + m[1] + ']')();
+        el.removeAttribute('onclick');
+        el.setAttribute('data-sig-open', '1');
+        el.setAttribute('data-sig-name', args[0] || '');
+      } catch (_) {}
+    });
+
+    document.querySelectorAll('[onclick*="deleteVaultSignatureByName"]').forEach(function (el) {
+      const raw = el.getAttribute('onclick') || '';
+      const m = raw.match(/deleteVaultSignatureByName\((.*)\)/);
+      if (!m) return;
+      try {
+        const args = Function('return [' + m[1] + ']')();
+        el.removeAttribute('onclick');
+        el.setAttribute('data-sig-del', '1');
+        el.setAttribute('data-sig-name', args[0] || '');
+      } catch (_) {}
+    });
+  }
+
+  const obs = new MutationObserver(upgradeLists);
+  window.addEventListener('DOMContentLoaded', function () {
+    upgradeLists();
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+
 </body>
 </html>`;
 
@@ -5673,6 +5842,596 @@ const OPTION_INPUT_MAP = [
             closeValidationModal(false);
             setTimeout(() => focusTargetElement(targetId), 120);
         }
+
+        // ==========================================
+        // 10. SEPARATED FETCH & SEARCH MODULE
+        // ==========================================
+        function populateSearchFilterDropdowns() {
+            const fill = (id, items, label) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const cur = el.value;
+                el.innerHTML = `<option value="">-- ${label} --</option>` +
+                    Array.from(new Set(items.filter(Boolean))).map(v => `<option value="${xmlEscape(v)}">${xmlEscape(v)}</option>`).join('');
+                if (cur) el.value = cur;
+            };
+            const recs = dailyRecordsCache || [];
+            fill('search-branch', [...(appOptions.branches || []), ...recs.map(r => r.branch)], 'ทุกสาขา');
+            fill('search-vehicle', [...(appOptions.vehicleTypes || []), ...recs.map(r => r.vehicle_type)], 'ทุกประเภทรถ');
+            fill('search-license', [...(appOptions.licenses || []), ...recs.map(r => r.license)], 'ทุกทะเบียน');
+        }
+
+        function clearSearchFilters() {
+            ['search-branch', 'search-date', 'search-vehicle', 'search-license'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            renderSearchResultsList();
+        }
+
+        async function refreshSearchIndexFromCloud() {
+            const icon = document.getElementById('search-refresh-icon');
+            if (icon) icon.classList.add('animate-spin');
+            try {
+                await fetchDailyRecordsIndexFromCloud_();
+                populateSearchFilterDropdowns();
+                renderSearchResultsList();
+                showToast('อัปเดตรายการจาก Google Sheet แล้ว');
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
+            }
+        }
+
+        function renderSearchResultsList() {
+            const container = document.getElementById('search-results-container');
+            const countBadge = document.getElementById('search-result-count');
+            if (!container) return;
+
+            const fBranch = (document.getElementById('search-branch')?.value || '').trim();
+            const fDate = (document.getElementById('search-date')?.value || '').trim();
+            const fVehicle = (document.getElementById('search-vehicle')?.value || '').trim();
+            const fLicense = (document.getElementById('search-license')?.value || '').trim();
+
+            const list = (dailyRecordsCache || []).filter(r => {
+                if (fBranch && r.branch !== fBranch) return false;
+                if (fDate && r.form_date !== fDate) return false;
+                if (fVehicle && r.vehicle_type !== fVehicle) return false;
+                if (fLicense && r.license !== fLicense) return false;
+                return true;
+            });
+
+            // จัดกลุ่มตาม สาขา + วันที่ + ทะเบียน เพื่อแสดงรวมเป็น 1 การ์ดต่อวัน
+            const grouped = new Map();
+            list.forEach(r => {
+                const key = `${r.branch}|${r.form_date}|${r.license}`;
+                if (!grouped.has(key)) {
+                    grouped.set(key, {
+                        branch: r.branch,
+                        form_date: r.form_date,
+                        vehicle_type: r.vehicle_type,
+                        license: r.license,
+                        shifts: new Set(),
+                        latestTs: r.timestamp_server || ''
+                    });
+                }
+                const g = grouped.get(key);
+                if (r.shift) g.shifts.add(String(r.shift));
+                if ((r.timestamp_server || '') > g.latestTs) g.latestTs = r.timestamp_server;
+            });
+
+            const rows = Array.from(grouped.values()).sort((a, b) => b.form_date.localeCompare(a.form_date));
+            if (countBadge) countBadge.textContent = `${rows.length} รายการ`;
+
+            if (rows.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-xs text-gray-500 bg-gray-50 rounded-2xl border border-dashed border-gray-200">ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา</div>`;
+                return;
+            }
+
+            container.innerHTML = rows.map(item => {
+                const shiftBadges = ['1', '2', '3'].map(s => {
+                    const has = item.shifts.has(s);
+                    return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${has ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-400 border border-gray-200'}">ช่วง ${s}${has ? ' ✓' : ''}</span>`;
+                }).join(' ');
+
+                return `
+                    <div class="rounded-2xl border border-pea-soft bg-gradient-to-r from-white to-pea-light/30 p-3.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs sm:text-sm font-extrabold text-pea-dark">${xmlEscape(formatThaiDate(item.form_date))}</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-pea-goldLight text-pea-goldDark border border-pea-gold/40">${xmlEscape(item.license || '-')}</span>
+                            </div>
+                            <div class="text-xs text-gray-600 truncate">${xmlEscape(item.branch)} • ${xmlEscape(item.vehicle_type)}</div>
+                            <div class="flex flex-wrap items-center gap-1 pt-0.5">${shiftBadges}</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="loadRecordFromSearchToForm('${xmlEscape(item.branch)}', '${xmlEscape(item.form_date)}', '${xmlEscape(item.vehicle_type)}', '${xmlEscape(item.license)}', 'form')" class="bg-pea-purple hover:bg-pea-dark text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#F8CE62]"></i>
+                                <span>ดึงเข้าฟอร์มแก้ไข</span>
+                            </button>
+                            <button type="button" onclick="loadRecordFromSearchToForm('${xmlEscape(item.branch)}', '${xmlEscape(item.form_date)}', '${xmlEscape(item.vehicle_type)}', '${xmlEscape(item.license)}', 'report')" class="bg-white hover:bg-pea-light text-pea-purple border border-pea-purple/30 text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1 transition active:scale-95 whitespace-nowrap">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                <span>ดูรายงาน</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        async function loadRecordFromSearchToForm(branch, formDate, vehicleType, license, targetTab = 'form') {
+            setFieldValue('input-branch', 'custom-branch', branch);
+            setFieldValue('input-vehicle-type', 'custom-vehicle-type', vehicleType);
+            setFieldValue('input-license', 'custom-license', license);
+            document.getElementById('input-date').value = formDate;
+            document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(formDate)}`;
+
+            // ปลดล็อกปฏิทินในหน้าฟอร์มให้แสดงวันที่เลือกได้
+            if (datePickerInstance) {
+                datePickerInstance.set('enable', [() => true]);
+                datePickerInstance.setDate(formDate, false);
+            }
+
+            await loadDayData(true, true);
+            switchTab(targetTab);
+        }
+
+        // แก้ไข switchTab เดิมให้รองรับ 'search'
+        switchTab = function(tabName) {
+            ['form', 'search', 'report', 'settings'].forEach(t => {
+                const sec = document.getElementById(`tab-${t}`);
+                if (sec) sec.classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${t}`);
+                if (navBtn) {
+                    navBtn.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl text-gray-600 hover:bg-pea-light/70 hover:text-pea-purple font-medium transition whitespace-nowrap";
+                    const iconEl = navBtn.querySelector('i');
+                    if (iconEl) iconEl.classList.remove('text-[#F8CE62]');
+                }
+            });
+            const activeSec = document.getElementById(`tab-${tabName}`);
+            if (activeSec) activeSec.classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) {
+                activeNav.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-gradient-to-r from-pea-purple to-pea-purpleMid text-white font-bold shadow-sm transition whitespace-nowrap";
+                const activeIcon = activeNav.querySelector('i');
+                if (activeIcon) activeIcon.classList.add('text-[#F8CE62]');
+            }
+            if (tabName === 'search') {
+                refreshSearchIndexFromCloud();
+            } else if (tabName === 'report') {
+                renderReportPreview();
+            } else if (tabName === 'settings') {
+                syncSignatureVaultFromCloud(false).then(() => renderSavedSignaturesList());
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+    </script>
+
+    <script>
+        try {
+            if (typeof dailyRecordsCache !== 'undefined') window.dailyRecordsCache = dailyRecordsCache;
+            if (typeof appOptions !== 'undefined') window.appOptions = appOptions;
+        } catch (e) {}
+    </script>
+
+    <script>
+/**
+ * PEA Tool Handover - Tab Swap & Search Date Picker Patch
+ * 1. ทำให้ช่อง "ประจำวันที่" ของแท็บดึงข้อมูล (#tab-search) เหมือนแท็บ "บันทึกข้อมูล" (Flatpickr ภาษาไทย + พรีวิววันที่ไทย + datalist)
+ * 2. สลับฟังก์ชั่นการเลือก 4 ช่องระหว่างแท็บ "บันทึกข้อมูล" และแท็บ "ดึงข้อมูล":
+ *    - การไฟฟ้าส่วนภูมิภาค (สาขา)
+ *    - ประจำวันที่
+ *    - ประเภทรถ / ประจำรถ
+ *    - หมายเลขทะเบียน / หมายเลขทะเบียนรถ
+ */
+(function () {
+  let searchDatePicker = null;
+  let searchAllowedDatesSet = new Set();
+
+  function getTodayISO_() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatThaiDateSafe_(dateStr) {
+    if (typeof formatThaiDate === 'function') return formatThaiDate(dateStr);
+    if (!dateStr) return '-';
+    const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const p = String(dateStr).split('-');
+    if (p.length !== 3) return dateStr;
+    return `${parseInt(p[2], 10)} ${months[parseInt(p[1], 10) - 1] || ''} ${parseInt(p[0], 10) + 543}`;
+  }
+
+  function upgradeSearchDateInputToMatchForm_() {
+    const oldInput = document.getElementById('search-date');
+    if (!oldInput) return;
+
+    const parent = oldInput.parentElement;
+    if (!parent) return;
+
+    // ป้องกันการแปลงซ้ำ
+    if (document.getElementById('search-saved-dates-datalist')) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'relative';
+
+    const newInput = document.createElement('input');
+    newInput.type = 'text';
+    newInput.id = 'search-date';
+    newInput.readOnly = true;
+    newInput.placeholder = '-- คลิกเพื่อเลือกประจำวันที่ --';
+    newInput.className = 'modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 pl-3.5 pr-10 py-2.5 text-sm font-medium cursor-pointer focus:outline-none';
+
+    const icon = document.createElement('i');
+    icon.setAttribute('data-lucide', 'calendar-days');
+    icon.className = 'w-4 h-4 text-pea-purple pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2';
+
+    wrapper.appendChild(newInput);
+    wrapper.appendChild(icon);
+
+    const datalist = document.createElement('datalist');
+    datalist.id = 'search-saved-dates-datalist';
+
+    const preview = document.createElement('p');
+    preview.id = 'search-thai-date-preview';
+    preview.className = 'text-[11px] text-pea-purple mt-1 font-semibold';
+    preview.textContent = 'วันที่: -';
+
+    const hint = document.createElement('p');
+    hint.id = 'search-date-filter-hint';
+    hint.className = 'text-[10px] text-gray-500 mt-0.5 leading-snug';
+
+    parent.replaceChild(wrapper, oldInput);
+    parent.appendChild(datalist);
+    parent.appendChild(preview);
+    parent.appendChild(hint);
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    initSearchDatePicker_(null);
+  }
+
+  function initSearchDatePicker_(enabledDates) {
+    const inp = document.getElementById('search-date');
+    if (!inp || typeof flatpickr !== 'function') return;
+
+    const todayStr = getTodayISO_();
+    const hasFilter = Array.isArray(enabledDates);
+    const cleanDates = hasFilter
+      ? Array.from(new Set(enabledDates.map(d => String(d || '').trim()).filter(Boolean)))
+      : null;
+
+    searchAllowedDatesSet = new Set(cleanDates || []);
+
+    const hintEl = document.getElementById('search-date-filter-hint');
+    if (hintEl) {
+      if (!hasFilter) {
+        hintEl.textContent = '';
+      } else if (cleanDates.length === 0) {
+        hintEl.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่มีการบันทึกตามเงื่อนไขที่เลือกใน Daily_Records</span>';
+      } else {
+        hintEl.innerHTML = `<span class="text-pea-purple font-medium">พบ ${cleanDates.length} วันที่มีการบันทึก (ตัวสีม่วง = เลือกได้ / ตัวสีเทา = ไม่เคยบันทึก)</span>`;
+      }
+    }
+
+    const config = {
+      locale: (window.flatpickr && flatpickr.l10ns && flatpickr.l10ns.th) ? flatpickr.l10ns.th : 'default',
+      dateFormat: 'Y-m-d',
+      maxDate: todayStr,
+      disableMobile: true,
+      allowInput: false,
+      clickOpens: true,
+      onDayCreate: function (dObj, dStr, fp, dayElem) {
+        if (!dayElem || !dayElem.dateObj) return;
+        const iso = `${dayElem.dateObj.getFullYear()}-${String(dayElem.dateObj.getMonth() + 1).padStart(2, '0')}-${String(dayElem.dateObj.getDate()).padStart(2, '0')}`;
+        if (searchAllowedDatesSet.has(iso)) {
+          dayElem.classList.add('has-record');
+        }
+      },
+      onChange: function (selectedDates, dateStr) {
+        inp.value = dateStr || '';
+        const previewEl = document.getElementById('search-thai-date-preview');
+        if (previewEl) previewEl.textContent = `วันที่: ${formatThaiDateSafe_(dateStr)}`;
+        onSearchCascadeChange('form_date');
+      }
+    };
+
+    if (hasFilter) {
+      config.enable = cleanDates.length > 0 ? cleanDates : [() => false];
+    }
+
+    if (searchDatePicker) {
+      searchDatePicker.set('maxDate', todayStr);
+      if (hasFilter) {
+        searchDatePicker.set('enable', config.enable);
+      } else {
+        searchDatePicker.set('enable', [() => true]);
+      }
+      if (hasFilter && inp.value && !searchAllowedDatesSet.has(inp.value)) {
+        searchDatePicker.clear(false);
+        inp.value = '';
+        const previewEl = document.getElementById('search-thai-date-preview');
+        if (previewEl) previewEl.textContent = 'วันที่: -';
+      }
+      searchDatePicker.redraw();
+    } else {
+      searchDatePicker = flatpickr(inp, config);
+    }
+  }
+
+  let searchCascadeOrder = [];
+  let isApplyingSearchCascade = false;
+
+  function getSearchFieldValue_(field) {
+    if (field === 'branch') return String(document.getElementById('search-branch')?.value || '').trim();
+    if (field === 'form_date') return String(document.getElementById('search-date')?.value || '').trim();
+    if (field === 'vehicle_type') return String(document.getElementById('search-vehicle')?.value || '').trim();
+    if (field === 'license') return String(document.getElementById('search-license')?.value || '').trim();
+    return '';
+  }
+
+  function applySearchCascadeOptions_(changedField) {
+    if (isApplyingSearchCascade) return;
+    isApplyingSearchCascade = true;
+    try {
+      if (changedField) {
+        searchCascadeOrder = searchCascadeOrder.filter(f => f !== changedField);
+        if (getSearchFieldValue_(changedField)) searchCascadeOrder.push(changedField);
+      }
+      const allRecords = Array.isArray(window.dailyRecordsCache) ? window.dailyRecordsCache : [];
+      const activeOrder = searchCascadeOrder.filter(f => Boolean(getSearchFieldValue_(f)));
+
+      let matched = allRecords.slice();
+      for (const f of activeOrder) {
+        const val = getSearchFieldValue_(f);
+        const next = matched.filter(r => String(r[f] || '').trim() === val);
+        if (next.length > 0) matched = next;
+      }
+
+      const fillSelect = (id, items, label) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const cur = el.value;
+        const uniq = Array.from(new Set(items.filter(Boolean)));
+        el.innerHTML = `<option value="">-- ${label} --</option>` + uniq.map(v => `<option value="${v}">${v}</option>`).join('');
+        if (cur && uniq.includes(cur)) el.value = cur;
+      };
+
+      if (!activeOrder.includes('branch')) {
+        fillSelect('search-branch', matched.length ? matched.map(r => r.branch) : (window.appOptions?.branches || []), 'ทุกสาขา');
+      }
+      if (!activeOrder.includes('vehicle_type')) {
+        fillSelect('search-vehicle', matched.length ? matched.map(r => r.vehicle_type) : (window.appOptions?.vehicleTypes || []), 'ทุกประเภทรถ');
+      }
+      if (!activeOrder.includes('license')) {
+        fillSelect('search-license', matched.length ? matched.map(r => r.license) : (window.appOptions?.licenses || []), 'ทุกทะเบียน');
+      }
+
+      const dates = matched.length ? matched.map(r => r.form_date) : allRecords.map(r => r.form_date);
+      const dl = document.getElementById('search-saved-dates-datalist');
+      if (dl) {
+        const uniqDates = Array.from(new Set(dates.filter(Boolean))).sort((a, b) => b.localeCompare(a));
+        dl.innerHTML = uniqDates.map(d => `<option value="${d}"></option>`).join('');
+      }
+      if (!activeOrder.includes('form_date')) {
+        initSearchDatePicker_(dates);
+      }
+    } finally {
+      isApplyingSearchCascade = false;
+    }
+  }
+
+  async function onSearchCascadeChange(changedField) {
+    if (typeof fetchDailyRecordsIndexFromCloud_ === 'function') {
+      await fetchDailyRecordsIndexFromCloud_();
+    }
+    applySearchCascadeOptions_(changedField);
+    if (typeof renderSearchResultsList === 'function') {
+      renderSearchResultsList();
+    }
+  }
+
+  function wireSwappedHandlers_() {
+    upgradeSearchDateInputToMatchForm_();
+
+    // ฝั่งแท็บดึงข้อมูล: ใช้ 5-field priority cascade + ดึงข้อมูลจาก Daily_Records
+    const sb = document.getElementById('search-branch');
+    const sv = document.getElementById('search-vehicle');
+    const sl = document.getElementById('search-license');
+    if (sb) sb.onchange = () => onSearchCascadeChange('branch');
+    if (sv) sv.onchange = () => onSearchCascadeChange('vehicle_type');
+    if (sl) sl.onchange = () => onSearchCascadeChange('license');
+
+    // ฝั่งแท็บบันทึกข้อมูล: สลับให้เป็นการเลือก/กรองแบบธรรมดา (ไม่เรียก cascade/ดึง Daily_Records อัตโนมัติ)
+    const fb = document.getElementById('input-branch');
+    const fv = document.getElementById('input-vehicle-type');
+    const fl = document.getElementById('input-license');
+    if (fb) {
+      fb.onchange = function () {
+        if (typeof handleCustomSelect === 'function') handleCustomSelect('branch');
+      };
+    }
+    if (fv) {
+      fv.onchange = function () {
+        if (typeof handleCustomSelect === 'function') handleCustomSelect('vehicle-type');
+      };
+    }
+    if (fl) {
+      fl.onchange = function () {
+        if (typeof handleCustomSelect === 'function') handleCustomSelect('license');
+      };
+    }
+
+    const origClearSearchFilters = window.clearSearchFilters;
+    window.clearSearchFilters = function () {
+      searchCascadeOrder = [];
+      if (searchDatePicker) searchDatePicker.clear(false);
+      const sd = document.getElementById('search-date');
+      if (sd) sd.value = '';
+      const sp = document.getElementById('search-thai-date-preview');
+      if (sp) sp.textContent = 'วันที่: -';
+      if (typeof origClearSearchFilters === 'function') origClearSearchFilters();
+      applySearchCascadeOptions_(null);
+      if (typeof renderSearchResultsList === 'function') renderSearchResultsList();
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(wireSwappedHandlers_, 60);
+  });
+})();
+
     </script>
 </body>
+</html>
+<script>
+(function () {
+  function getTodayISO_Patch_() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function extractLatestDailyRecordDates_() {
+    const recs = Array.isArray(window.dailyRecordsCache) ? window.dailyRecordsCache : [];
+    const latestByDate = new Map();
+
+    recs.forEach(r => {
+      if (!r) return;
+      const d = String(r.form_date || r.date || '').trim().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      const ts = String(r.timestamp_server || r.savedAt || '');
+      const prev = latestByDate.get(d);
+      if (!prev || ts >= prev) {
+        latestByDate.set(d, ts);
+      }
+    });
+
+    // Fallback to localStorage records if cache is empty
+    if (latestByDate.size === 0) {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith('pea_record_')) continue;
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (!parsed || !parsed.shifts) continue;
+          const d = String(parsed.date || '').trim().slice(0, 10);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+          const hasShift = ['1', '2', '3'].some(s => Boolean(parsed.shifts[s]));
+          if (!hasShift) continue;
+          const ts = String(parsed.updatedAt || '');
+          const prev = latestByDate.get(d) || '';
+          if (!prev || ts >= prev) latestByDate.set(d, ts);
+        } catch (e) {}
+      }
+    }
+
+    return Array.from(latestByDate.keys()).sort((a, b) => b.localeCompare(a));
+  }
+
+  let searchFpInstance = null;
+  let searchAllowedSet = new Set();
+
+  function syncSearchDatePickerWithDailyRecords_() {
+    const inp = document.getElementById('search-date');
+    if (!inp || typeof flatpickr !== 'function') return;
+
+    const dates = extractLatestDailyRecordDates_();
+    searchAllowedSet = new Set(dates);
+    const todayStr = getTodayISO_Patch_();
+
+    const dl = document.getElementById('search-saved-dates-datalist');
+    if (dl) {
+      dl.innerHTML = dates.map(d => `<option value="${d}"></option>`).join('');
+    }
+
+    const hint = document.getElementById('search-date-filter-hint');
+    if (hint) {
+      if (dates.length === 0) {
+        hint.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่เคยบันทึกใน Daily_Records</span>';
+      } else {
+        hint.innerHTML = `<span class="text-pea-purple font-medium">เลือกได้เฉพาะวันที่เคยบันทึกใน Daily_Records (${dates.length} วัน • สีม่วง = เลือกได้ / สีเทา = เลือกไม่ได้)</span>`;
+      }
+    }
+
+    const enableConfig = dates.length > 0 ? dates : [function () { return false; }];
+
+    if (searchFpInstance) {
+      searchFpInstance.set('maxDate', todayStr);
+      searchFpInstance.set('enable', enableConfig);
+      if (inp.value && !searchAllowedSet.has(inp.value)) {
+        searchFpInstance.clear(false);
+        inp.value = '';
+        const prev = document.getElementById('search-thai-date-preview');
+        if (prev) prev.textContent = 'วันที่: -';
+      }
+      searchFpInstance.redraw();
+    } else {
+      searchFpInstance = flatpickr(inp, {
+        locale: (window.flatpickr && flatpickr.l10ns && flatpickr.l10ns.th) ? flatpickr.l10ns.th : 'default',
+        dateFormat: 'Y-m-d',
+        maxDate: todayStr,
+        enable: enableConfig,
+        disableMobile: true,
+        allowInput: false,
+        clickOpens: true,
+        onDayCreate: function (dObj, dStr, fp, dayElem) {
+          if (!dayElem || !dayElem.dateObj) return;
+          const y = dayElem.dateObj.getFullYear();
+          const m = String(dayElem.dateObj.getMonth() + 1).padStart(2, '0');
+          const d = String(dayElem.dateObj.getDate()).padStart(2, '0');
+          const iso = `${y}-${m}-${d}`;
+          if (searchAllowedSet.has(iso)) {
+            dayElem.classList.add('has-record');
+          }
+        },
+        onChange: function (selectedDates, dateStr) {
+          inp.value = dateStr || '';
+          const prev = document.getElementById('search-thai-date-preview');
+          if (prev) prev.textContent = `วันที่: ${typeof formatThaiDate === 'function' ? formatThaiDate(dateStr) : (dateStr || '-')}`;
+          if (typeof renderSearchResultsList === 'function') renderSearchResultsList();
+        }
+      });
+    }
+  }
+
+  function enforceFormDateNoFuture_() {
+    const inp = document.getElementById('input-date');
+    if (!inp) return;
+    inp.max = getTodayISO_Patch_();
+    if (typeof initOrUpdateDatePicker === 'function') {
+      initOrUpdateDatePicker(null);
+    }
+  }
+
+  const origRenderSearchResultsList = window.renderSearchResultsList;
+  if (typeof origRenderSearchResultsList === 'function') {
+    window.renderSearchResultsList = function () {
+      syncSearchDatePickerWithDailyRecords_();
+      return origRenderSearchResultsList.apply(this, arguments);
+    };
+  }
+
+  const origClearSearchFilters = window.clearSearchFilters;
+  if (typeof origClearSearchFilters === 'function') {
+    window.clearSearchFilters = function () {
+      if (searchFpInstance) searchFpInstance.clear(false);
+      const prev = document.getElementById('search-thai-date-preview');
+      if (prev) prev.textContent = 'วันที่: -';
+      return origClearSearchFilters.apply(this, arguments);
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      enforceFormDateNoFuture_();
+      syncSearchDatePickerWithDailyRecords_();
+    }, 300);
+  });
+})();
+</script>
 </html>
