@@ -2629,6 +2629,7 @@
                 });
             });
             dailyRecordsCache = Array.from(map.values());
+            window.dailyRecordsCache = dailyRecordsCache;
             try {
                 localStorage.setItem(DAILY_INDEX_CACHE_KEY, JSON.stringify(dailyRecordsCache));
             } catch (e) {}
@@ -4629,106 +4630,184 @@ xmlns="http://www.w3.org/TR/REC-html40">
             }
         }
 
-        function resizeVaultCanvas() {
+        let vaultCanvasCssW = 320;
+        let vaultCanvasCssH = 144;
+        let vaultCanvasDpr = 1;
+        let vaultCanvasStrokes = [];
+        let vaultActiveStroke = null;
+        let vaultPointerId = null;
+
+        function getVaultCanvasMetrics_() {
+            const canvas = document.getElementById('mgr-vault-canvas');
+            if (!canvas) return null;
+            const rect = canvas.getBoundingClientRect();
+            const cssW = Math.max(1, rect.width || canvas.clientWidth || canvas.parentElement?.clientWidth || 320);
+            const cssH = Math.max(1, rect.height || canvas.clientHeight || 144);
+            const dpr = Math.max(window.devicePixelRatio || 1, 1);
+            return { canvas, rect, cssW, cssH, dpr };
+        }
+
+        function redrawVaultCanvasStrokes_() {
             const canvas = document.getElementById('mgr-vault-canvas');
             if (!canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            const w = rect.width || canvas.parentElement?.clientWidth || 320;
-            const h = rect.height || 144;
-            if (w <= 0 || h <= 0) return;
-
-            const prevData = vaultCanvasHasStroke ? canvas.toDataURL('image/png') : null;
-            const ratio = Math.max(window.devicePixelRatio || 1, 1);
-            canvas.width = w * ratio;
-            canvas.height = h * ratio;
             const ctx = canvas.getContext('2d');
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.scale(ratio, ratio);
+            if (!ctx) return;
+
+            ctx.save();
+            ctx.setTransform(vaultCanvasDpr, 0, 0, vaultCanvasDpr, 0, 0);
+            ctx.clearRect(0, 0, vaultCanvasCssW, vaultCanvasCssH);
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
             ctx.strokeStyle = '#1d4ed8';
+            ctx.fillStyle = '#1d4ed8';
             ctx.lineWidth = 2.4;
 
-            if (prevData) {
-                const img = new Image();
-                img.onload = () => ctx.drawImage(img, 0, 0, w, h);
-                img.src = prevData;
+            const allStrokes = vaultActiveStroke ? [...vaultCanvasStrokes, vaultActiveStroke] : vaultCanvasStrokes;
+            allStrokes.forEach(stroke => {
+                if (!Array.isArray(stroke) || stroke.length === 0) return;
+                if (stroke.length === 1) {
+                    ctx.beginPath();
+                    ctx.arc(stroke[0].x, stroke[0].y, 1.2, 0, Math.PI * 2);
+                    ctx.fill();
+                    return;
+                }
+                ctx.beginPath();
+                ctx.moveTo(stroke[0].x, stroke[0].y);
+                for (let i = 1; i < stroke.length; i++) {
+                    const prev = stroke[i - 1];
+                    const curr = stroke[i];
+                    const midX = (prev.x + curr.x) / 2;
+                    const midY = (prev.y + curr.y) / 2;
+                    ctx.quadraticCurveTo(prev.x, prev.y, midX, midY);
+                }
+                const last = stroke[stroke.length - 1];
+                ctx.lineTo(last.x, last.y);
+                ctx.stroke();
+            });
+            ctx.restore();
+        }
+
+        function resizeVaultCanvas() {
+            const m = getVaultCanvasMetrics_();
+            if (!m) return;
+            const { canvas, cssW, cssH, dpr } = m;
+            if (cssW <= 1 || cssH <= 1) return;
+
+            const targetW = Math.round(cssW * dpr);
+            const targetH = Math.round(cssH * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
             }
+            vaultCanvasCssW = cssW;
+            vaultCanvasCssH = cssH;
+            vaultCanvasDpr = dpr;
+            redrawVaultCanvasStrokes_();
         }
 
         function clearVaultDrawCanvas() {
             const canvas = document.getElementById('mgr-vault-canvas');
+            vaultCanvasStrokes = [];
+            vaultActiveStroke = null;
+            vaultPointerId = null;
+            vaultCanvasHasStroke = false;
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
+            if (!ctx) return;
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.restore();
-            vaultCanvasHasStroke = false;
         }
 
         function initVaultCanvasEvents() {
             const canvas = document.getElementById('mgr-vault-canvas');
-            if (!canvas) return;
-            let drawing = false;
-            let lastX = 0;
-            let lastY = 0;
+            if (!canvas || canvas.dataset.vaultPointerBound === '1') return;
+            canvas.dataset.vaultPointerBound = '1';
 
-            const getPos = (e) => {
+            canvas.style.touchAction = 'none';
+
+            const getCanvasPoint = (e) => {
                 const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return { x: clientX - rect.left, y: clientY - rect.top };
+                const cssW = Math.max(1, rect.width || canvas.clientWidth || 1);
+                const cssH = Math.max(1, rect.height || canvas.clientHeight || 1);
+                const scaleX = vaultCanvasCssW / cssW;
+                const scaleY = vaultCanvasCssH / cssH;
+                const clientX = (e.clientX !== undefined) ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : rect.left);
+                const clientY = (e.clientY !== undefined) ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : rect.top);
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
             };
 
-            const startDraw = (e) => {
+            const onPointerDown = (e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
                 if (e.cancelable) e.preventDefault();
-                if (canvas.width === 0) resizeVaultCanvas();
-                drawing = true;
-                const pos = getPos(e);
-                lastX = pos.x;
-                lastY = pos.y;
-                const ctx = canvas.getContext('2d');
-                ctx.beginPath();
-                ctx.arc(lastX, lastY, 1.1, 0, Math.PI * 2);
-                ctx.fillStyle = '#1d4ed8';
-                ctx.fill();
+                resizeVaultCanvas();
+                vaultPointerId = e.pointerId;
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                const pt = getCanvasPoint(e);
+                vaultActiveStroke = [pt];
                 vaultCanvasHasStroke = true;
+                redrawVaultCanvasStrokes_();
             };
 
-            const moveDraw = (e) => {
-                if (!drawing) return;
+            const onPointerMove = (e) => {
+                if (vaultActiveStroke === null) return;
+                if (vaultPointerId !== null && e.pointerId !== vaultPointerId) return;
                 if (e.cancelable) e.preventDefault();
-                const pos = getPos(e);
-                const ctx = canvas.getContext('2d');
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-                lastX = pos.x;
-                lastY = pos.y;
-                vaultCanvasHasStroke = true;
+                const pt = getCanvasPoint(e);
+                const prev = vaultActiveStroke[vaultActiveStroke.length - 1];
+                if (!prev || Math.hypot(pt.x - prev.x, pt.y - prev.y) >= 0.6) {
+                    vaultActiveStroke.push(pt);
+                    redrawVaultCanvasStrokes_();
+                }
             };
 
-            const endDraw = () => {
-                drawing = false;
+            const finishStroke = (e) => {
+                if (vaultActiveStroke === null) return;
+                if (vaultPointerId !== null && e && e.pointerId !== undefined && e.pointerId !== vaultPointerId) return;
+                if (e && e.pointerId !== undefined) {
+                    try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+                }
+                if (vaultActiveStroke.length > 0) {
+                    vaultCanvasStrokes.push(vaultActiveStroke);
+                    vaultCanvasHasStroke = true;
+                }
+                vaultActiveStroke = null;
+                vaultPointerId = null;
+                redrawVaultCanvasStrokes_();
             };
 
-            canvas.addEventListener('mousedown', startDraw);
-            canvas.addEventListener('mousemove', moveDraw);
-            window.addEventListener('mouseup', endDraw);
-            canvas.addEventListener('touchstart', startDraw, { passive: false });
-            canvas.addEventListener('touchmove', moveDraw, { passive: false });
-            canvas.addEventListener('touchend', endDraw);
-            window.addEventListener('resize', resizeVaultCanvas);
-            setTimeout(resizeVaultCanvas, 120);
+            canvas.addEventListener('pointerdown', onPointerDown, { passive: false });
+            canvas.addEventListener('pointermove', onPointerMove, { passive: false });
+            canvas.addEventListener('pointerup', finishStroke);
+            canvas.addEventListener('pointercancel', finishStroke);
+            canvas.addEventListener('lostpointercapture', finishStroke);
+
+            if (typeof ResizeObserver === 'function' && canvas.parentElement) {
+                const ro = new ResizeObserver(() => {
+                    if (!canvas.offsetParent) return;
+                    resizeVaultCanvas();
+                });
+                ro.observe(canvas.parentElement);
+            }
+            window.addEventListener('resize', () => {
+                if (canvas.offsetParent) resizeVaultCanvas();
+            });
+            setTimeout(() => {
+                if (canvas.offsetParent) resizeVaultCanvas();
+            }, 120);
         }
 
         function getTrimmedVaultCanvasDataUrl() {
             const canvas = document.getElementById('mgr-vault-canvas');
-            if (!canvas || !vaultCanvasHasStroke) return '';
+            if (!canvas || (!vaultCanvasHasStroke && vaultCanvasStrokes.length === 0)) return '';
+            resizeVaultCanvas();
             const w = canvas.width;
             const h = canvas.height;
+            if (w <= 0 || h <= 0) return '';
             const ctx = canvas.getContext('2d');
             const imgData = ctx.getImageData(0, 0, w, h).data;
 
@@ -4746,7 +4825,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
             }
             if (!found) return '';
 
-            const pad = 16;
+            const pad = Math.round(16 * vaultCanvasDpr);
             minX = Math.max(0, minX - pad);
             minY = Math.max(0, minY - pad);
             maxX = Math.min(w - 1, maxX + pad);
@@ -5561,6 +5640,11 @@ const OPTION_INPUT_MAP = [
                 renderReportPreview();
             } else if (tabName === 'settings') {
                 syncSignatureVaultFromCloud(false).then(() => renderSavedSignaturesList());
+                if (typeof initVaultCanvasEvents === 'function') initVaultCanvasEvents();
+                if (typeof resizeVaultCanvas === 'function') {
+                    requestAnimationFrame(() => resizeVaultCanvas());
+                    setTimeout(() => resizeVaultCanvas(), 120);
+                }
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -5889,419 +5973,379 @@ const OPTION_INPUT_MAP = [
 
     <script>
 /**
- * PEA Tool Handover - Tab Swap & Search Date Picker Patch
- * 1. ทำให้ช่อง "ประจำวันที่" ของแท็บดึงข้อมูล (#tab-search) เหมือนแท็บ "บันทึกข้อมูล" (Flatpickr ภาษาไทย + พรีวิววันที่ไทย + datalist)
- * 2. สลับฟังก์ชั่นการเลือก 4 ช่องระหว่างแท็บ "บันทึกข้อมูล" และแท็บ "ดึงข้อมูล":
- *    - การไฟฟ้าส่วนภูมิภาค (สาขา)
- *    - ประจำวันที่
- *    - ประเภทรถ / ประจำรถ
- *    - หมายเลขทะเบียน / หมายเลขทะเบียนรถ
+ * PEA Tool Handover - Clean Order-Independent Search Cascade & Clear Filters Patch
+ * ข้อ 1: เมื่อกดปุ่ม "ล้างตัวกรอง" จะล้างเงื่อนไขและอัปเดตรายการจาก Google Sheet (เหมือนกดปุ่ม "อัปเดตรายการ")
+ * ข้อ 2: ในแท็บ "ดึงข้อมูล" เลือกช่องใดก่อนก็ได้ (สาขา, ประจำวันที่, ประจำรถ, หมายเลขทะเบียน)
+ *        ตัวที่เลือกก่อนจะเป็นตัวหลัก และระบบจะคัดกรองเฉพาะข้อมูลในช่องที่ยังไม่ได้เลือกจาก Daily_Records เท่านั้น
  */
 (function () {
   let searchDatePicker = null;
   let searchAllowedDatesSet = new Set();
+  let searchCascadeOrder = [];
+  let isApplyingSearchCascade = false;
+
+  const SEARCH_FIELDS = ['branch', 'form_date', 'vehicle_type', 'license'];
+  const FIELD_TO_ID = {
+    branch: 'search-branch',
+    form_date: 'search-date',
+    vehicle_type: 'search-vehicle',
+    license: 'search-license'
+  };
+  const FIELD_PLACEHOLDER = {
+    branch: '-- ทุกสาขา --',
+    vehicle_type: '-- ทุกประเภทรถ --',
+    license: '-- ทุกทะเบียน --'
+  };
 
   function getTodayISO_() {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   }
 
+  function normalizeDateToISO_(val) {
+    if (!val) return '';
+    if (val instanceof Date && !isNaN(val.getTime())) {
+      return `${val.getFullYear()}-${String(val.getMonth() + 1).padStart(2, '0')}-${String(val.getDate()).padStart(2, '0')}`;
+    }
+    const raw = String(val).trim();
+    if (!raw) return '';
+    let m = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) {
+      let y = parseInt(m[1], 10);
+      if (y >= 2400) y -= 543;
+      return `${y}-${String(parseInt(m[2], 10)).padStart(2, '0')}-${String(parseInt(m[3], 10)).padStart(2, '0')}`;
+    }
+    m = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+    if (m) {
+      let y = parseInt(m[3], 10);
+      if (y >= 2400) y -= 543;
+      return `${y}-${String(parseInt(m[2], 10)).padStart(2, '0')}-${String(parseInt(m[1], 10)).padStart(2, '0')}`;
+    }
+    return raw.slice(0, 10);
+  }
+
   function formatThaiDateSafe_(dateStr) {
-    if (typeof formatThaiDate === 'function') return formatThaiDate(dateStr);
-    if (!dateStr) return '-';
+    const iso = normalizeDateToISO_(dateStr);
+    if (!iso) return '-';
+    if (typeof formatThaiDate === 'function') return formatThaiDate(iso);
     const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-    const p = String(dateStr).split('-');
-    if (p.length !== 3) return dateStr;
+    const p = iso.split('-');
+    if (p.length !== 3) return iso;
     return `${parseInt(p[2], 10)} ${months[parseInt(p[1], 10) - 1] || ''} ${parseInt(p[0], 10) + 543}`;
   }
 
-  function upgradeSearchDateInputToMatchForm_() {
-    const oldInput = document.getElementById('search-date');
-    if (!oldInput) return;
-
-    const parent = oldInput.parentElement;
-    if (!parent) return;
-
-    // ป้องกันการแปลงซ้ำ
-    if (document.getElementById('search-saved-dates-datalist')) return;
-
-    const wrapper = document.createElement('div');
-    wrapper.className = 'relative';
-
-    const newInput = document.createElement('input');
-    newInput.type = 'text';
-    newInput.id = 'search-date';
-    newInput.readOnly = true;
-    newInput.placeholder = '-- คลิกเพื่อเลือกประจำวันที่ --';
-    newInput.className = 'modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 pl-3.5 pr-10 py-2.5 text-sm font-medium cursor-pointer focus:outline-none';
-
-    const icon = document.createElement('i');
-    icon.setAttribute('data-lucide', 'calendar-days');
-    icon.className = 'w-4 h-4 text-pea-purple pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2';
-
-    wrapper.appendChild(newInput);
-    wrapper.appendChild(icon);
-
-    const datalist = document.createElement('datalist');
-    datalist.id = 'search-saved-dates-datalist';
-
-    const preview = document.createElement('p');
-    preview.id = 'search-thai-date-preview';
-    preview.className = 'text-[11px] text-pea-purple mt-1 font-semibold';
-    preview.textContent = 'วันที่: -';
-
-    const hint = document.createElement('p');
-    hint.id = 'search-date-filter-hint';
-    hint.className = 'text-[10px] text-gray-500 mt-0.5 leading-snug';
-
-    parent.replaceChild(wrapper, oldInput);
-    parent.appendChild(datalist);
-    parent.appendChild(preview);
-    parent.appendChild(hint);
-
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
+  function getSearchRecords_() {
+    if (Array.isArray(window.dailyRecordsCache) && window.dailyRecordsCache.length > 0) {
+      return window.dailyRecordsCache;
     }
-
-    initSearchDatePicker_(null);
-  }
-
-  function initSearchDatePicker_(enabledDates) {
-    const inp = document.getElementById('search-date');
-    if (!inp || typeof flatpickr !== 'function') return;
-
-    const todayStr = getTodayISO_();
-    const hasFilter = Array.isArray(enabledDates);
-    const cleanDates = hasFilter
-      ? Array.from(new Set(enabledDates.map(d => String(d || '').trim()).filter(Boolean)))
-      : null;
-
-    searchAllowedDatesSet = new Set(cleanDates || []);
-
-    const hintEl = document.getElementById('search-date-filter-hint');
-    if (hintEl) {
-      if (!hasFilter) {
-        hintEl.textContent = '';
-      } else if (cleanDates.length === 0) {
-        hintEl.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่มีการบันทึกตามเงื่อนไขที่เลือกใน Daily_Records</span>';
-      } else {
-        hintEl.innerHTML = `<span class="text-pea-purple font-medium">พบ ${cleanDates.length} วันที่มีการบันทึก (ตัวสีม่วง = เลือกได้ / ตัวสีเทา = ไม่เคยบันทึก)</span>`;
+    try {
+      if (typeof dailyRecordsCache !== 'undefined' && Array.isArray(dailyRecordsCache) && dailyRecordsCache.length > 0) {
+        window.dailyRecordsCache = dailyRecordsCache;
+        return dailyRecordsCache;
       }
-    }
-
-    const config = {
-      locale: (window.flatpickr && flatpickr.l10ns && flatpickr.l10ns.th) ? flatpickr.l10ns.th : 'default',
-      dateFormat: 'Y-m-d',
-      maxDate: todayStr,
-      disableMobile: true,
-      allowInput: false,
-      clickOpens: true,
-      onDayCreate: function (dObj, dStr, fp, dayElem) {
-        if (!dayElem || !dayElem.dateObj) return;
-        const iso = `${dayElem.dateObj.getFullYear()}-${String(dayElem.dateObj.getMonth() + 1).padStart(2, '0')}-${String(dayElem.dateObj.getDate()).padStart(2, '0')}`;
-        if (searchAllowedDatesSet.has(iso)) {
-          dayElem.classList.add('has-record');
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem('pea_daily_records_index_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          window.dailyRecordsCache = parsed;
+          return parsed;
         }
-      },
-      onChange: function (selectedDates, dateStr) {
-        inp.value = dateStr || '';
-        const previewEl = document.getElementById('search-thai-date-preview');
-        if (previewEl) previewEl.textContent = `วันที่: ${formatThaiDateSafe_(dateStr)}`;
-        onSearchCascadeChange('form_date');
       }
-    };
-
-    if (hasFilter) {
-      config.enable = cleanDates.length > 0 ? cleanDates : [() => false];
-    }
-
-    if (searchDatePicker) {
-      searchDatePicker.set('maxDate', todayStr);
-      if (hasFilter) {
-        searchDatePicker.set('enable', config.enable);
-      } else {
-        searchDatePicker.set('enable', [() => true]);
-      }
-      if (hasFilter && inp.value && !searchAllowedDatesSet.has(inp.value)) {
-        searchDatePicker.clear(false);
-        inp.value = '';
-        const previewEl = document.getElementById('search-thai-date-preview');
-        if (previewEl) previewEl.textContent = 'วันที่: -';
-      }
-      searchDatePicker.redraw();
-    } else {
-      searchDatePicker = flatpickr(inp, config);
-    }
+    } catch (e) {}
+    return [];
   }
-
-  let searchCascadeOrder = [];
-  let isApplyingSearchCascade = false;
 
   function getSearchFieldValue_(field) {
-    if (field === 'branch') return String(document.getElementById('search-branch')?.value || '').trim();
-    if (field === 'form_date') return String(document.getElementById('search-date')?.value || '').trim();
-    if (field === 'vehicle_type') return String(document.getElementById('search-vehicle')?.value || '').trim();
-    if (field === 'license') return String(document.getElementById('search-license')?.value || '').trim();
-    return '';
+    const el = document.getElementById(FIELD_TO_ID[field]);
+    if (!el) return '';
+    const v = String(el.value || '').trim();
+    return field === 'form_date' ? normalizeDateToISO_(v) : v;
   }
 
+  function escapeAttr_(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function injectStyles_() {
+    if (document.getElementById('pea-search-fp-style')) return;
+    const s = document.createElement('style');
+    s.id = 'pea-search-fp-style';
+    s.textContent = `
+      .flatpickr-calendar.pea-search-fp .flatpickr-day.pea-rec-day:not(.flatpickr-disabled) {
+        background-color: #74045F !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+        border-color: #74045F !important;
+        border-radius: 10px !important;
+      }
+      .flatpickr-calendar.pea-search-fp .flatpickr-day.pea-rec-day:not(.flatpickr-disabled):hover {
+        background-color: #930A7A !important;
+        border-color: #C7911B !important;
+      }
+      .flatpickr-calendar.pea-search-fp .flatpickr-day.flatpickr-disabled,
+      .flatpickr-calendar.pea-search-fp .flatpickr-day.flatpickr-disabled:hover {
+        color: #9CA3AF !important;
+        background-color: #F3F4F6 !important;
+        opacity: 0.65 !important;
+        cursor: not-allowed !important;
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function upgradeSearchDateInput_() {
+    injectStyles_();
+    let oldInput = document.getElementById('search-date');
+    if (!oldInput) return null;
+
+    if (!document.getElementById('search-thai-date-preview')) {
+      const parent = oldInput.parentElement;
+      if (parent) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative';
+
+        const newInp = document.createElement('input');
+        newInp.type = 'text';
+        newInp.id = 'search-date';
+        newInp.readOnly = true;
+        newInp.placeholder = '-- คลิกเพื่อเลือกประจำวันที่ --';
+        newInp.className = 'modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 pl-3.5 pr-10 py-2.5 text-sm font-medium cursor-pointer focus:outline-none';
+
+        const icon = document.createElement('i');
+        icon.setAttribute('data-lucide', 'calendar-days');
+        icon.className = 'w-4 h-4 text-pea-purple pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2';
+
+        wrapper.appendChild(newInp);
+        wrapper.appendChild(icon);
+
+        const datalist = document.createElement('datalist');
+        datalist.id = 'search-saved-dates-datalist';
+
+        const preview = document.createElement('p');
+        preview.id = 'search-thai-date-preview';
+        preview.className = 'text-[11px] text-pea-purple mt-1 font-semibold';
+        preview.textContent = 'วันที่: -';
+
+        const hint = document.createElement('p');
+        hint.id = 'search-date-filter-hint';
+        hint.className = 'text-[10px] text-gray-500 mt-0.5 leading-snug';
+
+        parent.replaceChild(wrapper, oldInput);
+        parent.appendChild(datalist);
+        parent.appendChild(preview);
+        parent.appendChild(hint);
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+        oldInput = newInp;
+      }
+    }
+
+    if (typeof flatpickr === 'function' && !searchDatePicker) {
+      searchDatePicker = flatpickr(oldInput, {
+        locale: (window.flatpickr && window.flatpickr.l10ns && window.flatpickr.l10ns.th) ? window.flatpickr.l10ns.th : 'default',
+        dateFormat: 'Y-m-d',
+        maxDate: getTodayISO_(),
+        disableMobile: true,
+        allowInput: false,
+        clickOpens: true,
+        onReady: function (_, __, fp) {
+          if (fp && fp.calendarContainer) fp.calendarContainer.classList.add('pea-search-fp');
+        },
+        onOpen: function (_, __, fp) {
+          if (fp && fp.calendarContainer) fp.calendarContainer.classList.add('pea-search-fp');
+        },
+        onDayCreate: function (_, __, ___, dayElem) {
+          if (!dayElem || !dayElem.dateObj) return;
+          const iso = normalizeDateToISO_(dayElem.dateObj);
+          const ok = searchAllowedDatesSet.has(iso);
+          dayElem.classList.toggle('pea-rec-day', ok);
+          dayElem.classList.toggle('has-record', ok);
+        },
+        onChange: function (_, dateStr) {
+          const iso = normalizeDateToISO_(dateStr);
+          oldInput.value = iso;
+          const prev = document.getElementById('search-thai-date-preview');
+          if (prev) prev.textContent = `วันที่: ${formatThaiDateSafe_(iso)}`;
+          onSearchCascadeChange_('form_date');
+        }
+      });
+    }
+    return oldInput;
+  }
+
+  function updateDatePickerEnabledDates_(enabledDates, hasAnyRecords) {
+    upgradeSearchDateInput_();
+    if (!searchDatePicker) return;
+
+    const cleanDates = Array.from(new Set(
+      (Array.isArray(enabledDates) ? enabledDates : [])
+        .map(d => normalizeDateToISO_(d))
+        .filter(Boolean)
+    )).sort((a, b) => b.localeCompare(a));
+
+    searchAllowedDatesSet = new Set(cleanDates);
+
+    const dl = document.getElementById('search-saved-dates-datalist');
+    if (dl) {
+      dl.innerHTML = cleanDates.map(d => `<option value="${escapeAttr_(d)}"></option>`).join('');
+    }
+
+    const hint = document.getElementById('search-date-filter-hint');
+    if (hint) {
+      if (cleanDates.length === 0) {
+        hint.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่มีการบันทึกตามเงื่อนไขที่เลือก</span>';
+      } else {
+        hint.innerHTML = `<span class="text-pea-purple font-medium">พบ ${cleanDates.length} วันที่มีการบันทึก (สีม่วง = เลือกได้ / สีเทา = ไม่เคยบันทึก)</span>`;
+      }
+    }
+
+    searchDatePicker.set('maxDate', getTodayISO_());
+    if (cleanDates.length > 0) {
+      searchDatePicker.set('enable', cleanDates);
+    } else if (!hasAnyRecords) {
+      searchDatePicker.set('enable', [() => true]);
+    } else {
+      searchDatePicker.set('enable', []);
+    }
+    searchDatePicker.redraw();
+  }
+
+  function fillSelect_(selectId, values, placeholder, selectedVal) {
+    const el = document.getElementById(selectId);
+    if (!el) return;
+    const uniq = Array.from(new Set(values.map(v => String(v || '').trim()).filter(Boolean)));
+    el.innerHTML = `<option value="">${placeholder}</option>` +
+      uniq.map(v => `<option value="${escapeAttr_(v)}">${escapeAttr_(v)}</option>`).join('');
+    if (selectedVal && uniq.includes(selectedVal)) {
+      el.value = selectedVal;
+    } else {
+      el.value = '';
+    }
+  }
+
+  /**
+   * หลักการกรองแบบ Order-Independent Priority Cascade:
+   * - ตัวที่เลือกก่อนจะเป็นตัวหลัก (เก็บลำดับใน searchCascadeOrder)
+   * - ระบบจะกรองรายการจาก Daily_Records ตามลำดับที่เลือกไว้
+   * - ช่องที่ยังไม่ได้เลือก จะแสดงเฉพาะค่าที่พบจริงในรายการที่ผ่านการกรองแล้วเท่านั้น
+   */
   function applySearchCascadeOptions_(changedField) {
     if (isApplyingSearchCascade) return;
     isApplyingSearchCascade = true;
     try {
       if (changedField) {
-        searchCascadeOrder = searchCascadeOrder.filter(f => f !== changedField);
-        if (getSearchFieldValue_(changedField)) searchCascadeOrder.push(changedField);
+        const val = getSearchFieldValue_(changedField);
+        if (val) {
+          if (!searchCascadeOrder.includes(changedField)) {
+            searchCascadeOrder.push(changedField);
+          }
+        } else {
+          // หากล้างช่องใดช่องหนึ่งออก ให้ลบออกจากลำดับ
+          searchCascadeOrder = searchCascadeOrder.filter(f => f !== changedField);
+        }
       }
-      const allRecords = Array.isArray(window.dailyRecordsCache) ? window.dailyRecordsCache : [];
-      const activeOrder = searchCascadeOrder.filter(f => Boolean(getSearchFieldValue_(f)));
 
+      // เก็บเฉพาะฟิลด์ที่ยังมีค่าอยู่จริงตามลำดับที่เลือก
+      searchCascadeOrder = searchCascadeOrder.filter(f => Boolean(getSearchFieldValue_(f)));
+
+      const allRecords = getSearchRecords_();
       let matched = allRecords.slice();
-      for (const f of activeOrder) {
-        const val = getSearchFieldValue_(f);
-        const next = matched.filter(r => String(r[f] || '').trim() === val);
-        if (next.length > 0) matched = next;
+
+      for (const f of searchCascadeOrder) {
+        const targetVal = getSearchFieldValue_(f);
+        if (!targetVal) continue;
+        matched = matched.filter(r => {
+          const recVal = f === 'form_date'
+            ? normalizeDateToISO_(r.form_date || r.date || '')
+            : String(r[f] || '').trim();
+          return recVal === targetVal;
+        });
       }
 
-      const fillSelect = (id, items, label) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const cur = el.value;
-        const uniq = Array.from(new Set(items.filter(Boolean)));
-        el.innerHTML = `<option value="">-- ${label} --</option>` + uniq.map(v => `<option value="${v}">${v}</option>`).join('');
-        if (cur && uniq.includes(cur)) el.value = cur;
-      };
+      // อัปเดตตัวเลือกเฉพาะช่องที่ "ยังไม่ได้เลือก" จาก matched เท่านั้น
+      ['branch', 'vehicle_type', 'license'].forEach(f => {
+        if (searchCascadeOrder.includes(f)) return;
+        const vals = matched.map(r => r[f]);
+        fillSelect_(FIELD_TO_ID[f], vals, FIELD_PLACEHOLDER[f], '');
+      });
 
-      if (!activeOrder.includes('branch')) {
-        fillSelect('search-branch', matched.length ? matched.map(r => r.branch) : (window.appOptions?.branches || []), 'ทุกสาขา');
-      }
-      if (!activeOrder.includes('vehicle_type')) {
-        fillSelect('search-vehicle', matched.length ? matched.map(r => r.vehicle_type) : (window.appOptions?.vehicleTypes || []), 'ทุกประเภทรถ');
-      }
-      if (!activeOrder.includes('license')) {
-        fillSelect('search-license', matched.length ? matched.map(r => r.license) : (window.appOptions?.licenses || []), 'ทุกทะเบียน');
-      }
-
-      const dates = matched.length ? matched.map(r => r.form_date) : allRecords.map(r => r.form_date);
-      const dl = document.getElementById('search-saved-dates-datalist');
-      if (dl) {
-        const uniqDates = Array.from(new Set(dates.filter(Boolean))).sort((a, b) => b.localeCompare(a));
-        dl.innerHTML = uniqDates.map(d => `<option value="${d}"></option>`).join('');
-      }
-      if (!activeOrder.includes('form_date')) {
-        initSearchDatePicker_(dates);
+      if (!searchCascadeOrder.includes('form_date')) {
+        const dates = matched.map(r => r.form_date || r.date || '');
+        updateDatePickerEnabledDates_(dates, allRecords.length > 0);
       }
     } finally {
       isApplyingSearchCascade = false;
     }
   }
 
-  async function onSearchCascadeChange(changedField) {
-    if (typeof fetchDailyRecordsIndexFromCloud_ === 'function') {
-      await fetchDailyRecordsIndexFromCloud_();
-    }
+  function onSearchCascadeChange_(changedField) {
     applySearchCascadeOptions_(changedField);
-    if (typeof renderSearchResultsList === 'function') {
-      renderSearchResultsList();
+    if (typeof window.renderSearchResultsList === 'function') {
+      window.renderSearchResultsList();
     }
   }
 
-  function wireSwappedHandlers_() {
-    upgradeSearchDateInputToMatchForm_();
+  // Override populateSearchFilterDropdowns ให้ใช้ข้อมูลจาก Daily_Records และ cascade ปัจจุบัน
+  window.populateSearchFilterDropdowns = function () {
+    applySearchCascadeOptions_(null);
+  };
 
-    // ฝั่งแท็บดึงข้อมูล: ใช้ 5-field priority cascade + ดึงข้อมูลจาก Daily_Records
+  // ข้อ 1: กดปุ่ม "ล้างตัวกรอง" -> ล้างค่าทั้งหมด + รีเซ็ตลำดับ + อัปเดตรายการจาก Google Sheet
+  window.clearSearchFilters = async function () {
+    searchCascadeOrder = [];
+    ['search-branch', 'search-vehicle', 'search-license'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    if (searchDatePicker) searchDatePicker.clear(false);
+    const sd = document.getElementById('search-date');
+    if (sd) sd.value = '';
+    const sp = document.getElementById('search-thai-date-preview');
+    if (sp) sp.textContent = 'วันที่: -';
+
+    if (typeof window.refreshSearchIndexFromCloud === 'function') {
+      await window.refreshSearchIndexFromCloud();
+    } else {
+      applySearchCascadeOptions_(null);
+      if (typeof window.renderSearchResultsList === 'function') {
+        window.renderSearchResultsList();
+      }
+    }
+  };
+
+  function wireHandlers_() {
+    upgradeSearchDateInput_();
+
     const sb = document.getElementById('search-branch');
     const sv = document.getElementById('search-vehicle');
     const sl = document.getElementById('search-license');
-    if (sb) sb.onchange = () => onSearchCascadeChange('branch');
-    if (sv) sv.onchange = () => onSearchCascadeChange('vehicle_type');
-    if (sl) sl.onchange = () => onSearchCascadeChange('license');
+    if (sb) sb.onchange = () => onSearchCascadeChange_('branch');
+    if (sv) sv.onchange = () => onSearchCascadeChange_('vehicle_type');
+    if (sl) sl.onchange = () => onSearchCascadeChange_('license');
 
-    // ฝั่งแท็บบันทึกข้อมูล: สลับให้เป็นการเลือก/กรองแบบธรรมดา (ไม่เรียก cascade/ดึง Daily_Records อัตโนมัติ)
+    // คงการทำงานของแท็บบันทึกข้อมูลไว้เหมือนเดิม
     const fb = document.getElementById('input-branch');
     const fv = document.getElementById('input-vehicle-type');
     const fl = document.getElementById('input-license');
-    if (fb) {
-      fb.onchange = function () {
-        if (typeof handleCustomSelect === 'function') handleCustomSelect('branch');
-      };
-    }
-    if (fv) {
-      fv.onchange = function () {
-        if (typeof handleCustomSelect === 'function') handleCustomSelect('vehicle-type');
-      };
-    }
-    if (fl) {
-      fl.onchange = function () {
-        if (typeof handleCustomSelect === 'function') handleCustomSelect('license');
-      };
-    }
+    if (fb) fb.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('branch'); };
+    if (fv) fv.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('vehicle-type'); };
+    if (fl) fl.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('license'); };
 
-    const origClearSearchFilters = window.clearSearchFilters;
-    window.clearSearchFilters = function () {
-      searchCascadeOrder = [];
-      if (searchDatePicker) searchDatePicker.clear(false);
-      const sd = document.getElementById('search-date');
-      if (sd) sd.value = '';
-      const sp = document.getElementById('search-thai-date-preview');
-      if (sp) sp.textContent = 'วันที่: -';
-      if (typeof origClearSearchFilters === 'function') origClearSearchFilters();
-      applySearchCascadeOptions_(null);
-      if (typeof renderSearchResultsList === 'function') renderSearchResultsList();
-    };
+    applySearchCascadeOptions_(null);
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(wireSwappedHandlers_, 60);
-  });
-})();
-
-    </script>
-</body>
-</html>
-<script>
-(function () {
-  function getTodayISO_Patch_() {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  }
-
-  function extractLatestDailyRecordDates_() {
-    const recs = Array.isArray(window.dailyRecordsCache) ? window.dailyRecordsCache : [];
-    const latestByDate = new Map();
-
-    recs.forEach(r => {
-      if (!r) return;
-      const d = String(r.form_date || r.date || '').trim().slice(0, 10);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
-      const ts = String(r.timestamp_server || r.savedAt || '');
-      const prev = latestByDate.get(d);
-      if (!prev || ts >= prev) {
-        latestByDate.set(d, ts);
-      }
-    });
-
-    // Fallback to localStorage records if cache is empty
-    if (latestByDate.size === 0) {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k || !k.startsWith('pea_record_')) continue;
-        try {
-          const parsed = JSON.parse(localStorage.getItem(k));
-          if (!parsed || !parsed.shifts) continue;
-          const d = String(parsed.date || '').trim().slice(0, 10);
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
-          const hasShift = ['1', '2', '3'].some(s => Boolean(parsed.shifts[s]));
-          if (!hasShift) continue;
-          const ts = String(parsed.updatedAt || '');
-          const prev = latestByDate.get(d) || '';
-          if (!prev || ts >= prev) latestByDate.set(d, ts);
-        } catch (e) {}
-      }
-    }
-
-    return Array.from(latestByDate.keys()).sort((a, b) => b.localeCompare(a));
-  }
-
-  let searchFpInstance = null;
-  let searchAllowedSet = new Set();
-
-  function syncSearchDatePickerWithDailyRecords_() {
-    const inp = document.getElementById('search-date');
-    if (!inp || typeof flatpickr !== 'function') return;
-
-    const dates = extractLatestDailyRecordDates_();
-    searchAllowedSet = new Set(dates);
-    const todayStr = getTodayISO_Patch_();
-
-    const dl = document.getElementById('search-saved-dates-datalist');
-    if (dl) {
-      dl.innerHTML = dates.map(d => `<option value="${d}"></option>`).join('');
-    }
-
-    const hint = document.getElementById('search-date-filter-hint');
-    if (hint) {
-      if (dates.length === 0) {
-        hint.innerHTML = '<span class="text-rose-600 font-medium">ไม่พบวันที่ที่เคยบันทึกใน Daily_Records</span>';
-      } else {
-        hint.innerHTML = `<span class="text-pea-purple font-medium">เลือกได้เฉพาะวันที่เคยบันทึกใน Daily_Records (${dates.length} วัน • สีม่วง = เลือกได้ / สีเทา = เลือกไม่ได้)</span>`;
-      }
-    }
-
-    const enableConfig = dates.length > 0 ? dates : [function () { return false; }];
-
-    if (searchFpInstance) {
-      searchFpInstance.set('maxDate', todayStr);
-      searchFpInstance.set('enable', enableConfig);
-      if (inp.value && !searchAllowedSet.has(inp.value)) {
-        searchFpInstance.clear(false);
-        inp.value = '';
-        const prev = document.getElementById('search-thai-date-preview');
-        if (prev) prev.textContent = 'วันที่: -';
-      }
-      searchFpInstance.redraw();
-    } else {
-      searchFpInstance = flatpickr(inp, {
-        locale: (window.flatpickr && flatpickr.l10ns && flatpickr.l10ns.th) ? flatpickr.l10ns.th : 'default',
-        dateFormat: 'Y-m-d',
-        maxDate: todayStr,
-        enable: enableConfig,
-        disableMobile: true,
-        allowInput: false,
-        clickOpens: true,
-        onDayCreate: function (dObj, dStr, fp, dayElem) {
-          if (!dayElem || !dayElem.dateObj) return;
-          const y = dayElem.dateObj.getFullYear();
-          const m = String(dayElem.dateObj.getMonth() + 1).padStart(2, '0');
-          const d = String(dayElem.dateObj.getDate()).padStart(2, '0');
-          const iso = `${y}-${m}-${d}`;
-          if (searchAllowedSet.has(iso)) {
-            dayElem.classList.add('has-record');
-          }
-        },
-        onChange: function (selectedDates, dateStr) {
-          inp.value = dateStr || '';
-          const prev = document.getElementById('search-thai-date-preview');
-          if (prev) prev.textContent = `วันที่: ${typeof formatThaiDate === 'function' ? formatThaiDate(dateStr) : (dateStr || '-')}`;
-          if (typeof renderSearchResultsList === 'function') renderSearchResultsList();
-        }
-      });
-    }
-  }
-
-  function enforceFormDateNoFuture_() {
-    const inp = document.getElementById('input-date');
-    if (!inp) return;
-    inp.max = getTodayISO_Patch_();
-    if (typeof initOrUpdateDatePicker === 'function') {
-      initOrUpdateDatePicker(null);
-    }
-  }
-
-  const origRenderSearchResultsList = window.renderSearchResultsList;
-  if (typeof origRenderSearchResultsList === 'function') {
-    window.renderSearchResultsList = function () {
-      syncSearchDatePickerWithDailyRecords_();
-      return origRenderSearchResultsList.apply(this, arguments);
-    };
-  }
-
-  const origClearSearchFilters = window.clearSearchFilters;
-  if (typeof origClearSearchFilters === 'function') {
-    window.clearSearchFilters = function () {
-      if (searchFpInstance) searchFpInstance.clear(false);
-      const prev = document.getElementById('search-thai-date-preview');
-      if (prev) prev.textContent = 'วันที่: -';
-      return origClearSearchFilters.apply(this, arguments);
-    };
-  }
-
-  window.addEventListener('DOMContentLoaded', function () {
-    setTimeout(function () {
-      enforceFormDateNoFuture_();
-      syncSearchDatePickerWithDailyRecords_();
-    }, 300);
+    setTimeout(wireHandlers_, 60);
   });
 })();
 </script>
+</body>
 </html>
