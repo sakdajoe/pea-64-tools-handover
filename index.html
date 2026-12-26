@@ -803,7 +803,7 @@
                             <i data-lucide="building-2" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>การไฟฟ้าส่วนภูมิภาค (สาขา)</span>
                         </label>
-                        <select id="input-branch" onchange="handleCustomSelect('branch');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-branch" onchange="handleCustomSelect('branch'); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('branch');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-branch" placeholder="พิมพ์ชื่อสาขา กฟภ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -830,7 +830,7 @@
                             <i data-lucide="truck" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>ประจำรถ</span>
                         </label>
-                        <select id="input-vehicle-type" onchange="handleCustomSelect('vehicle-type');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-vehicle-type" onchange="handleCustomSelect('vehicle-type'); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('vehicle_type');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
                         <input type="text" id="custom-vehicle-type" placeholder="ระบุประเภทรถ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
@@ -841,9 +841,9 @@
                             <i data-lucide="hash" class="w-3.5 h-3.5 text-pea-purple"></i>
                             <span>หมายเลขทะเบียน</span>
                         </label>
-                        <select id="input-license" onchange="handleCustomSelect('license');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
+                        <select id="input-license" onchange="handleCustomSelect('license'); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('license');" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
-                        <input type="text" id="custom-license" onchange="loadDayData()" placeholder="ระบุหมายเลขทะเบียน..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
+                        <input type="text" id="custom-license" onchange="loadDayData(); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('license');" placeholder="ระบุหมายเลขทะเบียน..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
                     </div>
 
                     <!-- ช่วงเวลาเข้าเวร -->
@@ -852,7 +852,7 @@
                             <i data-lucide="timer" class="w-3.5 h-3.5 text-pea-gold"></i>
                             <span>ช่วงเวลาเข้าเวร (Shift)</span>
                         </label>
-                        <select id="input-shift" onchange="onShiftChange(false, false);" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
+                        <select id="input-shift" onchange="onShiftChange(false, false); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('shift');" class="modern-input w-full rounded-xl border border-pea-gold/45 bg-gradient-to-r from-pea-light to-pea-goldLight/70 px-3.5 py-2.5 text-sm font-bold text-pea-dark focus:outline-none">
                             <option value="">-- เลือกช่วงเวลาเข้าเวร (Shift) --</option>
                             <option value="1">ช่วงที่ 1 เวลา 00.30 - 08.30 น.</option>
                             <option value="2">ช่วงที่ 2 เวลา 08.30 - 16.30 น.</option>
@@ -916,8 +916,8 @@
                             <i data-lucide="redo-2" class="w-3.5 h-3.5 shrink-0"></i>
                             <span>Redo</span>
                         </button>
-                        <button type="button" onclick="resetToStandard()" class="text-[10px] sm:text-xs bg-gradient-to-r from-pea-goldLight to-amber-100/90 text-pea-goldDark border border-pea-gold/50 hover:bg-amber-100 font-bold px-2.5 sm:px-3 py-1.5 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition active:scale-95 shadow-2xs">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-pea-gold shrink-0"></i>
+                        <button type="button" onclick="resetToStandard()" class="text-[10px] sm:text-xs bg-gradient-to-r from-pea-purple to-pea-purpleMid text-white border border-pea-dark/40 hover:opacity-95 font-bold px-2.5 sm:px-3 py-1.5 rounded-xl flex items-center gap-1 whitespace-nowrap shrink-0 transition active:scale-95 shadow-pea">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#F8CE62] shrink-0"></i>
                             <span>ตั้งค่าเป็นมาตรฐานทั้งหมด</span>
                         </button>
                     </div>
@@ -1117,19 +1117,49 @@
                 </div>
             </div>
 
-            <!-- Filter Card -->
+            <!-- Filter Card (Search Bar + Pattern Chips + Expandable Advanced Filters) -->
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-center justify-between border-b border-pea-soft/70 pb-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pea-soft/70 pb-2.5">
                     <h3 class="text-sm font-bold text-pea-dark flex items-center gap-2">
                         <i data-lucide="filter" class="w-4 h-4 text-pea-purple"></i>
-                        เงื่อนไขการค้นหาข้อมูล (เว้นว่างเพื่อดูทั้งหมด)
+                        <span>ค้นหาและกรองข้อมูล (แพตเทิร์น + ตัวกรอง)</span>
+                        <span id="search-active-filter-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-pea-goldLight text-pea-goldDark border border-pea-gold/40">กรองอยู่</span>
                     </h3>
-                    <button type="button" onclick="clearSearchFilters()" class="text-xs text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-semibold transition">
-                        ล้างตัวกรอง
-                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="toggleSearchAdvancedFilters()" id="btn-toggle-search-filters" class="text-xs text-pea-purple bg-pea-light hover:bg-pea-soft/70 px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition whitespace-nowrap">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                            <span>ตัวกรอง</span>
+                        </button>
+                        <button type="button" onclick="clearSearchFilters()" class="text-xs text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-semibold transition whitespace-nowrap">
+                            ล้างตัวกรอง
+                        </button>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Pattern Search Input with Live Character-by-Character Typeahead Dropdown -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-pea-purple absolute left-3.5 top-1/2 -translate-y-1/2 z-10"></i>
+                    <input type="text" id="search-pattern-input" autocomplete="off" oninput="onSearchPatternInput()" onfocus="onSearchPatternFocus()" onkeydown="onSearchPatternKeydown(event)" placeholder="พิมพ์แพตเทิร์นค้นหา เช่น ทะเบียน 80-7167, วันที่ 2569, ช่วง 1, สาขาท้ายเหมือง..." class="modern-input w-full pl-10 pr-9 py-2.5 rounded-xl border border-pea-soft bg-white text-sm focus:outline-none shadow-2xs">
+                    <button type="button" id="search-pattern-clear" onclick="clearSearchPattern()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1 z-10" aria-label="ล้างคำค้นหา">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <div id="search-typeahead-dropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border-2 border-pea-purple/40 rounded-2xl shadow-pea-lg max-h-72 overflow-y-auto divide-y divide-fuchsia-50"></div>
+                </div>
+
+                <!-- Quick Pattern Chips -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" onclick="setSearchShiftPattern('')" data-shift-chip="" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-bold bg-pea-purple text-white shadow-2xs whitespace-nowrap transition">ทั้งหมด</button>
+                    <button type="button" onclick="setSearchShiftPattern('complete')" data-shift-chip="complete" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap transition">ครบ 3/3 ช่วง</button>
+                    <button type="button" onclick="setSearchShiftPattern('incomplete')" data-shift-chip="incomplete" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 whitespace-nowrap transition">ยังไม่ครบ 3 ช่วง</button>
+                    <button type="button" onclick="toggleSearchShiftCombo('1')" data-shift-chip="1" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition">มีช่วง 1</button>
+                    <button type="button" onclick="toggleSearchShiftCombo('2')" data-shift-chip="2" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition">มีช่วง 2</button>
+                    <button type="button" onclick="toggleSearchShiftCombo('3')" data-shift-chip="3" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition">มีช่วง 3</button>
+                    <button type="button" onclick="setSearchShiftPattern('missing_1')" data-shift-chip="missing_1" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 whitespace-nowrap transition">ขาด 1 ช่วง</button>
+                    <button type="button" onclick="setSearchShiftPattern('missing_2')" data-shift-chip="missing_2" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 whitespace-nowrap transition">ขาด 2 ช่วง</button>
+                </div>
+
+                <!-- Advanced Filters Grid -->
+                <div id="search-advanced-filters" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1">การไฟฟ้าส่วนภูมิภาค (สาขา)</label>
                         <select id="search-branch" onchange="renderSearchResultsList()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
@@ -1152,18 +1182,57 @@
                             <option value="">-- ทุกทะเบียน --</option>
                         </select>
                     </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">สถานะช่วงเวลา (ตัวกรองเพิ่มเติม)</label>
+                        <select id="search-shift-status" onchange="onSearchShiftStatusSelectChange()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
+                            <option value="">-- ทุกสถานะช่วงเวลา --</option>
+                            <option value="complete">ครบทั้ง 3 ช่วงเวลา (3/3)</option>
+                            <option value="incomplete">ยังไม่ครบ 3 ช่วงเวลา</option>
+                            <option value="1">มีบันทึกช่วงที่ 1</option>
+                            <option value="2">มีบันทึกช่วงที่ 2</option>
+                            <option value="3">มีบันทึกช่วงที่ 3</option>
+                            <option value="missing_1">ขาด 1 ช่วง</option>
+                            <option value="missing_2">ขาด 2 ช่วง</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">การเรียงลำดับผลลัพธ์</label>
+                        <select id="search-sort" onchange="renderSearchResultsList()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
+                            <option value="date_desc">วันที่ล่าสุด → เก่าสุด</option>
+                            <option value="date_asc">วันที่เก่าสุด → ล่าสุด</option>
+                            <option value="shifts_desc">จำนวนช่วงที่บันทึกมาก → น้อย</option>
+                            <option value="shifts_asc">จำนวนช่วงที่บันทึกน้อย → มาก</option>
+                            <option value="license_asc">หมายเลขทะเบียน (ก-ฮ / 0-9)</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
             <!-- Results List -->
             <div class="bento-card rounded-3xl p-4 sm:p-5 space-y-3">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-pea-dark">รายการที่พบในฐานข้อมูล</h3>
-                    <span id="search-result-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pea-light text-pea-purple border border-pea-soft">0 รายการ</span>
+                    <div class="flex items-center flex-wrap gap-1.5">
+                        <span id="search-result-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pea-light text-pea-purple border border-pea-soft">0 รายการ</span>
+                        <button type="button" onclick="setSearchPageSize(5)" id="page-size-5" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition whitespace-nowrap">หน้าละ 5 รายการ</button>
+                        <button type="button" onclick="setSearchPageSize(10)" id="page-size-10" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition whitespace-nowrap">หน้าละ 10 รายการ</button>
+                        <button type="button" onclick="setSearchPageSize(0)" id="page-size-all" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition whitespace-nowrap">แสดงทั้งหมด</button>
+                    </div>
                 </div>
                 <div id="search-results-container" class="space-y-2.5">
                     <div class="text-center py-8 text-xs text-gray-400 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
                         กำลังเตรียมข้อมูล... กดปุ่ม "อัปเดตรายการ" เพื่อดึงข้อมูลล่าสุดจาก Google Sheet
+                    </div>
+                </div>
+                <div id="search-pagination-bar" class="hidden pt-2 border-t border-pea-soft/70 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+                    <span id="search-pagination-summary" class="font-medium tabular-nums">แสดง 0–0 จาก 0 รายการ (หน้า 1 / 1)</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="search-prev-page-btn" onclick="changeSearchPage(-1)" class="px-3.5 py-1.5 rounded-xl border border-pea-soft bg-white text-pea-purple font-semibold hover:bg-pea-light disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap">
+                            ← หน้าก่อนหน้า
+                        </button>
+                        <button type="button" id="search-next-page-btn" onclick="changeSearchPage(1)" class="px-3.5 py-1.5 rounded-xl border border-pea-soft bg-white text-pea-purple font-semibold hover:bg-pea-light disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap">
+                            หน้าถัดไป →
+                        </button>
                     </div>
                 </div>
             </div>
@@ -2974,9 +3043,9 @@
                 url.searchParams.set('action', 'get_day');
                 url.searchParams.set('date', dateVal);
                 url.searchParams.set('branch', getFieldValue('input-branch', 'custom-branch'));
-                if (licenseVal && licenseVal !== '-') {
-                    url.searchParams.set('license', licenseVal);
-                }
+                url.searchParams.set('vehicle_type', getFieldValue('input-vehicle-type', 'custom-vehicle-type'));
+                url.searchParams.set('license', (licenseVal && licenseVal !== '-') ? licenseVal : '');
+                url.searchParams.set('shift', String(document.getElementById('input-shift')?.value || ''));
 
                 const res = await fetch(url.toString(), { method: 'GET' });
                 if (!res.ok) return;
@@ -5624,19 +5693,27 @@ const OPTION_INPUT_MAP = [
         // 9. NAVIGATION & TOAST
         // ==========================================
         function switchTab(tabName) {
-            ['form', 'report', 'settings'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.add('hidden');
+            ['form', 'search', 'report', 'settings'].forEach(t => {
+                const sec = document.getElementById(`tab-${t}`);
+                if (sec) sec.classList.add('hidden');
                 const navBtn = document.getElementById(`nav-${t}`);
-                navBtn.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl text-gray-600 hover:bg-pea-light/70 hover:text-pea-purple font-medium transition whitespace-nowrap";
-                const iconEl = navBtn.querySelector('i');
-                if (iconEl) iconEl.classList.remove('text-[#F8CE62]');
+                if (navBtn) {
+                    navBtn.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl text-gray-600 hover:bg-pea-light/70 hover:text-pea-purple font-medium transition whitespace-nowrap";
+                    const iconEl = navBtn.querySelector('i');
+                    if (iconEl) iconEl.classList.remove('text-[#F8CE62]');
+                }
             });
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeSec = document.getElementById(`tab-${tabName}`);
+            if (activeSec) activeSec.classList.remove('hidden');
             const activeNav = document.getElementById(`nav-${tabName}`);
-            activeNav.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-gradient-to-r from-pea-purple to-pea-purpleMid text-white font-bold shadow-sm transition whitespace-nowrap";
-            const activeIcon = activeNav.querySelector('i');
-            if (activeIcon) activeIcon.classList.add('text-[#F8CE62]');
-            if (tabName === 'report') {
+            if (activeNav) {
+                activeNav.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-gradient-to-r from-pea-purple to-pea-purpleMid text-white font-bold shadow-sm transition whitespace-nowrap";
+                const activeIcon = activeNav.querySelector('i');
+                if (activeIcon) activeIcon.classList.add('text-[#F8CE62]');
+            }
+            if (tabName === 'search') {
+                if (typeof refreshSearchIndexFromCloud === 'function') refreshSearchIndexFromCloud();
+            } else if (tabName === 'report') {
                 renderReportPreview();
             } else if (tabName === 'settings') {
                 syncSignatureVaultFromCloud(false).then(() => renderSavedSignaturesList());
@@ -5800,6 +5877,13 @@ const OPTION_INPUT_MAP = [
         // ==========================================
         // 10. SEPARATED FETCH & SEARCH MODULE
         // ==========================================
+        let searchShiftFilterValue = '';
+        let searchSelectedShiftsSet = new Set(); // Multi-select for '1', '2', '3' only
+        let searchPageSize = 5; // 5, 10, or 0 (all)
+        let searchCurrentPage = 1;
+        let searchLastGroupedRecords = [];
+        let searchTypeaheadActiveIndex = -1;
+
         function populateSearchFilterDropdowns() {
             const fill = (id, items, label) => {
                 const el = document.getElementById(id);
@@ -5816,11 +5900,20 @@ const OPTION_INPUT_MAP = [
         }
 
         function clearSearchFilters() {
-            ['search-branch', 'search-date', 'search-vehicle', 'search-license'].forEach(id => {
+            ['search-branch', 'search-date', 'search-vehicle', 'search-license', 'search-pattern-input', 'search-shift-status'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
-            renderSearchResultsList();
+            searchShiftFilterValue = '';
+            searchSelectedShiftsSet.clear();
+            searchCurrentPage = 1;
+            hideSearchTypeaheadDropdown();
+            syncSearchShiftChipUI();
+            if (typeof refreshSearchIndexFromCloud === 'function') {
+                refreshSearchIndexFromCloud();
+            } else {
+                renderSearchResultsList();
+            }
         }
 
         async function refreshSearchIndexFromCloud() {
@@ -5829,6 +5922,7 @@ const OPTION_INPUT_MAP = [
             try {
                 await fetchDailyRecordsIndexFromCloud_();
                 populateSearchFilterDropdowns();
+                searchCurrentPage = 1;
                 renderSearchResultsList();
                 showToast('อัปเดตรายการจาก Google Sheet แล้ว');
             } finally {
@@ -5836,149 +5930,496 @@ const OPTION_INPUT_MAP = [
             }
         }
 
-        function renderSearchResultsList() {
-            const container = document.getElementById('search-results-container');
-            const countBadge = document.getElementById('search-result-count');
-            if (!container) return;
+        function toggleSearchAdvancedFilters() {
+            const box = document.getElementById('search-advanced-filters');
+            if (!box) return;
+            box.classList.toggle('hidden');
+        }
 
-            const fBranch = (document.getElementById('search-branch')?.value || '').trim();
-            const fDate = (document.getElementById('search-date')?.value || '').trim();
-            const fVehicle = (document.getElementById('search-vehicle')?.value || '').trim();
-            const fLicense = (document.getElementById('search-license')?.value || '').trim();
+        function clearSearchPattern() {
+            const inp = document.getElementById('search-pattern-input');
+            if (inp) inp.value = '';
+            searchCurrentPage = 1;
+            hideSearchTypeaheadDropdown();
+            renderSearchResultsList();
+        }
 
-            const list = (dailyRecordsCache || []).filter(r => {
-                if (fBranch && r.branch !== fBranch) return false;
-                if (fDate && r.form_date !== fDate) return false;
-                if (fVehicle && r.vehicle_type !== fVehicle) return false;
-                if (fLicense && r.license !== fLicense) return false;
-                return true;
+        function syncSearchShiftChipUI() {
+            const hasCombo = searchSelectedShiftsSet.size > 0;
+            const activeVal = hasCombo ? '' : searchShiftFilterValue;
+
+            document.querySelectorAll('.search-shift-chip').forEach(btn => {
+                const chipVal = btn.getAttribute('data-shift-chip') || '';
+                let isActive = false;
+                if (chipVal === '1' || chipVal === '2' || chipVal === '3') {
+                    isActive = searchSelectedShiftsSet.has(chipVal);
+                } else {
+                    isActive = (!hasCombo && chipVal === activeVal);
+                }
+
+                if (isActive) {
+                    btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-bold bg-pea-purple text-white shadow-2xs whitespace-nowrap transition';
+                } else if (chipVal === 'complete') {
+                    btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap transition';
+                } else if (chipVal === 'incomplete' || chipVal === 'missing_1' || chipVal === 'missing_2') {
+                    btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 whitespace-nowrap transition';
+                } else {
+                    btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition';
+                }
             });
+        }
 
-            // จัดกลุ่มตาม สาขา + วันที่ + ทะเบียน เพื่อแสดงรวมเป็น 1 การ์ดต่อวัน
-            const grouped = new Map();
-            list.forEach(r => {
-                const key = `${r.branch}|${r.form_date}|${r.license}`;
-                if (!grouped.has(key)) {
-                    grouped.set(key, {
+        function setSearchShiftPattern(val) {
+            searchSelectedShiftsSet.clear();
+            searchShiftFilterValue = val || '';
+            const sel = document.getElementById('search-shift-status');
+            if (sel) sel.value = searchShiftFilterValue;
+            searchCurrentPage = 1;
+            syncSearchShiftChipUI();
+            renderSearchResultsList();
+        }
+
+        function toggleSearchShiftCombo(shiftNum) {
+            const s = String(shiftNum);
+            if (searchSelectedShiftsSet.has(s)) {
+                searchSelectedShiftsSet.delete(s);
+            } else {
+                searchSelectedShiftsSet.add(s);
+            }
+            searchShiftFilterValue = '';
+            const sel = document.getElementById('search-shift-status');
+            if (sel) sel.value = '';
+            searchCurrentPage = 1;
+            syncSearchShiftChipUI();
+            renderSearchResultsList();
+        }
+
+        function onSearchShiftStatusSelectChange() {
+            const sel = document.getElementById('search-shift-status');
+            const val = sel ? (sel.value || '') : '';
+            searchSelectedShiftsSet.clear();
+            searchShiftFilterValue = val;
+            searchCurrentPage = 1;
+            syncSearchShiftChipUI();
+            renderSearchResultsList();
+        }
+
+        function setSearchPageSize(size) {
+            searchPageSize = Number(size) || 0;
+            searchCurrentPage = 1;
+            renderSearchResultsList();
+        }
+
+        function changeSearchPage(delta) {
+            const pageSize = searchPageSize > 0 ? searchPageSize : Math.max(1, searchLastGroupedRecords.length);
+            const totalPages = Math.max(1, Math.ceil(searchLastGroupedRecords.length / pageSize));
+            const nextPage = Math.min(totalPages, Math.max(1, searchCurrentPage + delta));
+            if (nextPage === searchCurrentPage) return;
+            searchCurrentPage = nextPage;
+            renderSearchResultsList();
+        }
+
+        function updateSearchPaginationUI(totalItems) {
+            const bar = document.getElementById('search-pagination-bar');
+            const summary = document.getElementById('search-pagination-summary');
+            const prevBtn = document.getElementById('search-prev-page-btn');
+            const nextBtn = document.getElementById('search-next-page-btn');
+
+            const b5 = document.getElementById('page-size-5');
+            const b10 = document.getElementById('page-size-10');
+            const bAll = document.getElementById('page-size-all');
+            const setBtnStyle = (btn, active) => {
+                if (!btn) return;
+                btn.className = active
+                    ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-pea-purple text-white shadow-2xs transition whitespace-nowrap'
+                    : 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-pea-light text-pea-purple border border-pea-soft hover:bg-pea-soft/70 transition whitespace-nowrap';
+            };
+            setBtnStyle(b5, searchPageSize === 5);
+            setBtnStyle(b10, searchPageSize === 10);
+            setBtnStyle(bAll, searchPageSize === 0);
+
+            if (!bar || !summary || !prevBtn || !nextBtn) return;
+            if (totalItems === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+            bar.classList.remove('hidden');
+
+            const effectiveSize = searchPageSize > 0 ? searchPageSize : totalItems;
+            const totalPages = Math.max(1, Math.ceil(totalItems / effectiveSize));
+            if (searchCurrentPage > totalPages) searchCurrentPage = totalPages;
+
+            const startIdx = (searchCurrentPage - 1) * effectiveSize;
+            const endIdx = Math.min(totalItems, startIdx + effectiveSize);
+            summary.textContent = `แสดง ${startIdx + 1}–${endIdx} จาก ${totalItems} รายการ (หน้า ${searchCurrentPage} / ${totalPages})`;
+
+            prevBtn.disabled = searchCurrentPage <= 1;
+            nextBtn.disabled = searchCurrentPage >= totalPages;
+        }
+
+        function getGroupedSearchRecords_() {
+            const branchF = (document.getElementById('search-branch')?.value || '').trim();
+            const dateF = (document.getElementById('search-date')?.value || '').trim();
+            const vehicleF = (document.getElementById('search-vehicle')?.value || '').trim();
+            const licenseF = (document.getElementById('search-license')?.value || '').trim();
+            const patternF = (document.getElementById('search-pattern-input')?.value || '').trim().toLowerCase();
+            const sortF = (document.getElementById('search-sort')?.value || 'date_desc');
+
+            const groupedMap = new Map();
+            (dailyRecordsCache || []).forEach(r => {
+                const key = `${r.branch}|${r.form_date}|${r.vehicle_type}|${r.license}`;
+                if (!groupedMap.has(key)) {
+                    groupedMap.set(key, {
                         branch: r.branch,
                         form_date: r.form_date,
                         vehicle_type: r.vehicle_type,
                         license: r.license,
-                        shifts: new Set(),
-                        latestTs: r.timestamp_server || ''
+                        shifts: new Set()
                     });
                 }
-                const g = grouped.get(key);
-                if (r.shift) g.shifts.add(String(r.shift));
-                if ((r.timestamp_server || '') > g.latestTs) g.latestTs = r.timestamp_server;
+                if (r.shift) groupedMap.get(key).shifts.add(String(r.shift));
             });
 
-            const rows = Array.from(grouped.values()).sort((a, b) => b.form_date.localeCompare(a.form_date));
-            if (countBadge) countBadge.textContent = `${rows.length} รายการ`;
+            let list = Array.from(groupedMap.values()).filter(item => {
+                if (branchF && item.branch !== branchF) return false;
+                if (dateF && item.form_date !== dateF) return false;
+                if (vehicleF && item.vehicle_type !== vehicleF) return false;
+                if (licenseF && item.license !== licenseF) return false;
 
-            if (rows.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-xs text-gray-500 bg-gray-50 rounded-2xl border border-dashed border-gray-200">ไม่พบข้อมูลที่ตรงกับเงื่อนไขการค้นหา</div>`;
+                if (searchSelectedShiftsSet.size > 0) {
+                    for (const s of searchSelectedShiftsSet) {
+                        if (!item.shifts.has(s)) return false;
+                    }
+                } else if (searchShiftFilterValue === 'complete') {
+                    if (item.shifts.size < 3) return false;
+                } else if (searchShiftFilterValue === 'incomplete') {
+                    if (item.shifts.size >= 3) return false;
+                } else if (searchShiftFilterValue === 'missing_1') {
+                    if (item.shifts.size !== 2) return false;
+                } else if (searchShiftFilterValue === 'missing_2') {
+                    if (item.shifts.size !== 1) return false;
+                } else if (['1', '2', '3'].includes(searchShiftFilterValue)) {
+                    if (!item.shifts.has(searchShiftFilterValue)) return false;
+                }
+
+                if (patternF) {
+                    const thaiDate = formatThaiDate(item.form_date).toLowerCase();
+                    const shiftsStr = Array.from(item.shifts).sort().map(s => `ช่วง ${s}`).join(' ');
+                    const hay = `${item.branch} ${item.form_date} ${thaiDate} ${item.vehicle_type} ${item.license} ${shiftsStr}`.toLowerCase();
+                    if (!hay.includes(patternF)) return false;
+                }
+                return true;
+            });
+
+            list.sort((a, b) => {
+                if (sortF === 'date_asc') return a.form_date.localeCompare(b.form_date);
+                if (sortF === 'shifts_desc') return b.shifts.size - a.shifts.size || b.form_date.localeCompare(a.form_date);
+                if (sortF === 'shifts_asc') return a.shifts.size - b.shifts.size || b.form_date.localeCompare(a.form_date);
+                if (sortF === 'license_asc') return String(a.license).localeCompare(String(b.license), 'th');
+                return b.form_date.localeCompare(a.form_date);
+            });
+
+            return list;
+        }
+
+        function highlightMatchText_(text, query) {
+            const raw = String(text || '');
+            if (!query) return xmlEscape(raw);
+            const lower = raw.toLowerCase();
+            const qLower = query.toLowerCase();
+            const idx = lower.indexOf(qLower);
+            if (idx === -1) return xmlEscape(raw);
+            const before = raw.slice(0, idx);
+            const match = raw.slice(idx, idx + query.length);
+            const after = raw.slice(idx + query.length);
+            return `${xmlEscape(before)}<mark class="bg-amber-200/90 text-pea-dark font-extrabold px-0.5 rounded">${xmlEscape(match)}</mark>${xmlEscape(after)}`;
+        }
+
+        function hideSearchTypeaheadDropdown() {
+            const dd = document.getElementById('search-typeahead-dropdown');
+            if (dd) dd.classList.add('hidden');
+            searchTypeaheadActiveIndex = -1;
+        }
+
+        function renderSearchTypeaheadDropdown() {
+            const inp = document.getElementById('search-pattern-input');
+            const dd = document.getElementById('search-typeahead-dropdown');
+            if (!inp || !dd) return;
+
+            const query = inp.value.trim();
+            if (!query) {
+                hideSearchTypeaheadDropdown();
                 return;
             }
 
-            container.innerHTML = rows.map(item => {
-                const shiftBadges = ['1', '2', '3'].map(s => {
-                    const has = item.shifts.has(s);
-                    return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${has ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-400 border border-gray-200'}">ช่วง ${s}${has ? ' ✓' : ''}</span>`;
-                }).join(' ');
+            const matches = getGroupedSearchRecords_();
+            if (matches.length === 0) {
+                dd.innerHTML = `<div class="px-4 py-3 text-xs text-gray-500">ไม่พบรายการที่ตรงกับ "${xmlEscape(query)}"</div>`;
+                dd.classList.remove('hidden');
+                searchTypeaheadActiveIndex = -1;
+                return;
+            }
+
+            const headerHtml = `<div class="px-3.5 py-2 bg-pea-light/90 text-[11px] font-bold text-pea-dark flex items-center justify-between sticky top-0">
+                <span>พบ ${matches.length} รายการที่ตรงกัน (คลิกหรือกด Enter เพื่อเลือก)</span>
+                <button type="button" onclick="hideSearchTypeaheadDropdown()" class="text-pea-purple hover:underline text-[10px]">ปิด</button>
+            </div>`;
+
+            const rowsHtml = matches.slice(0, 25).map((item, idx) => {
+                const shiftsArr = Array.from(item.shifts).sort();
+                const shiftBadge = shiftsArr.length === 3
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0">ครบ 3/3</span>'
+                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">${shiftsArr.length}/3 ช่วง</span>`;
+                return `
+                    <button type="button" data-typeahead-idx="${idx}" onclick="selectSearchTypeaheadItem(${idx})" class="search-typeahead-item w-full text-left px-3.5 py-2.5 hover:bg-pea-light/80 flex items-center justify-between gap-2 transition cursor-pointer">
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-pea-dark truncate">
+                                ${highlightMatchText_(item.license, query)} • ${highlightMatchText_(formatThaiDate(item.form_date), query)}
+                            </div>
+                            <div class="text-[11px] text-gray-500 truncate mt-0.5">
+                                ${highlightMatchText_(item.branch, query)} — ${highlightMatchText_(item.vehicle_type, query)}
+                            </div>
+                        </div>
+                        ${shiftBadge}
+                    </button>
+                `;
+            }).join('');
+
+            dd.innerHTML = headerHtml + rowsHtml;
+            dd.classList.remove('hidden');
+            searchTypeaheadActiveIndex = -1;
+        }
+
+        function selectSearchTypeaheadItem(idx) {
+            const matches = getGroupedSearchRecords_();
+            const item = matches[idx];
+            if (!item) return;
+            const inp = document.getElementById('search-pattern-input');
+            if (inp) inp.value = item.license;
+            hideSearchTypeaheadDropdown();
+            searchCurrentPage = 1;
+            renderSearchResultsList();
+        }
+
+        function onSearchPatternInput() {
+            searchCurrentPage = 1;
+            renderSearchTypeaheadDropdown();
+            renderSearchResultsList();
+        }
+
+        function onSearchPatternFocus() {
+            const inp = document.getElementById('search-pattern-input');
+            if (inp && inp.value.trim()) {
+                renderSearchTypeaheadDropdown();
+            }
+        }
+
+        function onSearchPatternKeydown(e) {
+            const dd = document.getElementById('search-typeahead-dropdown');
+            if (!dd || dd.classList.contains('hidden')) return;
+            const items = dd.querySelectorAll('.search-typeahead-item');
+            if (!items.length) return;
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                searchTypeaheadActiveIndex = (searchTypeaheadActiveIndex + 1) % items.length;
+                items.forEach((el, i) => el.classList.toggle('bg-pea-light', i === searchTypeaheadActiveIndex));
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                searchTypeaheadActiveIndex = (searchTypeaheadActiveIndex - 1 + items.length) % items.length;
+                items.forEach((el, i) => el.classList.toggle('bg-pea-light', i === searchTypeaheadActiveIndex));
+            } else if (e.key === 'Enter') {
+                if (searchTypeaheadActiveIndex >= 0 && searchTypeaheadActiveIndex < items.length) {
+                    e.preventDefault();
+                    selectSearchTypeaheadItem(searchTypeaheadActiveIndex);
+                } else {
+                    hideSearchTypeaheadDropdown();
+                }
+            } else if (e.key === 'Escape') {
+                hideSearchTypeaheadDropdown();
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const inp = document.getElementById('search-pattern-input');
+            const dd = document.getElementById('search-typeahead-dropdown');
+            if (!inp || !dd) return;
+            if (!inp.contains(e.target) && !dd.contains(e.target)) {
+                hideSearchTypeaheadDropdown();
+            }
+        });
+
+        function renderSearchResultsList() {
+            const container = document.getElementById('search-results-container');
+            const countBadge = document.getElementById('search-result-count');
+            const activeBadge = document.getElementById('search-active-filter-badge');
+            const patternInput = document.getElementById('search-pattern-input');
+            const patternClear = document.getElementById('search-pattern-clear');
+            if (!container) return;
+
+            const branchF = (document.getElementById('search-branch')?.value || '').trim();
+            const dateF = (document.getElementById('search-date')?.value || '').trim();
+            const vehicleF = (document.getElementById('search-vehicle')?.value || '').trim();
+            const licenseF = (document.getElementById('search-license')?.value || '').trim();
+            const patternF = (patternInput?.value || '').trim().toLowerCase();
+
+            if (patternClear) {
+                patternClear.classList.toggle('hidden', !patternF);
+            }
+
+            const hasActiveFilter = Boolean(
+                branchF || dateF || vehicleF || licenseF || patternF ||
+                searchShiftFilterValue || searchSelectedShiftsSet.size > 0
+            );
+            if (activeBadge) {
+                activeBadge.classList.toggle('hidden', !hasActiveFilter);
+            }
+
+            const list = getGroupedSearchRecords_();
+            searchLastGroupedRecords = list;
+
+            if (countBadge) countBadge.textContent = `${list.length} รายการ`;
+
+            if (list.length === 0) {
+                updateSearchPaginationUI(0);
+                container.innerHTML = `<div class="text-center py-8 text-xs text-gray-500 bg-gray-50 rounded-2xl border border-dashed border-gray-200">ไม่พบรายการที่ตรงกับเงื่อนไขการค้นหา</div>`;
+                return;
+            }
+
+            const effectiveSize = searchPageSize > 0 ? searchPageSize : list.length;
+            const totalPages = Math.max(1, Math.ceil(list.length / effectiveSize));
+            if (searchCurrentPage > totalPages) searchCurrentPage = totalPages;
+            const startIdx = (searchCurrentPage - 1) * effectiveSize;
+            const pageItems = list.slice(startIdx, startIdx + effectiveSize);
+
+            container.innerHTML = pageItems.map((item) => {
+                const shiftsArr = Array.from(item.shifts).sort();
+                const recordedCount = shiftsArr.length;
+                const shiftBadges = ['1', '2', '3'].map(s => item.shifts.has(s)
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 whitespace-nowrap">ช่วง ${s} ✓</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 border border-gray-200 whitespace-nowrap">ช่วง ${s}</span>`
+                ).join(' ');
+
+                const defaultShift = shiftsArr[0] || '1';
+                const jsBranch = JSON.stringify(String(item.branch || ''));
+                const jsDate = JSON.stringify(String(item.form_date || ''));
+                const jsVehicle = JSON.stringify(String(item.vehicle_type || ''));
+                const jsLicense = JSON.stringify(String(item.license || ''));
+                const jsShift = JSON.stringify(String(defaultShift));
 
                 return `
-                    <div class="rounded-2xl border border-pea-soft bg-gradient-to-r from-white to-pea-light/30 p-3.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="space-y-1 min-w-0">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="text-xs sm:text-sm font-extrabold text-pea-dark">${xmlEscape(formatThaiDate(item.form_date))}</span>
-                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-pea-goldLight text-pea-goldDark border border-pea-gold/40">${xmlEscape(item.license || '-')}</span>
+                    <div class="p-3.5 sm:p-4 rounded-2xl border border-pea-soft bg-white hover:border-pea-purple/40 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+                        <div class="space-y-1.5 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm sm:text-base font-extrabold text-pea-dark">${xmlEscape(formatThaiDate(item.form_date))}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pea-goldLight text-pea-goldDark border border-pea-gold/45 whitespace-nowrap">${xmlEscape(item.license)}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 whitespace-nowrap tabular-nums">${recordedCount}/3 ช่วง</span>
                             </div>
-                            <div class="text-xs text-gray-600 truncate">${xmlEscape(item.branch)} • ${xmlEscape(item.vehicle_type)}</div>
-                            <div class="flex flex-wrap items-center gap-1 pt-0.5">${shiftBadges}</div>
+                            <div class="text-xs text-gray-600 truncate">${xmlEscape(item.branch)} · ${xmlEscape(item.vehicle_type)}</div>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">${shiftBadges}</div>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="loadRecordFromSearchToForm('${xmlEscape(item.branch)}', '${xmlEscape(item.form_date)}', '${xmlEscape(item.vehicle_type)}', '${xmlEscape(item.license)}', 'form')" class="bg-pea-purple hover:bg-pea-dark text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap">
-                                <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#F8CE62]"></i>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick='fetchAndLoadRecordToForm(${jsBranch},${jsDate},${jsVehicle},${jsLicense},${jsShift})' class="text-xs font-bold bg-gradient-to-r from-pea-purple to-pea-dark hover:opacity-95 text-white px-4 py-2 rounded-full shadow-xs flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap">
+                                <i data-lucide="square-pen" class="w-3.5 h-3.5 text-[#F8CE62] shrink-0"></i>
                                 <span>ดึงเข้าฟอร์มแก้ไข</span>
                             </button>
-                            <button type="button" onclick="loadRecordFromSearchToForm('${xmlEscape(item.branch)}', '${xmlEscape(item.form_date)}', '${xmlEscape(item.vehicle_type)}', '${xmlEscape(item.license)}', 'report')" class="bg-white hover:bg-pea-light text-pea-purple border border-pea-purple/30 text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1 transition active:scale-95 whitespace-nowrap">
-                                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            <button type="button" onclick='fetchAndLoadRecordToForm(${jsBranch},${jsDate},${jsVehicle},${jsLicense},"")' class="text-xs font-bold bg-white hover:bg-pea-light text-pea-purple border border-pea-purple/40 px-4 py-2 rounded-full flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap">
+                                <i data-lucide="printer" class="w-3.5 h-3.5 shrink-0"></i>
                                 <span>ดูรายงาน</span>
                             </button>
                         </div>
                     </div>
                 `;
             }).join('');
-
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
                 window.lucide.createIcons();
             }
+
+            updateSearchPaginationUI(list.length);
         }
 
-        async function loadRecordFromSearchToForm(branch, formDate, vehicleType, license, targetTab = 'form') {
-            setFieldValue('input-branch', 'custom-branch', branch);
-            setFieldValue('input-vehicle-type', 'custom-vehicle-type', vehicleType);
-            setFieldValue('input-license', 'custom-license', license);
-            document.getElementById('input-date').value = formDate;
-            document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(formDate)}`;
-
-            // ปลดล็อกปฏิทินในหน้าฟอร์มให้แสดงวันที่เลือกได้
-            if (datePickerInstance) {
-                datePickerInstance.set('enable', [() => true]);
-                datePickerInstance.setDate(formDate, false);
+        async function fetchAndLoadRecordToForm(branch, formDate, vehicleType, license, shift) {
+            const cloudUrl = getCloudWebAppUrl();
+            if (!cloudUrl) {
+                showToast('ยังไม่ได้ตั้งค่า Web App URL', 'warning');
+                return;
             }
+            showToast('กำลังดึงข้อมูลจาก Google Sheet...');
+            try {
+                const url = new URL(cloudUrl);
+                url.searchParams.set('action', 'get_day');
+                url.searchParams.set('branch', branch);
+                url.searchParams.set('date', formDate);
+                url.searchParams.set('vehicle_type', vehicleType);
+                url.searchParams.set('license', license);
+                if (shift) url.searchParams.set('shift', shift);
 
-            await loadDayData(true, true);
-            switchTab(targetTab);
-        }
-
-        // แก้ไข switchTab เดิมให้รองรับ 'search'
-        switchTab = function(tabName) {
-            ['form', 'search', 'report', 'settings'].forEach(t => {
-                const sec = document.getElementById(`tab-${t}`);
-                if (sec) sec.classList.add('hidden');
-                const navBtn = document.getElementById(`nav-${t}`);
-                if (navBtn) {
-                    navBtn.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl text-gray-600 hover:bg-pea-light/70 hover:text-pea-purple font-medium transition whitespace-nowrap";
-                    const iconEl = navBtn.querySelector('i');
-                    if (iconEl) iconEl.classList.remove('text-[#F8CE62]');
+                const res = await fetch(url.toString(), { method: 'GET' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !data.ok || !data.shifts) {
+                    showToast('ไม่พบข้อมูลใน Google Sheet', 'warning');
+                    return;
                 }
-            });
-            const activeSec = document.getElementById(`tab-${tabName}`);
-            if (activeSec) activeSec.classList.remove('hidden');
-            const activeNav = document.getElementById(`nav-${tabName}`);
-            if (activeNav) {
-                activeNav.className = "flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-gradient-to-r from-pea-purple to-pea-purpleMid text-white font-bold shadow-sm transition whitespace-nowrap";
-                const activeIcon = activeNav.querySelector('i');
-                if (activeIcon) activeIcon.classList.add('text-[#F8CE62]');
-            }
-            if (tabName === 'search') {
-                refreshSearchIndexFromCloud();
-            } else if (tabName === 'report') {
-                renderReportPreview();
-            } else if (tabName === 'settings') {
-                syncSignatureVaultFromCloud(false).then(() => renderSavedSignaturesList());
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-    </script>
 
-    <script>
-        try {
-            if (typeof dailyRecordsCache !== 'undefined') window.dailyRecordsCache = dailyRecordsCache;
-            if (typeof appOptions !== 'undefined') window.appOptions = appOptions;
-        } catch (e) {}
-    </script>
+                setFieldValue('input-branch', 'custom-branch', branch);
+                setFieldValue('input-vehicle-type', 'custom-vehicle-type', vehicleType);
+                setFieldValue('input-license', 'custom-license', license);
 
-    <script>
-/**
- * PEA Tool Handover - Clean Order-Independent Search Cascade & Clear Filters Patch
- * ข้อ 1: เมื่อกดปุ่ม "ล้างตัวกรอง" จะล้างเงื่อนไขและอัปเดตรายการจาก Google Sheet (เหมือนกดปุ่ม "อัปเดตรายการ")
- * ข้อ 2: ในแท็บ "ดึงข้อมูล" เลือกช่องใดก่อนก็ได้ (สาขา, ประจำวันที่, ประจำรถ, หมายเลขทะเบียน)
- *        ตัวที่เลือกก่อนจะเป็นตัวหลัก และระบบจะคัดกรองเฉพาะข้อมูลในช่องที่ยังไม่ได้เลือกจาก Daily_Records เท่านั้น
- */
-(function () {
+                const dateInp = document.getElementById('input-date');
+                if (dateInp) {
+                    dateInp.value = formDate;
+                    if (datePickerInstance) datePickerInstance.setDate(formDate, false);
+                    document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(formDate)}`;
+                }
+
+                const targetShift = shift || (data.shifts['1'] ? '1' : (data.shifts['2'] ? '2' : '3'));
+                const shiftSel = document.getElementById('input-shift');
+                if (shiftSel) shiftSel.value = targetShift;
+
+                const baseRec = getDailyRecord();
+                const merged = mergeRemoteShiftsToRecord_(baseRec, data.shifts, formDate, license);
+                merged.branch = branch;
+                merged.vehicleType = vehicleType;
+                merged.license = license;
+                localStorage.setItem(getRecordKey(formDate, license), JSON.stringify(merged));
+
+                const sRow = data.shifts[targetShift];
+                if (sRow) {
+                    const mgrName = sRow.manager || sRow.manager_name || merged.manager || '';
+                    if (mgrName) setFieldValue('input-manager', 'custom-manager', mgrName);
+                    if (sRow.sender) setFieldValue('input-sender', 'custom-sender', sRow.sender);
+                    if (sRow.receiver) setFieldValue('input-receiver', 'custom-receiver', sRow.receiver);
+                    setSignatureData('sender', sRow.sender_signature || sRow.senderSignature || null);
+                    setSignatureData('receiver', sRow.receiver_signature || sRow.receiverSignature || null);
+                    setSignatureData('manager', sRow.manager_signature || sRow.managerSignature || merged.managerSignature || null);
+                    MASTER_TOOLS = getActiveToolDataset(vehicleType).slice();
+                    initToolsState(parseToolsFromSheetRow_(sRow, null));
+                    updateSection2HeaderAndFilterCounts();
+                    renderToolsList();
+                }
+                updateShiftPills(merged);
+                document.getElementById('save-btn-text').textContent = `บันทึกข้อมูลช่วงที่ ${targetShift}`;
+                recordHistory();
+
+                if (!shift) {
+                    switchTab('report');
+                    renderReportPreview();
+                } else {
+                    switchTab('form');
+                }
+                showToast(`ดึงข้อมูล ${license} (${formatThaiDate(formDate)}) เรียบร้อยแล้ว`);
+            } catch (err) {
+                console.error(err);
+                showToast('ดึงข้อมูลจาก Google Sheet ไม่สำเร็จ', 'warning');
+            }
+        }
+    
+
+        // ==========================================
+        // SEARCH DATE CALENDAR & CASCADE (FROM !DOCTYPE แบบที่ 2)
+        // ==========================================
+        (function () {
   let searchDatePicker = null;
   let searchAllowedDatesSet = new Set();
   let searchCascadeOrder = [];
@@ -6331,13 +6772,17 @@ const OPTION_INPUT_MAP = [
     if (sv) sv.onchange = () => onSearchCascadeChange_('vehicle_type');
     if (sl) sl.onchange = () => onSearchCascadeChange_('license');
 
-    // คงการทำงานของแท็บบันทึกข้อมูลไว้เหมือนเดิม
+    // ผูก 5 ช่องหลักให้เรียก onFiveFieldCascadeChange อย่างสม่ำเสมอ
     const fb = document.getElementById('input-branch');
     const fv = document.getElementById('input-vehicle-type');
     const fl = document.getElementById('input-license');
-    if (fb) fb.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('branch'); };
-    if (fv) fv.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('vehicle-type'); };
-    if (fl) fl.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('license'); };
+    const fs = document.getElementById('input-shift');
+    const fc = document.getElementById('custom-license');
+    if (fb) fb.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('branch'); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('branch'); };
+    if (fv) fv.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('vehicle-type'); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('vehicle_type'); };
+    if (fl) fl.onchange = () => { if (typeof handleCustomSelect === 'function') handleCustomSelect('license'); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('license'); };
+    if (fc) fc.onchange = () => { if (typeof loadDayData === 'function') loadDayData(); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('license'); };
+    if (fs) fs.onchange = () => { if (typeof onShiftChange === 'function') onShiftChange(false, false); if (typeof onFiveFieldCascadeChange === 'function') onFiveFieldCascadeChange('shift'); };
 
     applySearchCascadeOptions_(null);
   }
@@ -6346,6 +6791,6 @@ const OPTION_INPUT_MAP = [
     setTimeout(wireHandlers_, 60);
   });
 })();
-</script>
+    </script>
 </body>
 </html>
