@@ -890,7 +890,8 @@
                         </label>
                         <select id="input-manager" onchange="handleCustomSelect('manager')" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50/90 px-3.5 py-2.5 text-sm font-medium focus:outline-none">
                         </select>
-                        <input type="text" id="custom-manager" placeholder="พิมพ์ชื่อผู้จัดการ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
+                        <input type="text" id="custom-manager" list="manager-signers-datalist" placeholder="พิมพ์ชื่อผู้จัดการ..." class="hidden mt-2 w-full rounded-xl border border-pea-purple bg-pea-light/60 px-3.5 py-2 text-sm focus:outline-none">
+                        <datalist id="manager-signers-datalist"></datalist>
                     </div>
                 </div>
             </div>
@@ -2462,6 +2463,32 @@
             populateSelect('input-receiver', appOptions.staff, '-- เลือกชื่อผู้รับมอบ --', 'พิมพ์ชื่อผู้รับมอบเอง...');
             populateSelect('input-manager', appOptions.managers, '-- เลือก ผจก.ลงนาม --', 'พิมพ์ชื่อ ผจก. เอง...');
             syncSignatureNameDatalist();
+            populateManagerSignersDatalist();
+        }
+
+        function getManagerSignerValue() {
+            const val = getFieldValue('input-manager', 'custom-manager');
+            return (!val || val === '-') ? '' : String(val).trim();
+        }
+
+        function populateManagerSignersDatalist() {
+            const dl = document.getElementById('manager-signers-datalist');
+            if (!dl) return;
+            let sourceList = [];
+            if (typeof SIGNERS_CONFIG !== 'undefined' && SIGNERS_CONFIG) {
+                if (Array.isArray(SIGNERS_CONFIG)) {
+                    sourceList = SIGNERS_CONFIG.map(item =>
+                        typeof item === 'string' ? item : (item && (item.name || item.label || ''))
+                    ).filter(Boolean);
+                } else if (typeof SIGNERS_CONFIG === 'object') {
+                    sourceList = Object.keys(SIGNERS_CONFIG).filter(Boolean);
+                }
+            }
+            if (!sourceList.length) {
+                sourceList = Array.isArray(appOptions.managers) ? appOptions.managers : [];
+            }
+            const uniqueList = Array.from(new Set(sourceList.map(n => String(n || '').trim()).filter(Boolean)));
+            dl.innerHTML = uniqueList.map(n => `<option value="${xmlEscape(n)}"></option>`).join('');
         }
 
         function handleCustomSelect(type) {
@@ -3229,17 +3256,32 @@
                 }
             });
 
+            const managerSigner = getManagerSignerValue() || (record.manager && record.manager !== '-' ? String(record.manager).trim() : '');
+            const dateStr = record.date || '';
+            const slots = {
+                1: Boolean(record.shifts && record.shifts[1]),
+                2: Boolean(record.shifts && record.shifts[2]),
+                3: Boolean(record.shifts && record.shifts[3])
+            };
+            const summaryUrl = (typeof window !== 'undefined' && window.location && window.location.href)
+                ? window.location.href.split('#')[0]
+                : '';
+
             return {
                 action: 'save_shift',
                 branch: record.branch,
                 vehicleType: record.vehicleType,
                 license: record.license,
                 date: record.date,
+                dateStr,
                 thaiDate: formatThaiDate(record.date),
                 shift: String(shiftNum),
                 sender: sData.sender || '',
                 receiver: sData.receiver || '',
                 manager: record.manager || '',
+                managerSigner,
+                slots,
+                summaryUrl,
                 senderSignature: sData.senderSignature || null,
                 receiverSignature: sData.receiverSignature || null,
                 managerSignature: record.managerSignature || null,
