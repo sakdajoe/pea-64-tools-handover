@@ -6410,7 +6410,7 @@ const OPTION_INPUT_MAP = [
                 url.searchParams.set('date', formDate);
                 url.searchParams.set('vehicle_type', vehicleType);
                 url.searchParams.set('license', license);
-                if (shift) url.searchParams.set('shift', shift);
+                url.searchParams.set('_t', String(Date.now()));
 
                 const res = await fetch(url.toString(), { method: 'GET' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -6431,7 +6431,7 @@ const OPTION_INPUT_MAP = [
                     document.getElementById('thai-date-preview').textContent = `วันที่: ${formatThaiDate(formDate)}`;
                 }
 
-                const targetShift = shift || (data.shifts['1'] ? '1' : (data.shifts['2'] ? '2' : '3'));
+                const targetShift = (shift && data.shifts[shift]) ? shift : (data.shifts['1'] ? '1' : (data.shifts['2'] ? '2' : '3'));
                 const shiftSel = document.getElementById('input-shift');
                 if (shiftSel) shiftSel.value = targetShift;
 
