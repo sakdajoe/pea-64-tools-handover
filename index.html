@@ -2527,6 +2527,7 @@
         function setFieldValue(selId, inpId, val) {
             const sel = document.getElementById(selId);
             const inp = document.getElementById(inpId);
+            if (!sel || !inp) return;
             if (!val || val === '-') {
                 sel.value = '';
                 inp.value = '';
@@ -2536,6 +2537,10 @@
             const exists = Array.from(sel.options).some(o => o.value === val);
             if (exists) {
                 sel.value = val;
+                inp.classList.add('hidden');
+            } else if (selId === 'input-manager') {
+                sel.value = '';
+                inp.value = '';
                 inp.classList.add('hidden');
             } else {
                 sel.value = '__CUSTOM__';
@@ -2880,8 +2885,19 @@
 
                 const sRow = data.shifts[shiftVal];
                 if (sRow) {
-                    const mgrVal = sRow.manager || sRow.manager_name || '';
-                    if (mgrVal) setFieldValue('input-manager', 'custom-manager', mgrVal);
+                    const mgrVal = String(sRow.manager || sRow.manager_name || '').trim();
+                    const mgrSel = document.getElementById('input-manager');
+                    const mgrCustom = document.getElementById('custom-manager');
+                    const mgrExists = Boolean(mgrSel && Array.from(mgrSel.options).some(o => o.value === mgrVal));
+                    if (mgrVal && mgrExists) {
+                        setFieldValue('input-manager', 'custom-manager', mgrVal);
+                    } else if (mgrSel) {
+                        mgrSel.value = '';
+                        if (mgrCustom) {
+                            mgrCustom.value = '';
+                            mgrCustom.classList.add('hidden');
+                        }
+                    }
                     if (sRow.sender) setFieldValue('input-sender', 'custom-sender', sRow.sender);
                     if (sRow.receiver) setFieldValue('input-receiver', 'custom-receiver', sRow.receiver);
                     setSignatureData('sender', sRow.sender_signature || sRow.senderSignature || null);
@@ -6833,6 +6849,105 @@ const OPTION_INPUT_MAP = [
     setTimeout(wireHandlers_, 60);
   });
 })();
+
+        // ==========================================
+        // 10. FE HANDLER FOR LINE MANAGER SIGN URL (ข้อ 5)
+        // ==========================================
+        (function initManagerSignFromLineUrl() {
+            function parseUrlAndHashContext_() {
+                const loc = window.location;
+                const searchParams = new URLSearchParams(loc.search || '');
+                const rawHash = String(loc.hash || '');
+                const hashMatch = rawHash.match(/^#manager-sign-(\d{4}-\d{2}-\d{2})$/);
+
+                // รองรับกรณีเปิดผ่าน LIFF ที่มี liff.state แนบ query/hash มาข้างใน
+                let stateParams = null;
+                let stateHashMatch = null;
+                const liffState = searchParams.get('liff.state');
+                if (liffState) {
+                    try {
+                        const decoded = decodeURIComponent(liffState);
+                        const qIdx = decoded.indexOf('?');
+                        const hIdx = decoded.indexOf('#');
+                        const queryPart = qIdx >= 0 ? decoded.slice(qIdx + 1, hIdx >= 0 ? hIdx : undefined) : '';
+                        const hashPart = hIdx >= 0 ? decoded.slice(hIdx) : '';
+                        if (queryPart) stateParams = new URLSearchParams(queryPart);
+                        if (hashPart) stateHashMatch = hashPart.match(/^#manager-sign-(\d{4}-\d{2}-\d{2})$/);
+                    } catch (e) {}
+                }
+
+                const getParam = (k) => (searchParams.get(k) || (stateParams && stateParams.get(k)) || '').trim();
+                const dateVal = getParam('sign_date') || getParam('date') || (hashMatch && hashMatch[1]) || (stateHashMatch && stateHashMatch[1]) || '';
+                const openSign = getParam('open_sign');
+                const modalVal = getParam('modal');
+                const shouldOpen = openSign === 'manager' || modalVal === 'manager_sign' || Boolean(hashMatch || stateHashMatch);
+
+                return {
+                    shouldOpen,
+                    dateVal,
+                    branch: getParam('branch'),
+                    vehicleType: getParam('vehicle_type'),
+                    license: getParam('license')
+                };
+            }
+
+            async function applyLineManagerSignFlow_() {
+                const ctx = parseUrlAndHashContext_();
+                if (!ctx.shouldOpen) return;
+
+                // 1. ตั้งค่าวันที่ของหน้า/ประวัติให้ตรงกับ date / sign_date / hash
+                if (ctx.dateVal && /^\d{4}-\d{2}-\d{2}$/.test(ctx.dateVal)) {
+                    const dateInp = document.getElementById('input-date');
+                    if (dateInp) {
+                        dateInp.value = ctx.dateVal;
+                        if (typeof datePickerInstance !== 'undefined' && datePickerInstance && typeof datePickerInstance.setDate === 'function') {
+                            try { datePickerInstance.setDate(ctx.dateVal, false); } catch (e) {}
+                        }
+                        if (typeof handleDateChange === 'function') handleDateChange();
+                    }
+
+                    const searchDateInp = document.getElementById('search-date');
+                    if (searchDateInp) {
+                        searchDateInp.value = ctx.dateVal;
+                    }
+                }
+
+                if (ctx.branch && typeof setFieldValue === 'function') {
+                    setFieldValue('input-branch', 'custom-branch', ctx.branch);
+                }
+                if (ctx.vehicleType && typeof setFieldValue === 'function') {
+                    setFieldValue('input-vehicle-type', 'custom-vehicle-type', ctx.vehicleType);
+                }
+                if (ctx.license && typeof setFieldValue === 'function') {
+                    setFieldValue('input-license', 'custom-license', ctx.license);
+                }
+
+                // 2. โหลดข้อมูลของวันนั้นก่อน แล้วเปิดโมดัลลงนาม ผจก. อัตโนมัติ
+                if (typeof loadDayData === 'function') {
+                    try { await loadDayData(false, false); } catch (e) {}
+                }
+                if (typeof renderSearchResultsList === 'function') {
+                    try { renderSearchResultsList(); } catch (e) {}
+                }
+
+                // ล้าง query/hash หลังอ่านค่าแล้ว เพื่อกันเปิดซ้ำเวลารีเฟรช
+                try {
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState({}, '', window.location.pathname);
+                    }
+                } catch (e) {}
+
+                setTimeout(() => {
+                    if (typeof openSigVaultModal === 'function') {
+                        openSigVaultModal('manager');
+                    }
+                }, 250);
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                setTimeout(applyLineManagerSignFlow_, 180);
+            });
+        })();
     </script>
 </body>
 </html>
