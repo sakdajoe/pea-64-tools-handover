@@ -6851,7 +6851,7 @@ const OPTION_INPUT_MAP = [
 })();
 
         // ==========================================
-        // 10. FE HANDLER FOR LINE MANAGER SIGN URL (ข้อ 5)
+        // 10. FE HANDLER FOR LINE MANAGER SIGN URL (ข้อ 2 & ข้อ 5)
         // ==========================================
         (function initManagerSignFromLineUrl() {
             function parseUrlAndHashContext_() {
@@ -6891,11 +6891,31 @@ const OPTION_INPUT_MAP = [
                 };
             }
 
+            function scrollToManagerDigitalSignCard_() {
+                const target = document.getElementById('sig-slot-manager') || document.getElementById('btn-open-manager-sig');
+                if (!target) return;
+
+                try {
+                    const rect = target.getBoundingClientRect();
+                    const headerEl = document.querySelector('header');
+                    const headerOffset = (headerEl ? headerEl.offsetHeight : 76) + 16;
+                    const top = Math.max(0, window.scrollY + rect.top - headerOffset);
+                    window.scrollTo({ top, behavior: 'smooth' });
+                } catch (e) {
+                    try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+                }
+
+                target.classList.add('ring-2', 'ring-pea-goldBright', 'scale-[1.01]');
+                setTimeout(() => {
+                    target.classList.remove('ring-2', 'ring-pea-goldBright', 'scale-[1.01]');
+                }, 2200);
+            }
+
             async function applyLineManagerSignFlow_() {
                 const ctx = parseUrlAndHashContext_();
                 if (!ctx.shouldOpen) return;
 
-                // 1. ตั้งค่าวันที่ของหน้า/ประวัติให้ตรงกับ date / sign_date / hash
+                // 1. ตั้งค่าวันที่ของหน้า/ประวัติให้ตรงกับวันที่ที่ต้องลงนามตามที่ระบุใน Flex Message
                 if (ctx.dateVal && /^\d{4}-\d{2}-\d{2}$/.test(ctx.dateVal)) {
                     const dateInp = document.getElementById('input-date');
                     if (dateInp) {
@@ -6922,12 +6942,29 @@ const OPTION_INPUT_MAP = [
                     setFieldValue('input-license', 'custom-license', ctx.license);
                 }
 
-                // 2. โหลดข้อมูลของวันนั้นก่อน แล้วเปิดโมดัลลงนาม ผจก. อัตโนมัติ
+                // 2. เลือกช่วงเวลาที่ 1 เสมอ โดยอัตโนมัติ
+                const shiftSel = document.getElementById('input-shift');
+                if (shiftSel) {
+                    shiftSel.value = '1';
+                }
+                if (typeof onShiftChange === 'function') {
+                    onShiftChange(false, false);
+                }
+
+                // 3. โหลดข้อมูลของวันนั้นก่อน
                 if (typeof loadDayData === 'function') {
                     try { await loadDayData(false, false); } catch (e) {}
                 }
                 if (typeof renderSearchResultsList === 'function') {
                     try { renderSearchResultsList(); } catch (e) {}
+                }
+
+                // ยืนยันให้ช่วงเวลาที่ 1 ยังคงถูกเลือกอยู่หลังโหลดข้อมูล
+                if (shiftSel && shiftSel.value !== '1') {
+                    shiftSel.value = '1';
+                    if (typeof onShiftChange === 'function') {
+                        onShiftChange(false, false);
+                    }
                 }
 
                 // ล้าง query/hash หลังอ่านค่าแล้ว เพื่อกันเปิดซ้ำเวลารีเฟรช
@@ -6937,11 +6974,15 @@ const OPTION_INPUT_MAP = [
                     }
                 } catch (e) {}
 
+                // 4. เด้งและเลื่อนไปด้านล่างของแบบฟอร์ม ตรงการ์ดลงนามดิจิทัล (PIN / สแกนนิ้ว / สแกนหน้า) อัตโนมัติ
+                scrollToManagerDigitalSignCard_();
                 setTimeout(() => {
-                    if (typeof openSigVaultModal === 'function') {
-                        openSigVaultModal('manager');
+                    scrollToManagerDigitalSignCard_();
+                    const btn = document.getElementById('btn-open-manager-sig');
+                    if (btn && typeof btn.focus === 'function') {
+                        try { btn.focus({ preventScroll: true }); } catch (e) {}
                     }
-                }, 250);
+                }, 260);
             }
 
             window.addEventListener('DOMContentLoaded', () => {
