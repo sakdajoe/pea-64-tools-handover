@@ -2870,7 +2870,7 @@
                 url.searchParams.set('date', dateVal);
                 url.searchParams.set('vehicle_type', vehicleVal);
                 url.searchParams.set('license', licenseVal);
-                url.searchParams.set('shift', shiftVal);
+                // url.searchParams.set('shift', shiftVal); // ไม่ส่ง shift ไปกรองตอนเรียก action=get_day เพื่อดึงข้อมูลครบทุกช่วง
                 const res = await fetch(url.toString(), { method: 'GET' });
                 if (!res.ok) return;
                 const data = await res.json();
@@ -3088,7 +3088,7 @@
                 url.searchParams.set('branch', getFieldValue('input-branch', 'custom-branch'));
                 url.searchParams.set('vehicle_type', getFieldValue('input-vehicle-type', 'custom-vehicle-type'));
                 url.searchParams.set('license', (licenseVal && licenseVal !== '-') ? licenseVal : '');
-                url.searchParams.set('shift', String(document.getElementById('input-shift')?.value || ''));
+                // url.searchParams.set('shift', String(document.getElementById('input-shift')?.value || '')); // ไม่ส่ง shift ไปกรองตอนเรียก action=get_day เพื่อดึงข้อมูลครบทุกช่วง
 
                 const res = await fetch(url.toString(), { method: 'GET' });
                 if (!res.ok) return;
