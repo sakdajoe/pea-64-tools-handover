@@ -1152,11 +1152,8 @@
                     <button type="button" onclick="setSearchShiftPattern('')" data-shift-chip="" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-bold bg-pea-purple text-white shadow-2xs whitespace-nowrap transition">ทั้งหมด</button>
                     <button type="button" onclick="setSearchShiftPattern('complete')" data-shift-chip="complete" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap transition">ครบ 3/3 ช่วง</button>
                     <button type="button" onclick="setSearchShiftPattern('incomplete')" data-shift-chip="incomplete" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 whitespace-nowrap transition">ยังไม่ครบ 3 ช่วง</button>
-                    <button type="button" onclick="toggleSearchShiftCombo('1')" data-shift-chip="1" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition">มีช่วง 1</button>
-                    <button type="button" onclick="toggleSearchShiftCombo('2')" data-shift-chip="2" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition">มีช่วง 2</button>
-                    <button type="button" onclick="toggleSearchShiftCombo('3')" data-shift-chip="3" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition">มีช่วง 3</button>
-                    <button type="button" onclick="setSearchShiftPattern('missing_1')" data-shift-chip="missing_1" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 whitespace-nowrap transition">ขาด 1 ช่วง</button>
-                    <button type="button" onclick="setSearchShiftPattern('missing_2')" data-shift-chip="missing_2" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 whitespace-nowrap transition">ขาด 2 ช่วง</button>
+                    <button type="button" onclick="setSearchShiftPattern('mgr_signed')" data-shift-chip="mgr_signed" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap transition">ผจก.ลงนามแล้ว</button>
+                    <button type="button" onclick="setSearchShiftPattern('mgr_unsigned')" data-shift-chip="mgr_unsigned" class="search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-600 border border-gray-200 hover:bg-gray-200 whitespace-nowrap transition">ผจก.ยังไม่ลงนาม</button>
                 </div>
 
                 <!-- Advanced Filters Grid -->
@@ -1184,16 +1181,13 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">สถานะช่วงเวลา (ตัวกรองเพิ่มเติม)</label>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">สถานะการส่งมอบ / การลงนาม</label>
                         <select id="search-shift-status" onchange="onSearchShiftStatusSelectChange()" class="modern-input w-full rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm focus:outline-none">
-                            <option value="">-- ทุกสถานะช่วงเวลา --</option>
+                            <option value="">-- ทุกสถานะ --</option>
                             <option value="complete">ครบทั้ง 3 ช่วงเวลา (3/3)</option>
                             <option value="incomplete">ยังไม่ครบ 3 ช่วงเวลา</option>
-                            <option value="1">มีบันทึกช่วงที่ 1</option>
-                            <option value="2">มีบันทึกช่วงที่ 2</option>
-                            <option value="3">มีบันทึกช่วงที่ 3</option>
-                            <option value="missing_1">ขาด 1 ช่วง</option>
-                            <option value="missing_2">ขาด 2 ช่วง</option>
+                            <option value="mgr_signed">ผจก.ลงนามแล้ว</option>
+                            <option value="mgr_unsigned">ผจก.ยังไม่ลงนาม</option>
                         </select>
                     </div>
                     <div>
@@ -2668,6 +2662,40 @@
             return Boolean(v && v !== '-');
         }
 
+
+        function hasAnyManagerSignatureInRecord_(recOrRow) {
+    if (!recOrRow) return false;
+    const checkTruthy = (v) => {
+        if (!v) return false;
+        if (typeof v === 'boolean') return v;
+        const s = String(v).trim().toLowerCase();
+        // เพิ่มการเช็ค 'ไม่มี' เพื่อไม่ให้ตีความเป็น true
+        if (s === '' || s === 'false' || s === '0' || s === 'null' || s === 'undefined' || s === 'ไม่มี' || s === '-') {
+            return false;
+        }
+        return true;
+    };
+    if (checkTruthy(recOrRow.hasManagerSig) ||
+        checkTruthy(recOrRow.has_manager_sig) ||
+        checkTruthy(recOrRow.managerSignature) ||
+        checkTruthy(recOrRow.manager_signature)) {
+        return true;
+    }
+    const shifts = recOrRow.shifts;
+    if (shifts && typeof shifts === 'object') {
+        return ['1', '2', '3'].some(k => {
+            const s = shifts[k];
+            return s && (
+                checkTruthy(s.hasManagerSig) ||
+                checkTruthy(s.has_manager_sig) ||
+                checkTruthy(s.managerSignature) ||
+                checkTruthy(s.manager_signature)
+            );
+        });
+    }
+    return false;
+}
+
         function collectLocalDailyRecordsIndex_() {
             const map = new Map();
             for (let i = 0; i < localStorage.length; i++) {
@@ -2694,6 +2722,7 @@
                                 vehicle_type: vehicleType,
                                 license,
                                 shift: sKey,
+                                hasManagerSig: hasAnyManagerSignatureInRecord_(rec),
                                 timestamp_server: ts
                             });
                         }
@@ -2711,7 +2740,20 @@
                     map.set(`${r.branch}|${r.form_date}|${r.license}|${r.shift}`, r);
                 });
             }
-            (Array.isArray(remoteList) ? remoteList : []).forEach(r => {
+            const remoteArr = Array.isArray(remoteList) ? remoteList : [];
+            const dayMgrSigMap = new Map();
+            remoteArr.forEach(r => {
+                if (!r) return;
+                const branch = String(r.branch || '').trim();
+                const formDate = String(r.form_date || '').trim().slice(0, 10);
+                const vehicleType = String(r.vehicle_type || '').trim();
+                const license = String(r.license || '').trim();
+                const dayKey = `${branch}|${formDate}|${vehicleType}|${license}`;
+                if (hasAnyManagerSignatureInRecord_(r)) {
+                    dayMgrSigMap.set(dayKey, true);
+                }
+            });
+            remoteArr.forEach(r => {
                 if (!r) return;
                 const branch = String(r.branch || '').trim();
                 const formDate = String(r.form_date || '').trim().slice(0, 10);
@@ -2720,12 +2762,15 @@
                 const shift = String(r.shift || '').trim();
                 if (!branch || !formDate) return;
                 const compKey = `${branch}|${formDate}|${license}|${shift}`;
+                const dayKey = `${branch}|${formDate}|${vehicleType}|${license}`;
+                const hasMgr = Boolean(dayMgrSigMap.get(dayKey) || hasAnyManagerSignatureInRecord_(r));
                 map.set(compKey, {
                     branch,
                     form_date: formDate,
                     vehicle_type: vehicleType,
                     license,
                     shift,
+                    hasManagerSig: hasMgr,
                     timestamp_server: String(r.timestamp_server || '')
                 });
             });
@@ -6016,11 +6061,21 @@ const OPTION_INPUT_MAP = [
                 }
 
                 if (isActive) {
-                    btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-bold bg-pea-purple text-white shadow-2xs whitespace-nowrap transition';
+                    if (chipVal === 'mgr_signed') {
+                        btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shadow-2xs whitespace-nowrap transition';
+                    } else if (chipVal === 'mgr_unsigned') {
+                        btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-bold bg-gray-600 text-white shadow-2xs whitespace-nowrap transition';
+                    } else {
+                        btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-bold bg-pea-purple text-white shadow-2xs whitespace-nowrap transition';
+                    }
                 } else if (chipVal === 'complete') {
                     btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap transition';
                 } else if (chipVal === 'incomplete' || chipVal === 'missing_1' || chipVal === 'missing_2') {
                     btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 whitespace-nowrap transition';
+                } else if (chipVal === 'mgr_signed') {
+                    btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap transition';
+                } else if (chipVal === 'mgr_unsigned') {
+                    btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-600 border border-gray-200 hover:bg-gray-200 whitespace-nowrap transition';
                 } else {
                     btn.className = 'search-shift-chip px-3 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700 hover:bg-pea-light hover:text-pea-purple whitespace-nowrap transition';
                 }
@@ -6132,10 +6187,15 @@ const OPTION_INPUT_MAP = [
                         form_date: r.form_date,
                         vehicle_type: r.vehicle_type,
                         license: r.license,
+                        hasManagerSig: false,
                         shifts: new Set()
                     });
                 }
-                if (r.shift) groupedMap.get(key).shifts.add(String(r.shift));
+                const gItem = groupedMap.get(key);
+                if (r.shift) gItem.shifts.add(String(r.shift));
+                if (hasAnyManagerSignatureInRecord_(r)) {
+                    gItem.hasManagerSig = true;
+                }
             });
 
             let list = Array.from(groupedMap.values()).filter(item => {
@@ -6158,6 +6218,10 @@ const OPTION_INPUT_MAP = [
                     if (item.shifts.size !== 1) return false;
                 } else if (['1', '2', '3'].includes(searchShiftFilterValue)) {
                     if (!item.shifts.has(searchShiftFilterValue)) return false;
+                } else if (searchShiftFilterValue === 'mgr_signed') {
+                    if (!item.hasManagerSig) return false;
+                } else if (searchShiftFilterValue === 'mgr_unsigned') {
+                    if (item.hasManagerSig) return false;
                 }
 
                 if (patternF) {
@@ -6353,10 +6417,13 @@ const OPTION_INPUT_MAP = [
             container.innerHTML = pageItems.map((item) => {
                 const shiftsArr = Array.from(item.shifts).sort();
                 const recordedCount = shiftsArr.length;
+                const managerBadge = item.hasManagerSig
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 whitespace-nowrap"><span class="text-emerald-600 font-extrabold">✓</span> ผจก.ลงนาม</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 border border-gray-200 whitespace-nowrap">ผจก.ลงนาม</span>`;
                 const shiftBadges = ['1', '2', '3'].map(s => item.shifts.has(s)
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 whitespace-nowrap">ช่วง ${s} ✓</span>`
                     : `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 border border-gray-200 whitespace-nowrap">ช่วง ${s}</span>`
-                ).join(' ');
+                ).join(' ') + ' ' + managerBadge;
 
                 const defaultShift = shiftsArr[0] || '1';
                 const jsBranch = JSON.stringify(String(item.branch || ''));
